@@ -1,0 +1,5 @@
+*.suo
+*.resharper.user
+_Resharper.*
+_ReSharper.FilmTagger
+bin
