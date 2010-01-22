@@ -9,7 +9,7 @@ namespace FilmTagger
     /// Class defining a lens setting
     /// </summary>
     [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MaxAperture}-{MinAperture}")]
-    public sealed class Lens : IGetCommandLineParameter
+    public sealed class Lens : ElementWithTags
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
@@ -28,13 +28,21 @@ namespace FilmTagger
         /// </summary>
         /// <param name="name">The name.</param>
         /// <param name="focalLength">The focal length.</param>
-        /// <param name="minAperture">The minimum aperture</param>
-        /// <param name="maxAperture">The maximum aperture</param>
+        /// <param name="maxAperture">The maximum aperture (smallest number)</param>
+        /// <param name="minAperture">The minimum aperture (largest number)</param>
         public Lens(string name, int focalLength, float maxAperture, float minAperture)
             :this(name, focalLength)
         {
             if (maxAperture < 0) throw new ArgumentOutOfRangeException("maxAperture", "Aperture value must be larger than zero.");
             if (minAperture < 0) throw new ArgumentOutOfRangeException("minAperture", "Aperture value must be larger than zero.");
+            
+            // Swap min and max aperture if necessary
+            if(MinAperture < MaxAperture)
+            {
+                float tmp = MinAperture;
+                MinAperture = MaxAperture;
+                MaxAperture = tmp;
+            }
             MinAperture = minAperture;
             MaxAperture = maxAperture;
         }
@@ -58,13 +66,22 @@ namespace FilmTagger
         /// <param name="name">The name.</param>
         /// <param name="minFocalLength">The minimum focal length.</param>
         /// <param name="maxFocalLength">The maximum focal length.</param>
-        /// <param name="minAperture">The minimum aperture</param>
-        /// <param name="maxAperture">The maximum aperture</param>
+        /// <param name="maxAperture">The maximum aperture (smallest number)</param>
+        /// <param name="minAperture">The minimum aperture (largest number)</param>
         public Lens(string name, int minFocalLength, int maxFocalLength, float maxAperture, float minAperture)
             : this(name, minFocalLength, maxFocalLength)
         {
             if (maxAperture <= 0) throw new ArgumentOutOfRangeException("maxAperture", "Aperture value must be larger than zero.");
             if (minAperture <= 0) throw new ArgumentOutOfRangeException("minAperture", "Aperture value must be larger than zero.");
+
+            // Swap min and max aperture if necessary
+            if (MinAperture < MaxAperture)
+            {
+                float tmp = MinAperture;
+                MinAperture = MaxAperture;
+                MaxAperture = tmp;
+            }
+            
             MinAperture = minAperture;
             MaxAperture = maxAperture;
         }
@@ -105,20 +122,33 @@ namespace FilmTagger
         /// <value><c>true</c> if this instance is a prime lens; otherwise, <c>false</c>.</value>
         public bool IsPrime { get { return MinFocalLength == MaxFocalLength; } }
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the lens name should be used as a tag
+        /// </summary>
+        /// <value><c>true</c> if lens name should be used as a tag; otherwise, <c>false</c>.</value>
+        public bool UseLensNameAsTag { get; set; }
+
         #region Implementation of IGetCommandLineParameter
 
         /// <summary>
         /// Gets the command line parameter.
         /// </summary>
         /// <returns></returns>
-        public IList<CommandLineParameter> GetCommandLineParameters()
+        public override IList<CommandLineParameter> GetCommandLineParameters()
         {
-            return new List<CommandLineParameter>
-                       {
-                           new CommandLineParameter("Lens", Name),
-                           new CommandLineParameter("DNGLensInfo", String.Format("{0}/10 {1}/10 {2}/10 {3}/10", MinFocalLength*10, MaxFocalLength*10, (int)(MaxAperture*10), (int)(MinAperture*10))),
-                           new CommandLineParameter("MaxApertureValue", MaxAperture.ToString("0.0", CultureInfo.InvariantCulture)),
-                       };
+            List<CommandLineParameter> list = new List<CommandLineParameter>(base.GetCommandLineParameters());
+            list.Add(new CommandLineParameter("EXIF:Lens", Name));
+            list.Add(new CommandLineParameter("LensModel", Name));
+            list.Add(new CommandLineParameter("DNGLensInfo", String.Format(
+                                                                 CultureInfo.InvariantCulture,
+                                                                 "{0}/10 {1}/10 {2}/10 {3}/10",
+                                                                 MinFocalLength*10,
+                                                                 MaxFocalLength*10,
+                                                                 (int) (MaxAperture*10),
+                                                                 (int) (MinAperture*10))));
+            list.Add(new CommandLineParameter("EXIF:MaxApertureValue", MaxAperture.ToString("0.0", CultureInfo.InvariantCulture)));
+            if(UseLensNameAsTag) list.Add(new CommandLineParameter("Keywords", Name));
+            return list;
         }
 
         #endregion
