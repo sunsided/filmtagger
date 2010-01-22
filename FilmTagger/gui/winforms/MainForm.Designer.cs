@@ -1,4 +1,4 @@
-﻿namespace FilmTagger
+﻿namespace FilmTagger.gui.winforms
 {
     partial class MainForm
     {
@@ -44,4 +44,3 @@
         #endregion
     }
 }
-

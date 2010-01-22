@@ -1,0 +1,247 @@
+﻿using System;
+using System.Globalization;
+using System.Windows.Forms;
+
+namespace FilmTagger.gui.winforms
+{
+    /// <summary>
+    /// Dialog to create a lens definition
+    /// </summary>
+    public sealed partial class LensForm : Form
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LensForm"/> class.
+        /// </summary>
+        public LensForm()
+        {
+            InitializeComponent();
+            SetLensDefinition(null);
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LensForm"/> class.
+        /// </summary>
+        /// <param name="lens">The lens definition.</param>
+        public LensForm(Lens lens)
+            : this()
+        {
+            Lens = lens;
+        }
+
+        /// <summary>
+        /// Sets the lens definition.
+        /// </summary>
+        /// <param name="lens">The lens.</param>
+        private void SetLensDefinition(Lens lens)
+        {
+            if (lens != null)
+            {
+                checkBoxNameAsTag.Checked = lens.UseLensNameAsTag;
+                checkBoxPrimeLens.Checked = lens.IsPrime;
+                textBoxLensName.Text = lens.Name;
+                textBoxMinFocalLength.Text = lens.MinFocalLength.ToString(CultureInfo.InvariantCulture);
+                textBoxMaxFocalLength.Text = lens.MaxFocalLength.ToString(CultureInfo.InvariantCulture);
+                textBoxMinMaxAperture.Text = lens.MaxAperture.ToString("0.0", CultureInfo.InvariantCulture);
+                textBoxMaxMaxAperture.Text = lens.MinMaxAperture.ToString("0.0", CultureInfo.InvariantCulture);
+            }
+            else
+            {
+                checkBoxNameAsTag.Checked = false;
+                checkBoxPrimeLens.Checked = false;
+                textBoxMinFocalLength.Text = "18";
+                textBoxMaxFocalLength.Text = "70";
+                textBoxMinMaxAperture.Text = "3.5";
+                textBoxMaxMaxAperture.Text = "5.6";
+
+                textBoxLensName.Text = "New Lens";
+                textBoxLensName.Focus();
+                textBoxLensName.SelectAll();
+            }
+        }
+
+        /// <summary>
+        /// Composes the lens definition from GUI.
+        /// </summary>
+        /// <returns></returns>
+        private Lens ComposeLensDefinitionFromGUI()
+        {
+            int minFocalLength, maxFocalLength = 0;
+            float maxAperture, minAperture = 0;
+
+            string lensName = textBoxLensName.Text.Trim();
+            bool isPrime = checkBoxPrimeLens.Checked;
+
+            // Check name
+            if(String.IsNullOrEmpty(lensName))
+            {
+                if (MessageBox.Show(this, "Name must not be empty.", "Lens name", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                {
+                    textBoxLensName.Focus();
+                    textBoxLensName.SelectAll();
+                }
+                return null;
+            }
+
+            // Parse minimum focal length
+            if(!Int32.TryParse(textBoxMinFocalLength.Text, out minFocalLength))
+            {
+                if( MessageBox.Show(this, "Minimum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                {
+                    textBoxMinFocalLength.Focus();
+                    textBoxMinFocalLength.SelectAll();
+                }
+                return null;
+            }
+
+            // Parse maximum focal length
+            if(!isPrime && !Int32.TryParse(textBoxMaxFocalLength.Text, out maxFocalLength))
+            {
+                if (MessageBox.Show(this, "Maximum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                {
+                    textBoxMaxFocalLength.Focus();
+                    textBoxMaxFocalLength.SelectAll();
+                }
+                return null;
+            }
+
+            // Parse smallest aperture value
+            if (!Single.TryParse(textBoxMinMaxAperture.Text, NumberStyles.Any, CultureInfo.InvariantCulture, out maxAperture))
+            {
+                if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                {
+                    textBoxMinMaxAperture.Focus();
+                    textBoxMinMaxAperture.SelectAll();
+                }
+                return null;
+            }
+
+            // Parse largest aperture value
+            if (!isPrime && !Single.TryParse(textBoxMaxMaxAperture.Text, NumberStyles.Any, CultureInfo.InvariantCulture, out minAperture))
+            {
+                if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                {
+                    textBoxMaxMaxAperture.Focus();
+                    textBoxMaxMaxAperture.SelectAll();
+                }
+                return null;
+            }
+
+            // Compose
+            if (isPrime) return new Lens(lensName, minFocalLength, (float)Math.Round(maxAperture, 1)) {UseLensNameAsTag = checkBoxNameAsTag.Checked};
+            return new Lens(lensName, minFocalLength, maxFocalLength, (float)Math.Round(maxAperture, 1), (float)Math.Round(minAperture, 1)) { UseLensNameAsTag = checkBoxNameAsTag.Checked };
+        }
+
+        /// <summary>
+        /// The lens definition.
+        /// </summary>
+        private Lens _lens;
+
+        /// <summary>
+        /// Gets or sets the lens definition.
+        /// </summary>
+        /// <value>The lens.</value>
+        public Lens Lens
+        {
+            get { return _lens; }
+            set
+            {
+                if(_lens == value) return;
+                _lens = value;
+                SetLensDefinition(value);
+            }
+        }
+
+        /// <summary>
+        /// Handles the CheckedChanged event of the checkBoxPrimeLens control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void checkBoxPrimeLens_CheckedChanged(object sender, EventArgs e)
+        {
+            if(checkBoxPrimeLens.Checked)
+            {
+                labelFocalLengthDash.Text = "mm";
+                textBoxMaxFocalLength.Visible = false;
+                labelFocalLengthUnit.Visible = false;
+                textBoxMaxMaxAperture.Visible = false;
+                labelApertureDash.Visible = false;
+            }
+            else
+            {
+                labelFocalLengthDash.Text = "-";
+                textBoxMaxFocalLength.Visible = true;
+                labelFocalLengthUnit.Visible = true;
+                textBoxMaxMaxAperture.Visible = true;
+                labelApertureDash.Visible = true;
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the buttonOK control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void buttonOK_Click(object sender, EventArgs e)
+        {
+            Lens lens = ComposeLensDefinitionFromGUI();
+            if (lens != null)
+            {
+                // TODO: Check if there already is a lens with that name and prepend a number
+
+                Lens = lens;
+                Close();
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the buttonCancel control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            // TODO: Add message box
+            Close();
+        }
+
+        /// <summary>
+        /// Handles the KeyPress event of the textBoxMinMaxAperture control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
+        private void textBoxMinMaxAperture_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == ',') e.KeyChar = '.';
+        }
+
+        /// <summary>
+        /// Handles the KeyPress event of the textBoxMinMaxAperture control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
+        private void textBoxMaxMaxAperture_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == ',') e.KeyChar = '.';
+        }
+
+        /// <summary>
+        /// Handles the KeyPress event of the textBoxMinFocalLength control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
+        private void textBoxMinFocalLength_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if(e.KeyChar == '.' || e.KeyChar == ',') e.Handled = true;
+        }
+
+        /// <summary>
+        /// Handles the KeyPress event of the textBoxMaxFocalLength control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
+        private void textBoxMaxFocalLength_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == '.' || e.KeyChar == ',') e.Handled = true;
+        }
+    }
+}

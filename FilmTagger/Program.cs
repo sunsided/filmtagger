@@ -1,6 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
+using FilmTagger.gui.winforms;
 
 namespace FilmTagger
 {
@@ -14,7 +14,7 @@ namespace FilmTagger
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new MainForm());
+            Application.Run(new LensForm());
         }
     }
 }

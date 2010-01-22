@@ -5,10 +5,12 @@ using System.Globalization;
 
 namespace FilmTagger
 {
+    // TODO: Support serial number
+
     /// <summary>
     /// Class defining a lens setting
     /// </summary>
-    [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MaxAperture}-{MinAperture}")]
+    [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MaxAperture}-{MinMaxAperture}")]
     public sealed class Lens : ElementWithTags
     {
         /// <summary>
@@ -31,22 +33,13 @@ namespace FilmTagger
         /// <param name="name">The name.</param>
         /// <param name="focalLength">The focal length.</param>
         /// <param name="maxAperture">The maximum aperture (smallest number)</param>
-        /// <param name="minAperture">The minimum aperture (largest number)</param>
-        public Lens(string name, int focalLength, float maxAperture, float minAperture)
+        public Lens(string name, int focalLength, float maxAperture)
             :this(name, focalLength)
         {
             if (maxAperture < 0) throw new ArgumentOutOfRangeException("maxAperture", "Aperture value must be larger than zero.");
-            if (minAperture < 0) throw new ArgumentOutOfRangeException("minAperture", "Aperture value must be larger than zero.");
-            
-            // Swap min and max aperture if necessary
-            if(MinAperture < MaxAperture)
-            {
-                float tmp = MinAperture;
-                MinAperture = MaxAperture;
-                MaxAperture = tmp;
-            }
-            MinAperture = minAperture;
+
             MaxAperture = maxAperture;
+            MinMaxAperture = maxAperture;
         }
 
         /// <summary>
@@ -81,22 +74,22 @@ namespace FilmTagger
         /// <param name="minFocalLength">The minimum focal length.</param>
         /// <param name="maxFocalLength">The maximum focal length.</param>
         /// <param name="maxAperture">The maximum aperture (smallest number)</param>
-        /// <param name="minAperture">The minimum aperture (largest number)</param>
-        public Lens(string name, int minFocalLength, int maxFocalLength, float maxAperture, float minAperture)
+        /// <param name="minMaxAperture">The minimum aperture (largest number)</param>
+        public Lens(string name, int minFocalLength, int maxFocalLength, float maxAperture, float minMaxAperture)
             : this(name, minFocalLength, maxFocalLength)
         {
             if (maxAperture <= 0) throw new ArgumentOutOfRangeException("maxAperture", "Aperture value must be larger than zero.");
-            if (minAperture <= 0) throw new ArgumentOutOfRangeException("minAperture", "Aperture value must be larger than zero.");
+            if (minMaxAperture <= 0) throw new ArgumentOutOfRangeException("minMaxAperture", "Aperture value must be larger than zero.");
 
             // Swap min and max aperture if necessary
-            if (MinAperture < MaxAperture)
+            if (minMaxAperture < maxAperture)
             {
-                float tmp = MinAperture;
-                MinAperture = MaxAperture;
-                MaxAperture = tmp;
+                float tmp = minMaxAperture;
+                minMaxAperture = maxAperture;
+                maxAperture = tmp;
             }
             
-            MinAperture = minAperture;
+            MinMaxAperture = minMaxAperture;
             MaxAperture = maxAperture;
         }
 
@@ -122,7 +115,7 @@ namespace FilmTagger
         /// Gets or sets the length of the minimum aperture.
         /// </summary>
         /// <value>The length of the minimum aperture.</value>
-        public float MinAperture { get; private set; }
+        public float MinMaxAperture { get; private set; }
 
         /// <summary>
         /// Gets or sets the length of the maximum aperture.
@@ -158,8 +151,8 @@ namespace FilmTagger
                                                                  "{0}/10 {1}/10 {2}/10 {3}/10",
                                                                  MinFocalLength*10,
                                                                  MaxFocalLength*10,
-                                                                 (int) (MaxAperture*10),
-                                                                 (int) (MinAperture*10))));
+                                                                 (int) (Math.Round(MaxAperture, 1)*10),
+                                                                 (int) (Math.Round(MinMaxAperture, 1)*10))));
             list.Add(new CommandLineParameter("EXIF:MaxApertureValue", MaxAperture.ToString("0.0", CultureInfo.InvariantCulture)));
             if(UseLensNameAsTag) list.Add(new CommandLineParameter("Keywords", Name));
             return list;
