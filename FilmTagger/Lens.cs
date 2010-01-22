@@ -18,7 +18,9 @@ namespace FilmTagger
         /// <param name="focalLength">The focal length.</param>
         public Lens(string name, int focalLength)
         {
-            Name = name;
+            if(String.IsNullOrEmpty(name)) throw new ArgumentException("Name must not be empty", "name");
+
+            Name = name.Trim();
             MinFocalLength = focalLength;
             MaxFocalLength = focalLength;
         }
@@ -55,6 +57,18 @@ namespace FilmTagger
         /// <param name="maxFocalLength">The maximum focal length.</param>
         public Lens(string name, int minFocalLength, int maxFocalLength)
         {
+            if (String.IsNullOrEmpty(name)) throw new ArgumentException("Name must not be empty", "name");
+            if (maxFocalLength <= 0) throw new ArgumentOutOfRangeException("maxFocalLength", "Focal length value must be larger than zero.");
+            if (minFocalLength <= 0) throw new ArgumentOutOfRangeException("minFocalLength", "Focal length value must be larger than zero.");
+
+            // Swap min and max focal length if necessary
+            if (MaxFocalLength < MinFocalLength)
+            {
+                int tmp = MaxFocalLength;
+                MinFocalLength = MaxFocalLength;
+                MaxFocalLength = tmp;
+            }
+
             Name = name;
             MinFocalLength = minFocalLength;
             MaxFocalLength = maxFocalLength;

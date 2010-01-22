@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace FilmTagger
 {
@@ -122,5 +123,25 @@ namespace FilmTagger
         }
 
         #endregion
+
+        /// <summary>
+        /// Returns a <see cref="System.String"/> that represents this instance.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.String"/> that represents this instance.
+        /// </returns>
+        public override string ToString()
+        {
+            lock(_tags)
+            {
+                StringBuilder builder = new StringBuilder();
+                for(int i=0; i<_tags.Count; ++i)
+                {
+                    if (i > 0) builder.Append(", ");
+                    builder.Append(_tags[i]);
+                }
+                return builder.ToString();
+            }
+        }
     }
 }

@@ -1,26 +1,46 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 
 namespace FilmTagger
 {
     /// <summary>
     /// Class defining a film
     /// </summary>
-    [DebuggerDisplay("{Name}")]
+    [DebuggerDisplay("{Name} ({SensitivityISO})")]
     public sealed class Film : ElementWithTags
     {
+        /// <summary>
+        /// Use the ASA sensitivity as a tag (e.g. "400")
+        /// </summary>
+        public static bool TagSensitivityASA = true;
+
+        /// <summary>
+        /// Use the DIN sensitivity as a tag (e.g. "27°")
+        /// </summary>
+        public static bool TagSensitivityDIN = false;
+
+        /// <summary>
+        /// Use the DIN sensitivity as a tag (e.g. "400/27°")
+        /// </summary>
+        public static bool TagSensitivityISO = false;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
+        /// <param name="sensitivityASA">Sensitivity in ASA</param>
         /// <param name="filmType">The film type</param>
         /// <param name="filmColorType">The film color type</param>
-        public Film(string name, FilmType filmType, FilmColorType filmColorType)
+        public Film(string name, int sensitivityASA, FilmType filmType, FilmColorType filmColorType)
         {
-            Name = name;
+            if(String.IsNullOrEmpty(name)) throw new ArgumentException("Film name must not be null", "name");
+
+            Name = name.Trim();
             Type = filmType;
             ColorType = filmColorType;
+            SensitivityASA = sensitivityASA;
         }
 
         /// <summary>
@@ -28,6 +48,33 @@ namespace FilmTagger
         /// </summary>
         /// <value>The name.</value>
         public string Name { get; private set; }
+
+        /// <summary>
+        /// Film sensitivity in ASA
+        /// </summary>
+        public int SensitivityASA { get; private set; }
+
+        /// <summary>
+        /// Film sensitivity in DIN
+        /// </summary>
+        public int SensitivityDIN
+        {
+            get
+            {
+                return (int)(10.0D*Math.Log10(SensitivityASA) + 1.0D);
+            }
+        }
+
+        /// <summary>
+        /// Film sensitivity in ISO 5800:1987
+        /// </summary>
+        public string SensitivityISO
+        {
+            get
+            {
+                return SensitivityASA + "/" + SensitivityDIN + "°";
+            }
+        }
 
         /// <summary>
         /// The film type
@@ -51,6 +98,24 @@ namespace FilmTagger
             parameters.AddRange(FilmTypeTags.GetCommandLineParameters(Type));
             parameters.AddRange(FilmColorTypeTags.GetCommandLineParameters(ColorType));
             parameters.Add(new CommandLineParameter("Keywords", Name));
+            
+            if(TagSensitivityASA)
+            {
+                parameters.Add(new CommandLineParameter("Keywords", SensitivityASA.ToString(CultureInfo.InvariantCulture)));
+                parameters.Add(new CommandLineParameter("Keywords", SensitivityASA.ToString(CultureInfo.InvariantCulture) + " ASA"));
+            }
+            
+            if (TagSensitivityDIN)
+            {
+                parameters.Add(new CommandLineParameter("Keywords", SensitivityDIN.ToString(CultureInfo.InvariantCulture)+ "°"));
+                parameters.Add(new CommandLineParameter("Keywords", SensitivityDIN.ToString(CultureInfo.InvariantCulture) + "° DIN"));
+            }
+            
+            if (TagSensitivityISO)
+            {
+                parameters.Add(new CommandLineParameter("Keywords", SensitivityISO.ToString(CultureInfo.InvariantCulture)));
+            }
+            
             return parameters;
         }
 
@@ -61,12 +126,12 @@ namespace FilmTagger
         /// <summary>
         /// The film type tag list
         /// </summary>
-        public TypeTags<FilmType> FilmTypeTags = new TypeTags<FilmType>();
+        public static readonly TypeTags<FilmType> FilmTypeTags = new TypeTags<FilmType>();
 
         /// <summary>
         /// The film type tag list
         /// </summary>
-        public TypeTags<FilmColorType> FilmColorTypeTags = new TypeTags<FilmColorType>();
+        public static readonly TypeTags<FilmColorType> FilmColorTypeTags = new TypeTags<FilmColorType>();
 
         /// <summary>
         /// Film type tag list
