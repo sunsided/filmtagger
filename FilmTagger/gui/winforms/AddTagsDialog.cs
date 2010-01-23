@@ -36,53 +36,30 @@ namespace FilmTagger.gui.winforms
             // If there is no text, don't bother
             if (!String.IsNullOrEmpty(text))
             {
-                // If there are no quotes, perform a simple split
-                if (!text.Contains("\""))
-                {
-                    string[] tags = text.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
-                    for (int i = 0; i < tags.Length; ++i)
-                    {
-                        string tag = tags[i].Trim();
-                        if (String.IsNullOrEmpty(tag)) continue;
+                int lastIndex = 0, index;
+                int textLength = text.Length;
 
+                do
+                {
+                    index = FindNextComma(text, lastIndex);
+                    string substring = index >= 0
+                                          ? text.Substring(lastIndex, index - lastIndex)
+                                          : text.Substring((lastIndex));
+                    substring = UnescapeString(substring.Trim());
+                    if (substring != "\"" && !String.IsNullOrEmpty(substring))
+                    {
                         // Check for duplicates
-                        string tagComparison = tag.ToUpperInvariant();
-                        if(internalKeywordList.Contains(tagComparison)) continue;
-                        internalKeywordList.Add(tagComparison);
-
-                        // Add keyword
-                        _keywords.Add(tag);
-                    }
-                }
-                else // So there are quotes. Let the games begin.
-                {
-                    int lastIndex = 0, index;
-                    int textLength = text.Length;
-
-                    do
-                    {
-                        index = FindNextComma(text, lastIndex);
-                        string substring = index >= 0
-                                              ? text.Substring(lastIndex, index - lastIndex)
-                                              : text.Substring((lastIndex));
-                        substring = substring.Trim();
-                        if (substring != "\"" && !String.IsNullOrEmpty(substring))
+                        string tagComparison = substring.ToUpperInvariant();
+                        if (!internalKeywordList.Contains(tagComparison))
                         {
-                            substring = RemoveQuotes(substring);
+                            internalKeywordList.Add(tagComparison);
 
-                            // Check for duplicates
-                            string tagComparison = substring.ToUpperInvariant();
-                            if (!internalKeywordList.Contains(tagComparison))
-                            {
-                                internalKeywordList.Add(tagComparison);
-
-                                // Add keyword
-                                _keywords.Add(substring);
-                            }
+                            // Add keyword
+                            _keywords.Add(substring);
                         }
-                        lastIndex = index + 1;
-                    } while (lastIndex < textLength && index > -1);
-                }
+                    }
+                    lastIndex = index + 1;
+                } while (lastIndex < textLength && index > -1);
             }
 
             // Show count
@@ -91,25 +68,24 @@ namespace FilmTagger.gui.winforms
         }
 
         /// <summary>
-        /// Removes the quotes.
+        /// Unescapes the string.
         /// </summary>
         /// <param name="text">The text.</param>
         /// <returns></returns>
-        private static string RemoveQuotes(string text)
+        private static string UnescapeString(string text)
         {
-            int length = text.Length;
-            bool keepChar = false;
-            StringBuilder builder = new StringBuilder(length);
-            for(int i=0; i<length; ++i)
+            StringBuilder builder = new StringBuilder(text.Length);
+            bool keep = false;
+            for(int i=0; i<text.Length; ++i)
             {
                 char c = text[i];
-                if (c == '\\') 
+                if(!keep && c == '\\')
                 {
-                    keepChar = true;
+                    keep = true;
                     continue;
                 }
-                if (keepChar || c != '"') builder.Append(c);
-                keepChar = false;
+                builder.Append(c);
+                keep = false;
             }
             return builder.ToString();
         }
@@ -122,31 +98,19 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private static int FindNextComma(string text, int startIndex)
         {
-            char[] fullSet = new [] {'"', ','};
-            char[] reducedSet = new [] {'"'};
-            char[] currentSet = fullSet;
-
             do
             {
-                int index = text.IndexOfAny(currentSet, startIndex);
+                int index = text.IndexOf(',', startIndex);
                 if (index == -1) return -1;
 
-                // If the character found is a comma, return immediately
-                if (text[index] == ',') return index;
-
-                // The found character was a quote, so check for the next quote
-                if (index == 0 || text[index - 1] != '\\') // test for escape
+                // skip escaped comma
+                if( index > 0 && text[index-1] == '\\')
                 {
-                    if (currentSet == reducedSet)
-                    {
-                        currentSet = fullSet;
-                    }
-                    else
-                    {
-                        currentSet = reducedSet;
-                    }
+                    startIndex = index + 1;
+                    continue;
                 }
-                startIndex = index + 1;
+
+                if (text[index] == ',') return index;
             } while (true);
 
         }
