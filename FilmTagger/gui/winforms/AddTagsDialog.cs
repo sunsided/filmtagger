@@ -98,21 +98,37 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private static int FindNextComma(string text, int startIndex)
         {
-            do
-            {
-                int index = text.IndexOf(',', startIndex);
-                if (index == -1) return -1;
+            bool isInQuotes = false;
+            bool isEscaped = false;
 
-                // skip escaped comma
-                if( index > 0 && text[index-1] == '\\')
+            for(int i=startIndex; i<text.Length; ++i)
+            {
+                char c = text[i];
+                
+                // Check for escape character
+                if( c=='\\')
                 {
-                    startIndex = index + 1;
+                    isEscaped = true;
                     continue;
                 }
 
-                if (text[index] == ',') return index;
-            } while (true);
+                // If the character is not escaped
+                if (!isEscaped)
+                {
+                    if (!isInQuotes && c == ',') return i;
+                    if (!isInQuotes && c == '"')
+                    {
+                        isInQuotes = true;
+                    }
+                    else if (c == '"')
+                    {
+                        isInQuotes = false;
+                    }
+                }
 
+                isEscaped = false;
+            }
+            return -1;
         }
 
         /// <summary>
@@ -136,6 +152,26 @@ namespace FilmTagger.gui.winforms
             {
                 Debug.WriteLine(_keywords[i]);
             }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the buttonOK control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void buttonOK_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        /// <summary>
+        /// Handles the Click event of the buttonCancel control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }
