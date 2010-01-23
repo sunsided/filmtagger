@@ -14,7 +14,7 @@ namespace FilmTagger
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new AddTagsDialog());
+            Application.Run(new LensForm());
         }
     }
 }

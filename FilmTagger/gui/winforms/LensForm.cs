@@ -126,9 +126,18 @@ namespace FilmTagger.gui.winforms
                 return null;
             }
 
+            // Get the tags
+            string[] tags = tagTextBox.Keywords;
+
             // Compose
-            if (isPrime) return new Lens(lensName, minFocalLength, (float)Math.Round(maxAperture, 1)) {UseLensNameAsTag = checkBoxNameAsTag.Checked};
-            return new Lens(lensName, minFocalLength, maxFocalLength, (float)Math.Round(maxAperture, 1), (float)Math.Round(minAperture, 1)) { UseLensNameAsTag = checkBoxNameAsTag.Checked };
+            Lens lens;
+            if (isPrime) lens = new Lens(lensName, minFocalLength, (float) Math.Round(maxAperture, 1));
+            else lens = new Lens(lensName, minFocalLength, maxFocalLength, (float) Math.Round(maxAperture, 1), (float) Math.Round(minAperture, 1));
+
+            // Set common values and tags
+            lens.UseLensNameAsTag = checkBoxNameAsTag.Checked;
+            lens.AddTags(tags);
+            return lens;
         }
 
         /// <summary>

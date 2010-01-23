@@ -43,7 +43,9 @@
             this.checkBoxNameAsTag = new System.Windows.Forms.CheckBox();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.labelInfo = new System.Windows.Forms.Label();
+            this.tagTextBox = new FilmTagger.gui.winforms.TagTextBox();
             this.SuspendLayout();
             // 
             // labelLensName
@@ -61,7 +63,7 @@
                         | System.Windows.Forms.AnchorStyles.Right)));
             this.textBoxLensName.Location = new System.Drawing.Point(97, 12);
             this.textBoxLensName.Name = "textBoxLensName";
-            this.textBoxLensName.Size = new System.Drawing.Size(292, 20);
+            this.textBoxLensName.Size = new System.Drawing.Size(300, 20);
             this.textBoxLensName.TabIndex = 1;
             this.textBoxLensName.Text = "New Lens";
             // 
@@ -171,10 +173,10 @@
             // buttonOK
             // 
             this.buttonOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonOK.Location = new System.Drawing.Point(322, 164);
+            this.buttonOK.Location = new System.Drawing.Point(322, 261);
             this.buttonOK.Name = "buttonOK";
             this.buttonOK.Size = new System.Drawing.Size(75, 23);
-            this.buttonOK.TabIndex = 13;
+            this.buttonOK.TabIndex = 15;
             this.buttonOK.Text = "&OK";
             this.buttonOK.UseVisualStyleBackColor = true;
             this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
@@ -183,24 +185,43 @@
             // 
             this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonCancel.Location = new System.Drawing.Point(241, 164);
+            this.buttonCancel.Location = new System.Drawing.Point(241, 261);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(75, 23);
-            this.buttonCancel.TabIndex = 14;
+            this.buttonCancel.TabIndex = 16;
             this.buttonCancel.Text = "&Cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
-            // label1
+            // label2
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.Red;
-            this.label1.Location = new System.Drawing.Point(12, 169);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(138, 13);
-            this.label1.TabIndex = 15;
-            this.label1.Text = "TODO: Additional Tags";
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(12, 140);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(53, 13);
+            this.label2.TabIndex = 13;
+            this.label2.Text = "&Keywords";
+            // 
+            // labelInfo
+            // 
+            this.labelInfo.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.labelInfo.Location = new System.Drawing.Point(94, 140);
+            this.labelInfo.Name = "labelInfo";
+            this.labelInfo.Size = new System.Drawing.Size(303, 31);
+            this.labelInfo.TabIndex = 17;
+            this.labelInfo.Text = "Enter the keywords in the textbox. Use a comma to separate multiple keywords, i.e" +
+                ". \'beach, sunset\'.";
+            // 
+            // tagTextBox
+            // 
+            this.tagTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+                        | System.Windows.Forms.AnchorStyles.Right)));
+            this.tagTextBox.Location = new System.Drawing.Point(97, 174);
+            this.tagTextBox.Multiline = true;
+            this.tagTextBox.Name = "tagTextBox";
+            this.tagTextBox.Size = new System.Drawing.Size(300, 69);
+            this.tagTextBox.TabIndex = 14;
             // 
             // LensForm
             // 
@@ -208,8 +229,10 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.buttonCancel;
-            this.ClientSize = new System.Drawing.Size(409, 199);
-            this.Controls.Add(this.label1);
+            this.ClientSize = new System.Drawing.Size(409, 296);
+            this.Controls.Add(this.labelInfo);
+            this.Controls.Add(this.tagTextBox);
+            this.Controls.Add(this.label2);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonOK);
             this.Controls.Add(this.checkBoxNameAsTag);
@@ -252,6 +275,8 @@
         private System.Windows.Forms.CheckBox checkBoxNameAsTag;
         private System.Windows.Forms.Button buttonOK;
         private System.Windows.Forms.Button buttonCancel;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private TagTextBox tagTextBox;
+        private System.Windows.Forms.Label labelInfo;
     }
 }

@@ -58,6 +58,12 @@
     <Compile Include="gui\winforms\LensForm.Designer.cs">
       <DependentUpon>LensForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="gui\winforms\TagTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\TagTextBox.Designer.cs">
+      <DependentUpon>TagTextBox.cs</DependentUpon>
+    </Compile>
     <Compile Include="IGetCommandLineParameter.cs" />
     <Compile Include="Lens.cs" />
     <Compile Include="gui\winforms\MainForm.cs">
