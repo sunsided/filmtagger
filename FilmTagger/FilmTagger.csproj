@@ -46,6 +46,12 @@
     <Compile Include="FilmColorType.cs" />
     <Compile Include="Film.cs" />
     <Compile Include="FilmType.cs" />
+    <Compile Include="gui\winforms\AddTagsDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\AddTagsDialog.Designer.cs">
+      <DependentUpon>AddTagsDialog.cs</DependentUpon>
+    </Compile>
     <Compile Include="gui\winforms\LensForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -62,6 +68,9 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="gui\winforms\AddTagsDialog.resx">
+      <DependentUpon>AddTagsDialog.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="gui\winforms\LensForm.resx">
       <DependentUpon>LensForm.cs</DependentUpon>
     </EmbeddedResource>
