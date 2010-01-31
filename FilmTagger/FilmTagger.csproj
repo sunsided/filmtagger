@@ -67,6 +67,7 @@
     </Compile>
     <Compile Include="IGetCommandLineParameter.cs" />
     <Compile Include="InternalIdManager.cs" />
+    <Compile Include="io\TagXmlIo.cs" />
     <Compile Include="io\IXmlIo.cs" />
     <Compile Include="io\LensXmlIo.cs" />
     <Compile Include="Lens.cs" />

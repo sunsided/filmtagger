@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Text;
 using System.Xml;
 
 namespace FilmTagger.io
@@ -38,23 +36,32 @@ namespace FilmTagger.io
         /// <param name="instance">The instance to write</param>
         public void WriteToXml(XmlWriter writer, Lens instance)
         {
-            writer.WriteStartElement("Lens");
+            writer.WriteStartElement(XmlTag);
+            uint id = InternalIdManager.GetId(instance);
+            if (id > 0) writer.WriteAttributeString("id", id.ToString(CultureInfo.InvariantCulture));
             writer.WriteAttributeString("isPrime", instance.IsPrime ? "true" : "false");
             
+            // Write the name
             writer.WriteStartElement("Name");
             writer.WriteAttributeString("useAsTag", instance.UseLensNameAsTag ? "true" : "false");
             writer.WriteCData(instance.Name);
             writer.WriteEndElement();
 
+            // Write the focal length(s)
             writer.WriteStartElement("FocalLength");
             writer.WriteAttributeString("smallestValue", instance.MinFocalLength.ToString(CultureInfo.InvariantCulture));
             if (!instance.IsPrime) writer.WriteAttributeString("largestValue", instance.MaxFocalLength.ToString(CultureInfo.InvariantCulture));
             writer.WriteEndElement();
 
+            // Write the aperture value(s)
             writer.WriteStartElement("Aperture");
             writer.WriteAttributeString("smallestValue", instance.MinMaxAperture.ToString("0.0", CultureInfo.InvariantCulture));
             if (!instance.IsPrime) writer.WriteAttributeString("largestValue", instance.MaxAperture.ToString("0.0", CultureInfo.InvariantCulture));
             writer.WriteEndElement();
+
+            // Write the tags
+            TagXmlIo tags = new TagXmlIo();
+            tags.WriteToXml(writer, instance);
 
             writer.WriteEndElement();
         }

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Text;
 
 namespace FilmTagger
 {
@@ -10,6 +9,28 @@ namespace FilmTagger
     /// </summary>
     public static class InternalIdManager
     {
+
+        /// <summary>
+        /// The result of an operation
+        /// </summary>
+        public enum RegistrationResult
+        {
+            /// <summary>
+            /// Operation was successful
+            /// </summary>
+            Success = 0,
+
+            /// <summary>
+            /// The id was already known
+            /// </summary>
+            IdAlreadyKnown,
+
+            /// <summary>
+            /// The element was already known
+            /// </summary>
+            ElementAlreadyKnown
+        }
+
         #region ElementIdEventArgs class
 
         /// <summary>
@@ -115,6 +136,8 @@ namespace FilmTagger
         /// <returns>The ID or <c>0</c> (zero), if the element was unknown.</returns>
         public static uint GetId(ElementWithId element)
         {
+            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
+
             lock(LockObject)
             {
                 if (!ElementIdMap.ContainsKey(element)) return 0;
@@ -129,6 +152,7 @@ namespace FilmTagger
         /// <returns>The ID.</returns>
         public static uint GetOrCreateId(ElementWithId element)
         {
+            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
             uint newId = 0;
 
             try
@@ -168,12 +192,70 @@ namespace FilmTagger
         }
 
         /// <summary>
+        /// Registers a known ID
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <param name="id">The id</param>
+        /// <returns><c>true</c> if the id was registered, <c>false</c> otherwise</returns>
+        public static RegistrationResult RegisterKnownId(ElementWithId element, uint id)
+        {
+            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
+            if (id == 0) throw new ArgumentOutOfRangeException("id", id, "ID must not be zero.");
+
+            bool registered = false;
+
+            try
+            {
+                lock (LockObject)
+                {
+                    if (ElementIdMap.ContainsKey(element)) return RegistrationResult.ElementAlreadyKnown;
+                    else if (IdElementMap.ContainsKey(id)) return RegistrationResult.IdAlreadyKnown;
+
+                    // Add entry
+                    ElementIdMap.Add(element, id);
+                    IdElementMap.Add(id, element);
+
+                    // Set ID
+                    if(FreeIdList.Contains(id))
+                    {
+                        FreeIdList.Remove(id);
+                    }
+                    else
+                    {
+                        Trace.Assert(id > _largestKnownId, "ID for registration is smaller or equal to largest known ID");
+
+                        // Add missing IDs to the free ID list
+                        uint startIndex = _largestKnownId + 1;
+                        _largestKnownId = id;
+
+                        for(uint i=startIndex; i<id; ++i)
+                        {
+                            FreeIdList.Add(i);
+                        }
+                        FreeIdList.Sort();
+                    }
+
+                    // Mark for event invocation and return
+                    registered = true;
+                    return RegistrationResult.Success;
+                }
+            }
+            finally
+            {
+                // Invoke event if necessary
+                if (registered) InvokeElementRegistered(id, element);
+            }
+        }
+
+        /// <summary>
         /// Gets the element with the given ID.
         /// </summary>
         /// <param name="id">The id.</param>
         /// <returns>The element or <c>null</c> if the ID was unknown.</returns>
         public static ElementWithId GetElement(uint id)
         {
+            if (id == 0) throw new ArgumentOutOfRangeException("id", id, "ID must not be zero.");
+
             lock(LockObject)
             {
                 if(!IdElementMap.ContainsKey(id)) return null;
@@ -188,6 +270,8 @@ namespace FilmTagger
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(uint id)
         {
+            if (id == 0) throw new ArgumentOutOfRangeException("id", id, "ID must not be zero.");
+
             ElementWithId removedElement = null;
 
             try
@@ -232,6 +316,7 @@ namespace FilmTagger
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(ElementWithId element)
         {
+            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
             uint removedId = 0;
 
             try

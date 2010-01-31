@@ -1,6 +1,10 @@
 ﻿using System;
+using System.Diagnostics;
+using System.Text;
 using System.Windows.Forms;
+using System.Xml;
 using FilmTagger.gui.winforms;
+using FilmTagger.io;
 
 namespace FilmTagger
 {
@@ -14,7 +18,19 @@ namespace FilmTagger
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new LensForm());
+
+            LensForm form = new LensForm();
+            Application.Run(form);
+
+            Lens lens = form.Lens;
+
+            StringBuilder xml = new StringBuilder();
+            XmlWriter writer = XmlWriter.Create(xml);
+            io.LensXmlIo io = new LensXmlIo();
+            io.WriteToXml(writer, lens);
+            writer.Flush();
+
+            Debugger.Break();
         }
     }
 }
