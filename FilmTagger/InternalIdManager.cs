@@ -1,0 +1,227 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+
+namespace FilmTagger
+{
+    /// <summary>
+    /// Management class for internal element IDs
+    /// </summary>
+    public static class InternalIdManager
+    {
+        /// <summary>
+        /// Event arguments for Element/ID based events
+        /// </summary>
+        public sealed class ElementIdEventArgs : EventArgs
+        {
+            /// <summary>
+            /// Initializes a new instance of the <see cref="ElementIdEventArgs"/> class.
+            /// </summary>
+            /// <param name="id">The id.</param>
+            /// <param name="element">The element.</param>
+            internal ElementIdEventArgs(uint id, ElementWithId element)
+            {
+                Id = id;
+                Element = element;
+            }
+
+            /// <summary>
+            /// Gets the id.
+            /// </summary>
+            /// <value>The id.</value>
+            public uint Id { get; private set; }
+
+            /// <summary>
+            /// Gets the element.
+            /// </summary>
+            /// <value>The element.</value>
+            public ElementWithId Element { get; private set; }
+        }
+
+        /// <summary>
+        /// The internal dictionary that maps IDs to elements
+        /// </summary>
+        private static readonly IDictionary<uint, ElementWithId> IdElementMap = new Dictionary<uint, ElementWithId>();
+
+        /// <summary>
+        /// The internal dictionary that maps IDs to elements
+        /// </summary>
+        private static readonly IDictionary<ElementWithId, uint> ElementIdMap = new Dictionary<ElementWithId, uint>();
+
+        /// <summary>
+        /// A sorted list of available IDs (smallest number first)
+        /// </summary>
+        private static readonly List<uint> FreeIdList = new List<uint>();
+
+        /// <summary>
+        /// Object used for thread synchronization
+        /// </summary>
+        private static readonly object LockObject = new object();
+
+        /// <summary>
+        /// The largest known ID
+        /// </summary>
+        private static uint _largestKnownId;
+
+        #region Events
+
+        /// <summary>
+        /// Occurs when an element was unregistered
+        /// </summary>
+        public static event EventHandler<ElementIdEventArgs> ElementUnregistered;
+
+        /// <summary>
+        /// Invokes the element unregistered event
+        /// </summary>
+        /// <param name="id">The id</param>
+        /// <param name="element">The element</param>
+        private static void InvokeElementUnregistered(uint id, ElementWithId element)
+        {
+            EventHandler<ElementIdEventArgs> unregistered = ElementUnregistered;
+            if (unregistered != null) unregistered(null, new ElementIdEventArgs(id, element));
+        }
+
+        /// <summary>
+        /// Occurs when an element was registered
+        /// </summary>
+        public static event EventHandler<ElementIdEventArgs> ElementRegistered;
+
+        /// <summary>
+        /// Invokes the element registered event
+        /// </summary>
+        /// <param name="id">The id</param>
+        /// <param name="element">The element</param>
+        private static void InvokeElementRegistered(uint id, ElementWithId element)
+        {
+            EventHandler<ElementIdEventArgs> registered = ElementRegistered;
+            if (registered != null) registered(null, new ElementIdEventArgs(id, element));
+        }
+
+        #endregion
+
+        /// <summary>
+        /// Gets an id, but does not create a new entry if the element was unknown.
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <returns>The ID or <c>0</c> (zero), if the element was unknown.</returns>
+        public static uint GetId(ElementWithId element)
+        {
+            lock(LockObject)
+            {
+                if (!ElementIdMap.ContainsKey(element)) return 0;
+                return ElementIdMap[element];
+            }
+        }
+
+        /// <summary>
+        /// Gets an id and creates a new entry if the element was unknown.
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <returns>The ID.</returns>
+        public static uint GetOrCreateId(ElementWithId element)
+        {
+            lock (LockObject)
+            {
+                // If the element is known, return it's ID
+                if (ElementIdMap.ContainsKey(element)) return ElementIdMap[element];
+
+                // If there is an old ID available in the list, use that
+                uint id;
+                if(FreeIdList.Count > 0)
+                {
+                    id = FreeIdList[0];
+                    FreeIdList.RemoveAt(0);
+                }
+                else // increase the largest known ID number and use it as the new ID
+                {
+                    id = ++_largestKnownId;
+                }
+                Debug.Assert(id > 0, "ID out of range. Expected value greater than zero, but got: " + id);
+
+                // Add entries and return
+                ElementIdMap.Add(element, id);
+                IdElementMap.Add(id, element);
+                return id;
+            }
+        }
+
+        /// <summary>
+        /// Gets the element with the given ID.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <returns>The element or <c>null</c> if the ID was unknown.</returns>
+        public static ElementWithId GetElement(uint id)
+        {
+            lock(LockObject)
+            {
+                if(!IdElementMap.ContainsKey(id)) return null;
+                return IdElementMap[id];
+            }
+        }
+
+        /// <summary>
+        /// Frees an id (unregisteres an element)
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
+        public static bool FreeId(uint id)
+        {
+            lock(LockObject)
+            {
+                // Sanity check
+                if(!IdElementMap.ContainsKey(id)) return false;
+
+                // Remove the element
+                ElementWithId element = IdElementMap[id];
+                IdElementMap.Remove(id);
+                ElementIdMap.Remove(element);
+
+                // Mark ID as free
+                if (id == _largestKnownId)
+                {
+                    --_largestKnownId;
+                }
+                else
+                {
+                    FreeIdList.Add(id);
+                    FreeIdList.Sort();
+                }
+
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Frees an id (unregisteres an element)
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
+        public static bool FreeId(ElementWithId element)
+        {
+            lock(LockObject)
+            {
+                // Get the ID
+                uint id = GetId(element);
+                if (id == 0) return false;
+
+                // Remove entries
+                ElementIdMap.Remove(element);
+                IdElementMap.Remove(id);
+
+                // Mark ID as free
+                if( id == _largestKnownId)
+                {
+                    --_largestKnownId;
+                }
+                else
+                {
+                    FreeIdList.Add(id);
+                    FreeIdList.Sort();
+                }
+
+                return true;
+            }
+        }
+    }
+}

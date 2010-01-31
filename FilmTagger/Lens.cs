@@ -11,7 +11,7 @@ namespace FilmTagger
     /// Class defining a lens setting
     /// </summary>
     [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MaxAperture}-{MinMaxAperture}")]
-    public sealed class Lens : ElementWithTags
+    public sealed class Lens : ElementWithId
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
@@ -112,15 +112,15 @@ namespace FilmTagger
         public int MaxFocalLength { get; private set; }
 
         /// <summary>
-        /// Gets or sets the length of the minimum aperture.
+        /// Gets or sets the minimum aperture value.
         /// </summary>
-        /// <value>The length of the minimum aperture.</value>
+        /// <value>The minimum aperture value.</value>
         public float MinMaxAperture { get; private set; }
 
         /// <summary>
-        /// Gets or sets the length of the maximum aperture.
+        /// Gets or sets the maximum aperture value.
         /// </summary>
-        /// <value>The length of the maximum aperture.</value>
+        /// <value>The maximum aperture value.</value>
         public float MaxAperture { get; private set; }
 
         /// <summary>

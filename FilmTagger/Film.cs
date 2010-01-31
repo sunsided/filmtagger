@@ -9,7 +9,7 @@ namespace FilmTagger
     /// Class defining a film
     /// </summary>
     [DebuggerDisplay("{Name} ({SensitivityISO})")]
-    public sealed class Film : ElementWithTags
+    public sealed class Film : ElementWithId
     {
         /// <summary>
         /// Use the ASA sensitivity as a tag (e.g. "400")

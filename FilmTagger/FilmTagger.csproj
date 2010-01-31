@@ -65,6 +65,8 @@
       <DependentUpon>TagTextBox.cs</DependentUpon>
     </Compile>
     <Compile Include="IGetCommandLineParameter.cs" />
+    <Compile Include="io\IXmlIo.cs" />
+    <Compile Include="io\LensXmlIo.cs" />
     <Compile Include="Lens.cs" />
     <Compile Include="gui\winforms\MainForm.cs">
       <SubType>Form</SubType>

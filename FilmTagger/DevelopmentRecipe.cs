@@ -8,7 +8,7 @@ namespace FilmTagger
     /// <summary>
     /// Class defining a development recipe
     /// </summary>
-    public sealed class DevelopmentRecipe : ElementWithTags
+    public sealed class DevelopmentRecipe : ElementWithId
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.

@@ -7,7 +7,7 @@ namespace FilmTagger
     /// Class defining a developer
     /// </summary>
     [DebuggerDisplay("{Name}")]
-    public sealed class Developer : ElementWithTags
+    public sealed class Developer : ElementWithId
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
