@@ -79,6 +79,24 @@ namespace FilmTagger
         }
 
         /// <summary>
+        /// Adds a list of tags.
+        /// </summary>
+        /// <param name="tags">The tags.</param>
+        public void AddTags(ElementWithTags tags)
+        {
+            if (tags == null) throw new ArgumentNullException("tags", "Tag list must not be null");
+            lock (_tags)
+            {
+                for (int i = 0; i < tags._tags.Count; ++i)
+                {
+                    string tag = tags._tags[i];
+                    if (_tags.Contains(tag)) continue;
+                    _tags.Add(tag);
+                }
+            }
+        }
+
+        /// <summary>
         /// Removes a tag.
         /// </summary>
         /// <param name="tag">The tag.</param>

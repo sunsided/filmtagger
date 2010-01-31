@@ -12,6 +12,11 @@ namespace FilmTagger.io
         #region Implementation of IXmlIo<Lens>
 
         /// <summary>
+        /// The XML tag of this element (upper case, culture invariant)
+        /// </summary>
+        public const string XmlTagUpperInvariant = "TAGS";
+
+        /// <summary>
         /// The XML tag of this element
         /// </summary>
         public string XmlTag
@@ -23,11 +28,27 @@ namespace FilmTagger.io
         /// Loads a new instance from an XML reader
         /// </summary>
         /// <param name="reader">The reader to use</param>
-        /// <param name="instance"></param>
         /// <returns>The loaded instance</returns>
-        public void LoadFromXml(XmlReader reader, ref ElementWithTags instance)
+        public ElementWithTags LoadFromXml(XmlReader reader)
         {
-            throw new NotImplementedException();
+            // Skip file start
+            if (reader.NodeType == XmlNodeType.None) reader.Read();
+            if (reader.NodeType == XmlNodeType.XmlDeclaration) reader.Read();
+
+            // Check for correct node type and name
+            if (reader.NodeType != XmlNodeType.Element) throw new ApplicationException("Cannot read Tags entity from the given XML position. Node type: " + reader.NodeType);
+            if (!String.Equals(XmlTag, reader.Name, StringComparison.InvariantCultureIgnoreCase)) throw new ApplicationException("Cannot read Tags entity from the given XML position. Node name: " + reader.Name);
+
+            ElementWithTags element = new ElementWithTags();
+
+            if(!reader.ReadToDescendant("Tag")) return element;
+            do
+            {
+                string value = reader.ReadElementContentAsString();
+                element.AddTag(value);
+            } while (String.Equals("Tag", reader.Name) || reader.ReadToNextSibling("Tag"));
+
+            return element;
         }
 
         /// <summary>

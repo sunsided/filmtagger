@@ -41,8 +41,8 @@ namespace FilmTagger.gui.winforms
                 textBoxLensName.Text = lens.Name;
                 textBoxMinFocalLength.Text = lens.MinFocalLength.ToString(CultureInfo.InvariantCulture);
                 textBoxMaxFocalLength.Text = lens.MaxFocalLength.ToString(CultureInfo.InvariantCulture);
-                textBoxMinMaxAperture.Text = lens.MaxAperture.ToString("0.0", CultureInfo.InvariantCulture);
-                textBoxMaxMaxAperture.Text = lens.MinMaxAperture.ToString("0.0", CultureInfo.InvariantCulture);
+                textBoxMinMaxAperture.Text = lens.MinApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
+                textBoxMaxMaxAperture.Text = lens.MaxApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
             }
             else
             {
