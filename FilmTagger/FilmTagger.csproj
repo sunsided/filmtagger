@@ -40,6 +40,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CommandLineParameter.cs" />
+    <Compile Include="ElementWithId.cs" />
     <Compile Include="DevelopmentRecipe.cs" />
     <Compile Include="Developer.cs" />
     <Compile Include="ElementWithTags.cs" />
@@ -65,6 +66,7 @@
       <DependentUpon>TagTextBox.cs</DependentUpon>
     </Compile>
     <Compile Include="IGetCommandLineParameter.cs" />
+    <Compile Include="InternalIdManager.cs" />
     <Compile Include="io\IXmlIo.cs" />
     <Compile Include="io\LensXmlIo.cs" />
     <Compile Include="Lens.cs" />

@@ -10,6 +10,8 @@ namespace FilmTagger
     /// </summary>
     public static class InternalIdManager
     {
+        #region ElementIdEventArgs class
+
         /// <summary>
         /// Event arguments for Element/ID based events
         /// </summary>
@@ -39,6 +41,10 @@ namespace FilmTagger
             public ElementWithId Element { get; private set; }
         }
 
+        #endregion
+
+        #region Properties
+
         /// <summary>
         /// The internal dictionary that maps IDs to elements
         /// </summary>
@@ -63,6 +69,8 @@ namespace FilmTagger
         /// The largest known ID
         /// </summary>
         private static uint _largestKnownId;
+
+        #endregion
 
         #region Events
 
@@ -121,28 +129,41 @@ namespace FilmTagger
         /// <returns>The ID.</returns>
         public static uint GetOrCreateId(ElementWithId element)
         {
-            lock (LockObject)
+            uint newId = 0;
+
+            try
             {
-                // If the element is known, return it's ID
-                if (ElementIdMap.ContainsKey(element)) return ElementIdMap[element];
-
-                // If there is an old ID available in the list, use that
-                uint id;
-                if(FreeIdList.Count > 0)
+                lock (LockObject)
                 {
-                    id = FreeIdList[0];
-                    FreeIdList.RemoveAt(0);
-                }
-                else // increase the largest known ID number and use it as the new ID
-                {
-                    id = ++_largestKnownId;
-                }
-                Debug.Assert(id > 0, "ID out of range. Expected value greater than zero, but got: " + id);
+                    // If the element is known, return it's ID
+                    if (ElementIdMap.ContainsKey(element)) return ElementIdMap[element];
 
-                // Add entries and return
-                ElementIdMap.Add(element, id);
-                IdElementMap.Add(id, element);
-                return id;
+                    // If there is an old ID available in the list, use that
+                    uint id;
+                    if (FreeIdList.Count > 0)
+                    {
+                        id = FreeIdList[0];
+                        FreeIdList.RemoveAt(0);
+                    }
+                    else // increase the largest known ID number and use it as the new ID
+                    {
+                        id = ++_largestKnownId;
+                    }
+                    Debug.Assert(id > 0, "ID out of range. Expected value greater than zero, but got: " + id);
+
+                    // Add entries
+                    ElementIdMap.Add(element, id);
+                    IdElementMap.Add(id, element);
+
+                    // Mark ID for event invocation and return
+                    newId = id;
+                    return id;
+                }
+            }
+            finally
+            {
+                // Invoke event if necessary
+                if(newId > 0) InvokeElementRegistered(newId, element);
             }
         }
 
@@ -167,28 +188,40 @@ namespace FilmTagger
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(uint id)
         {
-            lock(LockObject)
+            ElementWithId removedElement = null;
+
+            try
             {
-                // Sanity check
-                if(!IdElementMap.ContainsKey(id)) return false;
-
-                // Remove the element
-                ElementWithId element = IdElementMap[id];
-                IdElementMap.Remove(id);
-                ElementIdMap.Remove(element);
-
-                // Mark ID as free
-                if (id == _largestKnownId)
+                lock (LockObject)
                 {
-                    --_largestKnownId;
-                }
-                else
-                {
-                    FreeIdList.Add(id);
-                    FreeIdList.Sort();
-                }
+                    // Sanity check
+                    if (!IdElementMap.ContainsKey(id)) return false;
 
-                return true;
+                    // Remove the element
+                    ElementWithId element = IdElementMap[id];
+                    IdElementMap.Remove(id);
+                    ElementIdMap.Remove(element);
+
+                    // Mark ID as free
+                    if (id == _largestKnownId)
+                    {
+                        --_largestKnownId;
+                    }
+                    else
+                    {
+                        FreeIdList.Add(id);
+                        FreeIdList.Sort();
+                    }
+
+                    // Mark element for event invocation and return
+                    removedElement = element;
+                    return true;
+                }
+            }
+            finally
+            {
+                // Invoke event if necessary
+                if(removedElement != null) InvokeElementUnregistered(id, removedElement);
             }
         }
 
@@ -199,28 +232,40 @@ namespace FilmTagger
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(ElementWithId element)
         {
-            lock(LockObject)
+            uint removedId = 0;
+
+            try
             {
-                // Get the ID
-                uint id = GetId(element);
-                if (id == 0) return false;
-
-                // Remove entries
-                ElementIdMap.Remove(element);
-                IdElementMap.Remove(id);
-
-                // Mark ID as free
-                if( id == _largestKnownId)
+                lock (LockObject)
                 {
-                    --_largestKnownId;
-                }
-                else
-                {
-                    FreeIdList.Add(id);
-                    FreeIdList.Sort();
-                }
+                    // Get the ID
+                    uint id = GetId(element);
+                    if (id == 0) return false;
 
-                return true;
+                    // Remove entries
+                    ElementIdMap.Remove(element);
+                    IdElementMap.Remove(id);
+
+                    // Mark ID as free
+                    if (id == _largestKnownId)
+                    {
+                        --_largestKnownId;
+                    }
+                    else
+                    {
+                        FreeIdList.Add(id);
+                        FreeIdList.Sort();
+                    }
+
+                    // Mark ID for event invocation and return
+                    removedId = id;
+                    return true;
+                }
+            }
+            finally
+            {
+                // Invoke event if necessary
+                if(removedId > 0) InvokeElementUnregistered(removedId, element);
             }
         }
     }
