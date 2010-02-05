@@ -1,0 +1,418 @@
+﻿namespace FilmTagger.gui.winforms
+{
+    partial class DevelopmentRecipeForm
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.Windows.Forms.Label labelLensName;
+            System.Windows.Forms.Label label2;
+            System.Windows.Forms.Label labelInfo;
+            System.Windows.Forms.Label labelDeveloper;
+            System.Windows.Forms.Label labelTargetSensitivity;
+            System.Windows.Forms.Label labelASA;
+            System.Windows.Forms.Label labelDilution;
+            System.Windows.Forms.Label label1;
+            System.Windows.Forms.Label labelH;
+            System.Windows.Forms.Label labelM;
+            System.Windows.Forms.Label labelS;
+            System.Windows.Forms.Label labelTemperature;
+            this.buttonOK = new System.Windows.Forms.Button();
+            this.buttonCancel = new System.Windows.Forms.Button();
+            this.tagTextBox = new FilmTagger.gui.winforms.TagTextBox();
+            this.comboBoxFilm = new System.Windows.Forms.ComboBox();
+            this.comboBoxDeveloper = new System.Windows.Forms.ComboBox();
+            this.textBoxTargetSensitivityASA = new System.Windows.Forms.TextBox();
+            this.radioButtonDilution1pn = new System.Windows.Forms.RadioButton();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.radioButtonDilutionEx = new System.Windows.Forms.RadioButton();
+            this.textBoxDilutionEx = new System.Windows.Forms.TextBox();
+            this.textBox3 = new System.Windows.Forms.TextBox();
+            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.textBoxTemperature = new System.Windows.Forms.TextBox();
+            this.comboBoxTemperatureUnit = new System.Windows.Forms.ComboBox();
+            this.checkBoxStandDevelopment = new System.Windows.Forms.CheckBox();
+            this.buttonAddFilm = new System.Windows.Forms.Button();
+            this.buttonAddDeveloper = new System.Windows.Forms.Button();
+            labelLensName = new System.Windows.Forms.Label();
+            label2 = new System.Windows.Forms.Label();
+            labelInfo = new System.Windows.Forms.Label();
+            labelDeveloper = new System.Windows.Forms.Label();
+            labelTargetSensitivity = new System.Windows.Forms.Label();
+            labelASA = new System.Windows.Forms.Label();
+            labelDilution = new System.Windows.Forms.Label();
+            label1 = new System.Windows.Forms.Label();
+            labelH = new System.Windows.Forms.Label();
+            labelM = new System.Windows.Forms.Label();
+            labelS = new System.Windows.Forms.Label();
+            labelTemperature = new System.Windows.Forms.Label();
+            this.SuspendLayout();
+            // 
+            // labelLensName
+            // 
+            labelLensName.AutoSize = true;
+            labelLensName.Location = new System.Drawing.Point(12, 15);
+            labelLensName.Name = "labelLensName";
+            labelLensName.Size = new System.Drawing.Size(25, 13);
+            labelLensName.TabIndex = 0;
+            labelLensName.Text = "&Film";
+            // 
+            // buttonOK
+            // 
+            this.buttonOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonOK.Location = new System.Drawing.Point(322, 334);
+            this.buttonOK.Name = "buttonOK";
+            this.buttonOK.Size = new System.Drawing.Size(75, 23);
+            this.buttonOK.TabIndex = 15;
+            this.buttonOK.Text = "&OK";
+            this.buttonOK.UseVisualStyleBackColor = true;
+            this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
+            // 
+            // buttonCancel
+            // 
+            this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.buttonCancel.Location = new System.Drawing.Point(241, 334);
+            this.buttonCancel.Name = "buttonCancel";
+            this.buttonCancel.Size = new System.Drawing.Size(75, 23);
+            this.buttonCancel.TabIndex = 16;
+            this.buttonCancel.Text = "&Cancel";
+            this.buttonCancel.UseVisualStyleBackColor = true;
+            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            // 
+            // label2
+            // 
+            label2.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(12, 213);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(53, 13);
+            label2.TabIndex = 13;
+            label2.Text = "&Keywords";
+            // 
+            // labelInfo
+            // 
+            labelInfo.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            labelInfo.Location = new System.Drawing.Point(94, 213);
+            labelInfo.Name = "labelInfo";
+            labelInfo.Size = new System.Drawing.Size(303, 31);
+            labelInfo.TabIndex = 17;
+            labelInfo.Text = "Enter the keywords in the textbox. Use a comma to separate multiple keywords, i.e" +
+                ". \'beach, sunset\'.";
+            // 
+            // tagTextBox
+            // 
+            this.tagTextBox.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.tagTextBox.Location = new System.Drawing.Point(97, 247);
+            this.tagTextBox.Multiline = true;
+            this.tagTextBox.Name = "tagTextBox";
+            this.tagTextBox.Size = new System.Drawing.Size(300, 69);
+            this.tagTextBox.TabIndex = 14;
+            // 
+            // comboBoxFilm
+            // 
+            this.comboBoxFilm.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxFilm.FormattingEnabled = true;
+            this.comboBoxFilm.Location = new System.Drawing.Point(97, 12);
+            this.comboBoxFilm.Name = "comboBoxFilm";
+            this.comboBoxFilm.Size = new System.Drawing.Size(261, 21);
+            this.comboBoxFilm.TabIndex = 18;
+            // 
+            // comboBoxDeveloper
+            // 
+            this.comboBoxDeveloper.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxDeveloper.FormattingEnabled = true;
+            this.comboBoxDeveloper.Location = new System.Drawing.Point(97, 39);
+            this.comboBoxDeveloper.Name = "comboBoxDeveloper";
+            this.comboBoxDeveloper.Size = new System.Drawing.Size(261, 21);
+            this.comboBoxDeveloper.TabIndex = 20;
+            // 
+            // labelDeveloper
+            // 
+            labelDeveloper.AutoSize = true;
+            labelDeveloper.Location = new System.Drawing.Point(12, 42);
+            labelDeveloper.Name = "labelDeveloper";
+            labelDeveloper.Size = new System.Drawing.Size(56, 13);
+            labelDeveloper.TabIndex = 19;
+            labelDeveloper.Text = "&Developer";
+            // 
+            // labelTargetSensitivity
+            // 
+            labelTargetSensitivity.AutoSize = true;
+            labelTargetSensitivity.Location = new System.Drawing.Point(12, 69);
+            labelTargetSensitivity.Name = "labelTargetSensitivity";
+            labelTargetSensitivity.Size = new System.Drawing.Size(54, 13);
+            labelTargetSensitivity.TabIndex = 21;
+            labelTargetSensitivity.Text = "&Sensitivity";
+            // 
+            // textBoxTargetSensitivityASA
+            // 
+            this.textBoxTargetSensitivityASA.Location = new System.Drawing.Point(97, 66);
+            this.textBoxTargetSensitivityASA.Name = "textBoxTargetSensitivityASA";
+            this.textBoxTargetSensitivityASA.Size = new System.Drawing.Size(100, 20);
+            this.textBoxTargetSensitivityASA.TabIndex = 22;
+            // 
+            // labelASA
+            // 
+            labelASA.AutoSize = true;
+            labelASA.Location = new System.Drawing.Point(203, 69);
+            labelASA.Name = "labelASA";
+            labelASA.Size = new System.Drawing.Size(28, 13);
+            labelASA.TabIndex = 23;
+            labelASA.Text = "ASA";
+            // 
+            // labelDilution
+            // 
+            labelDilution.AutoSize = true;
+            labelDilution.Location = new System.Drawing.Point(12, 108);
+            labelDilution.Name = "labelDilution";
+            labelDilution.Size = new System.Drawing.Size(42, 13);
+            labelDilution.TabIndex = 24;
+            labelDilution.Text = "Di&lution";
+            // 
+            // radioButtonDilution1pn
+            // 
+            this.radioButtonDilution1pn.AutoSize = true;
+            this.radioButtonDilution1pn.Checked = true;
+            this.radioButtonDilution1pn.Location = new System.Drawing.Point(97, 106);
+            this.radioButtonDilution1pn.Name = "radioButtonDilution1pn";
+            this.radioButtonDilution1pn.Size = new System.Drawing.Size(37, 17);
+            this.radioButtonDilution1pn.TabIndex = 25;
+            this.radioButtonDilution1pn.TabStop = true;
+            this.radioButtonDilution1pn.Text = "1+";
+            this.radioButtonDilution1pn.UseVisualStyleBackColor = true;
+            // 
+            // textBox1
+            // 
+            this.textBox1.Location = new System.Drawing.Point(131, 105);
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(66, 20);
+            this.textBox1.TabIndex = 26;
+            // 
+            // radioButtonDilutionEx
+            // 
+            this.radioButtonDilutionEx.AutoSize = true;
+            this.radioButtonDilutionEx.Location = new System.Drawing.Point(223, 106);
+            this.radioButtonDilutionEx.Name = "radioButtonDilutionEx";
+            this.radioButtonDilutionEx.Size = new System.Drawing.Size(62, 17);
+            this.radioButtonDilutionEx.TabIndex = 27;
+            this.radioButtonDilutionEx.Text = "custom:";
+            this.radioButtonDilutionEx.UseVisualStyleBackColor = true;
+            // 
+            // textBoxDilutionEx
+            // 
+            this.textBoxDilutionEx.Enabled = false;
+            this.textBoxDilutionEx.Location = new System.Drawing.Point(284, 105);
+            this.textBoxDilutionEx.Name = "textBoxDilutionEx";
+            this.textBoxDilutionEx.Size = new System.Drawing.Size(113, 20);
+            this.textBoxDilutionEx.TabIndex = 28;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(12, 134);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(47, 13);
+            label1.TabIndex = 29;
+            label1.Text = "D&uration";
+            // 
+            // textBox3
+            // 
+            this.textBox3.Location = new System.Drawing.Point(97, 131);
+            this.textBox3.MaxLength = 2;
+            this.textBox3.Name = "textBox3";
+            this.textBox3.Size = new System.Drawing.Size(37, 20);
+            this.textBox3.TabIndex = 30;
+            this.textBox3.Text = "0";
+            // 
+            // labelH
+            // 
+            labelH.AutoSize = true;
+            labelH.Location = new System.Drawing.Point(136, 134);
+            labelH.Name = "labelH";
+            labelH.Size = new System.Drawing.Size(13, 13);
+            labelH.TabIndex = 31;
+            labelH.Text = "h";
+            // 
+            // labelM
+            // 
+            labelM.AutoSize = true;
+            labelM.Location = new System.Drawing.Point(198, 134);
+            labelM.Name = "labelM";
+            labelM.Size = new System.Drawing.Size(15, 13);
+            labelM.TabIndex = 33;
+            labelM.Text = "m";
+            // 
+            // textBox4
+            // 
+            this.textBox4.Location = new System.Drawing.Point(159, 131);
+            this.textBox4.MaxLength = 2;
+            this.textBox4.Name = "textBox4";
+            this.textBox4.Size = new System.Drawing.Size(37, 20);
+            this.textBox4.TabIndex = 32;
+            this.textBox4.Text = "10";
+            // 
+            // labelS
+            // 
+            labelS.AutoSize = true;
+            labelS.Location = new System.Drawing.Point(261, 134);
+            labelS.Name = "labelS";
+            labelS.Size = new System.Drawing.Size(12, 13);
+            labelS.TabIndex = 35;
+            labelS.Text = "s";
+            // 
+            // textBox5
+            // 
+            this.textBox5.Location = new System.Drawing.Point(223, 131);
+            this.textBox5.MaxLength = 2;
+            this.textBox5.Name = "textBox5";
+            this.textBox5.Size = new System.Drawing.Size(37, 20);
+            this.textBox5.TabIndex = 34;
+            this.textBox5.Text = "0";
+            // 
+            // labelTemperature
+            // 
+            labelTemperature.AutoSize = true;
+            labelTemperature.Location = new System.Drawing.Point(12, 166);
+            labelTemperature.Name = "labelTemperature";
+            labelTemperature.Size = new System.Drawing.Size(67, 13);
+            labelTemperature.TabIndex = 36;
+            labelTemperature.Text = "&Temperature";
+            // 
+            // textBoxTemperature
+            // 
+            this.textBoxTemperature.Location = new System.Drawing.Point(97, 163);
+            this.textBoxTemperature.Name = "textBoxTemperature";
+            this.textBoxTemperature.Size = new System.Drawing.Size(52, 20);
+            this.textBoxTemperature.TabIndex = 37;
+            // 
+            // comboBoxTemperatureUnit
+            // 
+            this.comboBoxTemperatureUnit.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.comboBoxTemperatureUnit.FormattingEnabled = true;
+            this.comboBoxTemperatureUnit.Location = new System.Drawing.Point(159, 163);
+            this.comboBoxTemperatureUnit.Name = "comboBoxTemperatureUnit";
+            this.comboBoxTemperatureUnit.Size = new System.Drawing.Size(38, 21);
+            this.comboBoxTemperatureUnit.TabIndex = 38;
+            // 
+            // checkBoxStandDevelopment
+            // 
+            this.checkBoxStandDevelopment.AutoSize = true;
+            this.checkBoxStandDevelopment.Location = new System.Drawing.Point(284, 133);
+            this.checkBoxStandDevelopment.Name = "checkBoxStandDevelopment";
+            this.checkBoxStandDevelopment.Size = new System.Drawing.Size(118, 17);
+            this.checkBoxStandDevelopment.TabIndex = 39;
+            this.checkBoxStandDevelopment.Text = "Stand development";
+            this.checkBoxStandDevelopment.UseVisualStyleBackColor = true;
+            // 
+            // buttonAddFilm
+            // 
+            this.buttonAddFilm.Location = new System.Drawing.Point(364, 10);
+            this.buttonAddFilm.Name = "buttonAddFilm";
+            this.buttonAddFilm.Size = new System.Drawing.Size(33, 23);
+            this.buttonAddFilm.TabIndex = 40;
+            this.buttonAddFilm.Text = "...";
+            this.buttonAddFilm.UseVisualStyleBackColor = true;
+            // 
+            // buttonAddDeveloper
+            // 
+            this.buttonAddDeveloper.Location = new System.Drawing.Point(364, 37);
+            this.buttonAddDeveloper.Name = "buttonAddDeveloper";
+            this.buttonAddDeveloper.Size = new System.Drawing.Size(33, 23);
+            this.buttonAddDeveloper.TabIndex = 41;
+            this.buttonAddDeveloper.Text = "...";
+            this.buttonAddDeveloper.UseVisualStyleBackColor = true;
+            // 
+            // DevelopmentRecipeForm
+            // 
+            this.AcceptButton = this.buttonOK;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.buttonCancel;
+            this.ClientSize = new System.Drawing.Size(409, 369);
+            this.Controls.Add(this.buttonAddDeveloper);
+            this.Controls.Add(this.buttonAddFilm);
+            this.Controls.Add(this.checkBoxStandDevelopment);
+            this.Controls.Add(this.comboBoxTemperatureUnit);
+            this.Controls.Add(this.textBoxTemperature);
+            this.Controls.Add(labelTemperature);
+            this.Controls.Add(labelS);
+            this.Controls.Add(this.textBox5);
+            this.Controls.Add(labelM);
+            this.Controls.Add(this.textBox4);
+            this.Controls.Add(labelH);
+            this.Controls.Add(this.textBox3);
+            this.Controls.Add(label1);
+            this.Controls.Add(this.textBoxDilutionEx);
+            this.Controls.Add(this.radioButtonDilutionEx);
+            this.Controls.Add(this.textBox1);
+            this.Controls.Add(this.radioButtonDilution1pn);
+            this.Controls.Add(labelDilution);
+            this.Controls.Add(labelASA);
+            this.Controls.Add(this.textBoxTargetSensitivityASA);
+            this.Controls.Add(labelTargetSensitivity);
+            this.Controls.Add(this.comboBoxDeveloper);
+            this.Controls.Add(labelDeveloper);
+            this.Controls.Add(this.comboBoxFilm);
+            this.Controls.Add(labelInfo);
+            this.Controls.Add(this.tagTextBox);
+            this.Controls.Add(label2);
+            this.Controls.Add(this.buttonCancel);
+            this.Controls.Add(this.buttonOK);
+            this.Controls.Add(labelLensName);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.Name = "DevelopmentRecipeForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
+            this.Text = "Developer Definition";
+            this.ResumeLayout(false);
+            this.PerformLayout();
+
+        }
+
+        #endregion
+
+        private System.Windows.Forms.Button buttonOK;
+        private System.Windows.Forms.Button buttonCancel;
+        private TagTextBox tagTextBox;
+        private System.Windows.Forms.ComboBox comboBoxFilm;
+        private System.Windows.Forms.ComboBox comboBoxDeveloper;
+        private System.Windows.Forms.TextBox textBoxTargetSensitivityASA;
+        private System.Windows.Forms.RadioButton radioButtonDilution1pn;
+        private System.Windows.Forms.TextBox textBox1;
+        private System.Windows.Forms.RadioButton radioButtonDilutionEx;
+        private System.Windows.Forms.TextBox textBoxDilutionEx;
+        private System.Windows.Forms.TextBox textBox3;
+        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox textBoxTemperature;
+        private System.Windows.Forms.ComboBox comboBoxTemperatureUnit;
+        private System.Windows.Forms.CheckBox checkBoxStandDevelopment;
+        private System.Windows.Forms.Button buttonAddFilm;
+        private System.Windows.Forms.Button buttonAddDeveloper;
+    }
+}

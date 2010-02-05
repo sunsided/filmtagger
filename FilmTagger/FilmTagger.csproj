@@ -41,6 +41,19 @@
   <ItemGroup>
     <Compile Include="CommandLineParameter.cs" />
     <Compile Include="FilmTypeManagement.cs" />
+    <Compile Include="gui\winforms\DevelopmentRecipeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\DevelopmentRecipeForm.Designer.cs">
+      <DependentUpon>DevelopmentRecipeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="gui\winforms\DeveloperForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\DeveloperForm.Designer.cs">
+      <DependentUpon>DeveloperForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="io\DeveloperXmlIo.cs" />
     <Compile Include="io\FilmXmlIo.cs" />
     <Compile Include="NamedElementWithId.cs" />
     <Compile Include="ElementWithId.cs" />
@@ -90,6 +103,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="gui\winforms\AddTagsDialog.resx">
       <DependentUpon>AddTagsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gui\winforms\DevelopmentRecipeForm.resx">
+      <DependentUpon>DevelopmentRecipeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gui\winforms\DeveloperForm.resx">
+      <DependentUpon>DeveloperForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="gui\winforms\FilmForm.resx">
       <DependentUpon>FilmForm.cs</DependentUpon>
