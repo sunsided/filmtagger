@@ -11,7 +11,7 @@ namespace FilmTagger
     /// Class defining a lens setting
     /// </summary>
     [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MinApertureValue}-{MaxApertureValue}")]
-    public sealed class Lens : ElementWithId
+    public sealed class Lens : NamedElementWithId
     {
         /// <summary>
         /// The value by which the aperture value is scaled internally
@@ -24,10 +24,8 @@ namespace FilmTagger
         /// <param name="name">The name.</param>
         /// <param name="focalLength">The focal length.</param>
         public Lens(string name, int focalLength)
+            : base(name)
         {
-            if(String.IsNullOrEmpty(name)) throw new ArgumentException("Name must not be empty", "name");
-
-            Name = name.Trim();
             MinFocalLength = focalLength;
             MaxFocalLength = focalLength;
         }
@@ -54,8 +52,8 @@ namespace FilmTagger
         /// <param name="minFocalLength">The minimum focal length.</param>
         /// <param name="maxFocalLength">The maximum focal length.</param>
         private Lens(string name, int minFocalLength, int maxFocalLength)
+            : base(name)
         {
-            if (String.IsNullOrEmpty(name)) throw new ArgumentException("Name must not be empty", "name");
             if (maxFocalLength <= 0) throw new ArgumentOutOfRangeException("maxFocalLength", "Focal length value must be larger than zero.");
             if (minFocalLength <= 0) throw new ArgumentOutOfRangeException("minFocalLength", "Focal length value must be larger than zero.");
 
@@ -67,7 +65,6 @@ namespace FilmTagger
                 MaxFocalLength = tmp;
             }
 
-            Name = name;
             MinFocalLength = minFocalLength;
             MaxFocalLength = maxFocalLength;
         }
@@ -97,12 +94,6 @@ namespace FilmTagger
             MaxApertureValue = minMaxAperture;
             MinApertureValue = maxAperture;
         }
-
-        /// <summary>
-        /// Gets or sets the name.
-        /// </summary>
-        /// <value>The name.</value>
-        public string Name { get; private set; }
         
         /// <summary>
         /// Gets or sets the length of the minimum focal length.
@@ -151,12 +142,6 @@ namespace FilmTagger
         /// <value><c>true</c> if this instance is a prime lens; otherwise, <c>false</c>.</value>
         public bool IsPrime { get { return MinFocalLength == MaxFocalLength; } }
 
-        /// <summary>
-        /// Gets or sets a value indicating whether the lens name should be used as a tag
-        /// </summary>
-        /// <value><c>true</c> if lens name should be used as a tag; otherwise, <c>false</c>.</value>
-        public bool UseLensNameAsTag { get; set; }
-
         #region Implementation of IGetCommandLineParameter
 
         /// <summary>
@@ -176,7 +161,6 @@ namespace FilmTagger
                                                                  (int) (Math.Round(MinApertureValue, 1)*10),
                                                                  (int) (Math.Round(MaxApertureValue, 1)*10))));
             list.Add(new CommandLineParameter("EXIF:MaxApertureValue", MinApertureValue.ToString("0.0", CultureInfo.InvariantCulture)));
-            if(UseLensNameAsTag) list.Add(new CommandLineParameter("Keywords", Name));
             return list;
         }
 

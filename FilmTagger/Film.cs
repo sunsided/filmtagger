@@ -9,7 +9,7 @@ namespace FilmTagger
     /// Class defining a film
     /// </summary>
     [DebuggerDisplay("{Name} ({SensitivityISO})")]
-    public sealed class Film : ElementWithId
+    public sealed class Film : NamedElementWithId
     {
         /// <summary>
         /// Use the ASA sensitivity as a tag (e.g. "400")
@@ -27,27 +27,19 @@ namespace FilmTagger
         public static bool TagSensitivityISO = false;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="Lens"/> class.
+        /// Initializes a new instance of the <see cref="Film"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
         /// <param name="sensitivityASA">Sensitivity in ASA</param>
         /// <param name="filmType">The film type</param>
         /// <param name="filmColorType">The film color type</param>
         public Film(string name, int sensitivityASA, FilmType filmType, FilmColorType filmColorType)
+            : base(name, true)
         {
-            if(String.IsNullOrEmpty(name)) throw new ArgumentException("Film name must not be null", "name");
-
-            Name = name.Trim();
             Type = filmType;
             ColorType = filmColorType;
             SensitivityASA = sensitivityASA;
         }
-
-        /// <summary>
-        /// Gets or sets the name.
-        /// </summary>
-        /// <value>The name.</value>
-        public string Name { get; private set; }
 
         /// <summary>
         /// Film sensitivity in ASA
@@ -97,7 +89,6 @@ namespace FilmTagger
             List<CommandLineParameter> parameters = new List<CommandLineParameter>(base.GetCommandLineParameters());
             parameters.AddRange(FilmTypeTags.GetCommandLineParameters(Type));
             parameters.AddRange(FilmColorTypeTags.GetCommandLineParameters(ColorType));
-            parameters.Add(new CommandLineParameter("Keywords", Name));
             
             if(TagSensitivityASA)
             {
