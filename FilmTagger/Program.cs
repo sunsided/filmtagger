@@ -20,21 +20,21 @@ namespace FilmTagger
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            LensForm form = new LensForm();
+            FilmForm form = new FilmForm();
             Application.Run(form);
 
-            Lens lens = form.Lens;
+            Film film = form.Film;
 
-            io.LensXmlIo io = new LensXmlIo();
+            io.FilmXmlIo io = new FilmXmlIo();
 
             StringBuilder xml = new StringBuilder();
             XmlWriter writer = XmlWriter.Create(xml);
-            io.WriteToXml(writer, lens);
+            io.WriteToXml(writer, film);
             writer.Flush();
 
             TextReader textReader = new StringReader(xml.ToString());
             XmlReader reader = XmlReader.Create(textReader);
-            Lens lens2 = io.LoadFromXml(reader);
+            Film film2 = io.LoadFromXml(reader);
 
             Debugger.Break();
         }

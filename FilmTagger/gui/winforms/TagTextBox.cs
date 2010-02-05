@@ -31,6 +31,21 @@ namespace FilmTagger.gui.winforms
         }
 
         /// <summary>
+        /// Sets the keywords.
+        /// </summary>
+        /// <param name="element">The element.</param>
+        public void SetKeywords(ElementWithTags element)
+        {
+            IList<string> tags = element.GetTags();
+            StringBuilder builder = new StringBuilder();
+            for(int i =0; i<tags.Count; ++i)
+            {
+                if(i>0) builder.Append(", ");
+                builder.Append(tags[i]);
+            }
+        }
+
+        /// <summary>
         /// The keyword list
         /// </summary>
         private readonly List<string> _keywords = new List<string>();

@@ -36,13 +36,14 @@ namespace FilmTagger.gui.winforms
         {
             if (lens != null)
             {
-                checkBoxNameAsTag.Checked = lens.UseLensNameAsTag;
+                checkBoxNameAsTag.Checked = lens.UseNameAsTag;
                 checkBoxPrimeLens.Checked = lens.IsPrime;
                 textBoxLensName.Text = lens.Name;
                 textBoxMinFocalLength.Text = lens.MinFocalLength.ToString(CultureInfo.InvariantCulture);
                 textBoxMaxFocalLength.Text = lens.MaxFocalLength.ToString(CultureInfo.InvariantCulture);
                 textBoxMinMaxAperture.Text = lens.MinApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
                 textBoxMaxMaxAperture.Text = lens.MaxApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
+                tagTextBox.SetKeywords(lens);
             }
             else
             {
@@ -56,6 +57,8 @@ namespace FilmTagger.gui.winforms
                 textBoxLensName.Text = "New Lens";
                 textBoxLensName.Focus();
                 textBoxLensName.SelectAll();
+
+                tagTextBox.Clear();
             }
         }
 
@@ -135,7 +138,7 @@ namespace FilmTagger.gui.winforms
             else lens = new Lens(lensName, minFocalLength, maxFocalLength, (float) Math.Round(maxAperture, 1), (float) Math.Round(minAperture, 1));
 
             // Set common values and tags
-            lens.UseLensNameAsTag = checkBoxNameAsTag.Checked;
+            lens.UseNameAsTag = checkBoxNameAsTag.Checked;
             lens.AddTags(tags);
             return lens;
         }

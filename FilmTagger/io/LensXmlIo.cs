@@ -89,7 +89,7 @@ namespace FilmTagger.io
 
             // Create lens instance
             Lens lens = new Lens(lensName, minFocalLength, maxFocalLength, smallestApertureValue, largestApertureValue);
-            lens.UseLensNameAsTag = useNameAsTag;
+            lens.UseNameAsTag = useNameAsTag;
             lens.AddTags(tags);
 
             // Register element
@@ -113,7 +113,7 @@ namespace FilmTagger.io
             
             // Write the name
             writer.WriteStartElement("Name");
-            writer.WriteAttributeString("useAsTag", instance.UseLensNameAsTag ? Boolean.TrueString : Boolean.FalseString);
+            writer.WriteAttributeString("useAsTag", instance.UseNameAsTag ? Boolean.TrueString : Boolean.FalseString);
             writer.WriteCData(instance.Name);
             writer.WriteEndElement();
 

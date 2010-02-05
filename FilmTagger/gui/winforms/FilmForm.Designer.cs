@@ -142,6 +142,7 @@
             // 
             // comboBoxFilmType
             // 
+            this.comboBoxFilmType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxFilmType.FormattingEnabled = true;
             this.comboBoxFilmType.Location = new System.Drawing.Point(97, 64);
             this.comboBoxFilmType.Name = "comboBoxFilmType";
@@ -150,6 +151,7 @@
             // 
             // comboBoxFilmColorType
             // 
+            this.comboBoxFilmColorType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxFilmColorType.FormattingEnabled = true;
             this.comboBoxFilmColorType.Location = new System.Drawing.Point(254, 64);
             this.comboBoxFilmColorType.Name = "comboBoxFilmColorType";

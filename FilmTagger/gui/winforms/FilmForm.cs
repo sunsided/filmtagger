@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -10,18 +11,19 @@ namespace FilmTagger.gui.winforms
     public sealed partial class FilmForm : Form
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="LensForm"/> class.
+        /// Initializes a new instance of the <see cref="FilmForm"/> class.
         /// </summary>
         public FilmForm()
         {
             InitializeComponent();
+            SetFilmTypeDropDownBoxes();
             SetFilmDefinition(null);
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LensForm"/> class.
+        /// Initializes a new instance of the <see cref="FilmForm"/> class.
         /// </summary>
-        /// <param name="lens">The lens definition.</param>
+        /// <param name="film">The film definition.</param>
         public FilmForm(Film film)
             : this()
         {
@@ -29,33 +31,80 @@ namespace FilmTagger.gui.winforms
         }
 
         /// <summary>
-        /// Sets the lens definition.
+        /// Sets the film type drop down box items.
         /// </summary>
-        /// <param name="lens">The lens.</param>
+        private void SetFilmTypeDropDownBoxes()
+        {
+            KeyValuePair<FilmType, string>[] ftpairs = FilmTypeManagement.GetFilmTypeValues();
+            comboBoxFilmType.Items.Clear();
+            comboBoxFilmType.DataSource = ftpairs;
+            comboBoxFilmType.ValueMember = "Key";
+            comboBoxFilmType.DisplayMember = "Value";
+
+            KeyValuePair<FilmColorType, string>[] fctpairs = FilmTypeManagement.GetFilmColorTypeValues();
+            comboBoxFilmColorType.Items.Clear();
+            comboBoxFilmColorType.DataSource = fctpairs;
+            comboBoxFilmColorType.ValueMember = "Key";
+            comboBoxFilmColorType.DisplayMember = "Value";
+        }
+
+        /// <summary>
+        /// Selects the film type value.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        private void SelectFilmTypeValue(FilmType value)
+        {
+            foreach (KeyValuePair<FilmType, string> item in comboBoxFilmType.Items)
+            {
+                if(item.Key == value)
+                {
+                    comboBoxFilmType.SelectedItem = item;
+                    return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Selects the film type value.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        private void SelectFilmTypeValue(FilmColorType value)
+        {
+            foreach (KeyValuePair<FilmColorType, string> item in comboBoxFilmColorType.Items)
+            {
+                if (item.Key == value)
+                {
+                    comboBoxFilmColorType.SelectedItem = item;
+                    return;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Sets the film definition.
+        /// </summary>
+        /// <param name="film">The film.</param>
         private void SetFilmDefinition(Film film)
         {
             if (film != null)
             {
-                checkBoxNameAsTag.Checked = lens.UseLensNameAsTag;
-                checkBoxPrimeLens.Checked = lens.IsPrime;
-                textBoxName.Text = lens.Name;
-                textBoxFilmSpeedASA.Text = lens.MinFocalLength.ToString(CultureInfo.InvariantCulture);
-                textBoxMaxFocalLength.Text = lens.MaxFocalLength.ToString(CultureInfo.InvariantCulture);
-                textBoxMinMaxAperture.Text = lens.MinApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
-                textBoxMaxMaxAperture.Text = lens.MaxApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
+                textBoxName.Text = film.Name;
+                textBoxFilmSpeedASA.Text = film.SensitivityASA.ToString(CultureInfo.InvariantCulture);
+                SelectFilmTypeValue(film.Type);
+                SelectFilmTypeValue(film.ColorType);
+                tagTextBox.SetKeywords(film);
             }
             else
             {
-                checkBoxNameAsTag.Checked = false;
-                checkBoxPrimeLens.Checked = false;
-                textBoxFilmSpeedASA.Text = "18";
-                textBoxMaxFocalLength.Text = "70";
-                textBoxMinMaxAperture.Text = "3.5";
-                textBoxMaxMaxAperture.Text = "5.6";
+                textBoxFilmSpeedASA.Text = "100";
+                SelectFilmTypeValue(FilmType.NotSet);
+                SelectFilmTypeValue(FilmColorType.NotSet);
 
-                textBoxName.Text = "New Lens";
+                textBoxName.Text = "New Film";
                 textBoxName.Focus();
                 textBoxName.SelectAll();
+
+                tagTextBox.Clear();
             }
         }
 
@@ -65,9 +114,7 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private Film ComposeFilmDefinitionFromGUI()
         {
-            int minFocalLength, maxFocalLength = 0;
-            float maxAperture, minAperture = 0;
-
+            int filmSpeed;
             string filmName = textBoxName.Text.Trim();
 
             // Check name
@@ -82,9 +129,9 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse minimum focal length
-            if(!Int32.TryParse(textBoxFilmSpeedASA.Text, out minFocalLength))
+            if(!Int32.TryParse(textBoxFilmSpeedASA.Text, out filmSpeed))
             {
-                if( MessageBox.Show(this, "Minimum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if( MessageBox.Show(this, "Film speed has an invalid format.", "Film speed", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxFilmSpeedASA.Focus();
                     textBoxFilmSpeedASA.SelectAll();
@@ -92,26 +139,19 @@ namespace FilmTagger.gui.winforms
                 return null;
             }
 
-            // Parse smallest aperture value
-            if (!Single.TryParse(textBoxMinMaxAperture.Text, NumberStyles.Any, CultureInfo.InvariantCulture, out maxAperture))
-            {
-                if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
-                {
-                    textBoxMinMaxAperture.Focus();
-                    textBoxMinMaxAperture.SelectAll();
-                }
-                return null;
-            }
+            // Types
+            FilmType type = (FilmType)comboBoxFilmType.SelectedValue;
+            FilmColorType colorType = (FilmColorType) comboBoxFilmColorType.SelectedValue;
 
             // Get the tags
             string[] tags = tagTextBox.Keywords;
 
             // Compose
-            Film film = new film(filmName, minFocalLength, maxFocalLength, (float) Math.Round(maxAperture, 1), (float) Math.Round(minAperture, 1));
+            Film film = new Film(filmName, filmSpeed, type, colorType);
 
             // Set common values and tags
-            lens.AddTags(tags);
-            return lens;
+            film.AddTags(tags);
+            return film;
         }
 
         /// <summary>
