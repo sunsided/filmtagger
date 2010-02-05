@@ -7,22 +7,16 @@ namespace FilmTagger
     /// Class defining a developer
     /// </summary>
     [DebuggerDisplay("{Name}")]
-    public sealed class Developer : ElementWithId
+    public sealed class Developer : NamedElementWithId
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
         public Developer(string name)
+            : base(name)
         {
-            Name = name.Trim();
         }
-
-        /// <summary>
-        /// Gets or sets the name.
-        /// </summary>
-        /// <value>The name.</value>
-        public string Name { get; private set; }
 
         #region Implementation of IGetCommandLineParameter
 
@@ -32,9 +26,7 @@ namespace FilmTagger
         /// <returns></returns>
         public override IList<CommandLineParameter> GetCommandLineParameters()
         {
-            List<CommandLineParameter> parameters = new List<CommandLineParameter>(base.GetCommandLineParameters());
-            parameters.Add(new CommandLineParameter("Keywords", Name));
-            return parameters;
+            return base.GetCommandLineParameters();
         }
 
         #endregion
