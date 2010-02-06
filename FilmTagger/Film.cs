@@ -12,6 +12,11 @@ namespace FilmTagger
     public sealed class Film : NamedElementWithId
     {
         /// <summary>
+        /// Film management
+        /// </summary>
+        public static Manager<Film> Developers = new Manager<Film>();
+
+        /// <summary>
         /// Use the ASA sensitivity as a tag (e.g. "400")
         /// </summary>
         public static bool TagSensitivityASA = true;

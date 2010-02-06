@@ -14,6 +14,11 @@ namespace FilmTagger
     public sealed class Lens : NamedElementWithId
     {
         /// <summary>
+        /// Lens management
+        /// </summary>
+        public static Manager<Lens> Developers = new Manager<Lens>();
+
+        /// <summary>
         /// The value by which the aperture value is scaled internally
         /// </summary>
         public const float ApertureValueScalingFactor = 100.0F;

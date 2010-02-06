@@ -11,6 +11,11 @@ namespace FilmTagger
     public sealed class DevelopmentRecipe : ElementWithId
     {
         /// <summary>
+        /// Development recipe management
+        /// </summary>
+        public static Manager<DevelopmentRecipe> Developers = new Manager<DevelopmentRecipe>();
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
         /// </summary>
         /// <param name="film">The film used.</param>
@@ -337,6 +342,20 @@ namespace FilmTagger
             }
 
             return parameters;
+        }
+
+        /// <summary>
+        /// Compares to.
+        /// </summary>
+        /// <param name="obj">The obj.</param>
+        /// <returns></returns>
+        public override int CompareTo(object obj)
+        {
+            DevelopmentRecipe recipe = obj as DevelopmentRecipe;
+            if (recipe == null) throw new ArgumentException();
+            int value = Film.CompareTo(recipe.Film);
+            if (value == 0) value = Developer.CompareTo(recipe.Developer);
+            return value;
         }
 
         #endregion

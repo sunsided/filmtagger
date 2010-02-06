@@ -57,5 +57,16 @@ namespace FilmTagger
             if (UseNameAsTag) list.Add(new CommandLineParameter("Keywords", Name));
             return list;
         }
+
+        /// <summary>
+        /// Compares to.
+        /// </summary>
+        /// <param name="obj">The obj.</param>
+        /// <returns></returns>
+        public override int CompareTo(object obj)
+        {
+            if(!(obj is NamedElementWithId)) throw new ArgumentException();
+            return Name.CompareTo(((NamedElementWithId) obj).Name);
+        }
     }
 }

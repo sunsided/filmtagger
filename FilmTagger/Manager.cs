@@ -1,0 +1,61 @@
+﻿using System.Collections.Generic;
+
+namespace FilmTagger
+{
+    /// <summary>
+    /// Managemenent class
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    public sealed class Manager<T> where T: ElementWithId
+    {
+        /// <summary>
+        /// The list of developers
+        /// </summary>
+        private readonly List<T> _list = new List<T>();
+
+        /// <summary>
+        /// Adds an element.
+        /// </summary>
+        /// <param name="element">The Element.</param>
+        /// <returns></returns>
+        public bool Add(T element)
+        {
+            lock (_list)
+            {
+                if (_list.Contains(element)) return false;
+                _list.Add(element);
+                InternalIdManager.GetOrCreateId(element);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Removes an element.
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <returns></returns>
+        public bool Remove(T element)
+        {
+            lock (_list)
+            {
+                if (_list.Contains(element)) return false;
+                _list.Remove(element);
+                InternalIdManager.FreeId(element);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Gets the element
+        /// </summary>
+        /// <returns></returns>
+        public T[] GetElements()
+        {
+            lock(_list)
+            {
+                _list.Sort();
+                return _list.ToArray();
+            }
+        }
+    }
+}

@@ -55,6 +55,7 @@
     </Compile>
     <Compile Include="io\DeveloperXmlIo.cs" />
     <Compile Include="io\FilmXmlIo.cs" />
+    <Compile Include="Manager.cs" />
     <Compile Include="NamedElementWithId.cs" />
     <Compile Include="ElementWithId.cs" />
     <Compile Include="DevelopmentRecipe.cs" />

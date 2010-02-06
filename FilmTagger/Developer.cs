@@ -10,6 +10,11 @@ namespace FilmTagger
     public sealed class Developer : NamedElementWithId
     {
         /// <summary>
+        /// Developer management
+        /// </summary>
+        public static Manager<Developer> Developers = new Manager<Developer>();
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.
         /// </summary>
         /// <param name="name">The name.</param>

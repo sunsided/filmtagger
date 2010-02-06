@@ -81,6 +81,107 @@
             labelLensName.TabIndex = 0;
             labelLensName.Text = "&Film";
             // 
+            // label2
+            // 
+            label2.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            label2.AutoSize = true;
+            label2.Location = new System.Drawing.Point(12, 213);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(53, 13);
+            label2.TabIndex = 13;
+            label2.Text = "&Keywords";
+            // 
+            // labelInfo
+            // 
+            labelInfo.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            labelInfo.Location = new System.Drawing.Point(94, 213);
+            labelInfo.Name = "labelInfo";
+            labelInfo.Size = new System.Drawing.Size(303, 31);
+            labelInfo.TabIndex = 17;
+            labelInfo.Text = "Enter the keywords in the textbox. Use a comma to separate multiple keywords, i.e" +
+                ". \'beach, sunset\'.";
+            // 
+            // labelDeveloper
+            // 
+            labelDeveloper.AutoSize = true;
+            labelDeveloper.Location = new System.Drawing.Point(12, 42);
+            labelDeveloper.Name = "labelDeveloper";
+            labelDeveloper.Size = new System.Drawing.Size(56, 13);
+            labelDeveloper.TabIndex = 19;
+            labelDeveloper.Text = "&Developer";
+            // 
+            // labelTargetSensitivity
+            // 
+            labelTargetSensitivity.AutoSize = true;
+            labelTargetSensitivity.Location = new System.Drawing.Point(12, 69);
+            labelTargetSensitivity.Name = "labelTargetSensitivity";
+            labelTargetSensitivity.Size = new System.Drawing.Size(54, 13);
+            labelTargetSensitivity.TabIndex = 21;
+            labelTargetSensitivity.Text = "&Sensitivity";
+            // 
+            // labelASA
+            // 
+            labelASA.AutoSize = true;
+            labelASA.Location = new System.Drawing.Point(203, 69);
+            labelASA.Name = "labelASA";
+            labelASA.Size = new System.Drawing.Size(28, 13);
+            labelASA.TabIndex = 23;
+            labelASA.Text = "ASA";
+            // 
+            // labelDilution
+            // 
+            labelDilution.AutoSize = true;
+            labelDilution.Location = new System.Drawing.Point(12, 108);
+            labelDilution.Name = "labelDilution";
+            labelDilution.Size = new System.Drawing.Size(42, 13);
+            labelDilution.TabIndex = 24;
+            labelDilution.Text = "Di&lution";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new System.Drawing.Point(12, 134);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(47, 13);
+            label1.TabIndex = 29;
+            label1.Text = "D&uration";
+            // 
+            // labelH
+            // 
+            labelH.AutoSize = true;
+            labelH.Location = new System.Drawing.Point(136, 134);
+            labelH.Name = "labelH";
+            labelH.Size = new System.Drawing.Size(13, 13);
+            labelH.TabIndex = 31;
+            labelH.Text = "h";
+            // 
+            // labelM
+            // 
+            labelM.AutoSize = true;
+            labelM.Location = new System.Drawing.Point(198, 134);
+            labelM.Name = "labelM";
+            labelM.Size = new System.Drawing.Size(15, 13);
+            labelM.TabIndex = 33;
+            labelM.Text = "m";
+            // 
+            // labelS
+            // 
+            labelS.AutoSize = true;
+            labelS.Location = new System.Drawing.Point(261, 134);
+            labelS.Name = "labelS";
+            labelS.Size = new System.Drawing.Size(12, 13);
+            labelS.TabIndex = 35;
+            labelS.Text = "s";
+            // 
+            // labelTemperature
+            // 
+            labelTemperature.AutoSize = true;
+            labelTemperature.Location = new System.Drawing.Point(12, 166);
+            labelTemperature.Name = "labelTemperature";
+            labelTemperature.Size = new System.Drawing.Size(67, 13);
+            labelTemperature.TabIndex = 36;
+            labelTemperature.Text = "&Temperature";
+            // 
             // buttonOK
             // 
             this.buttonOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
@@ -103,26 +204,6 @@
             this.buttonCancel.Text = "&Cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
-            // 
-            // label2
-            // 
-            label2.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            label2.AutoSize = true;
-            label2.Location = new System.Drawing.Point(12, 213);
-            label2.Name = "label2";
-            label2.Size = new System.Drawing.Size(53, 13);
-            label2.TabIndex = 13;
-            label2.Text = "&Keywords";
-            // 
-            // labelInfo
-            // 
-            labelInfo.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
-            labelInfo.Location = new System.Drawing.Point(94, 213);
-            labelInfo.Name = "labelInfo";
-            labelInfo.Size = new System.Drawing.Size(303, 31);
-            labelInfo.TabIndex = 17;
-            labelInfo.Text = "Enter the keywords in the textbox. Use a comma to separate multiple keywords, i.e" +
-                ". \'beach, sunset\'.";
             // 
             // tagTextBox
             // 
@@ -151,48 +232,12 @@
             this.comboBoxDeveloper.Size = new System.Drawing.Size(261, 21);
             this.comboBoxDeveloper.TabIndex = 20;
             // 
-            // labelDeveloper
-            // 
-            labelDeveloper.AutoSize = true;
-            labelDeveloper.Location = new System.Drawing.Point(12, 42);
-            labelDeveloper.Name = "labelDeveloper";
-            labelDeveloper.Size = new System.Drawing.Size(56, 13);
-            labelDeveloper.TabIndex = 19;
-            labelDeveloper.Text = "&Developer";
-            // 
-            // labelTargetSensitivity
-            // 
-            labelTargetSensitivity.AutoSize = true;
-            labelTargetSensitivity.Location = new System.Drawing.Point(12, 69);
-            labelTargetSensitivity.Name = "labelTargetSensitivity";
-            labelTargetSensitivity.Size = new System.Drawing.Size(54, 13);
-            labelTargetSensitivity.TabIndex = 21;
-            labelTargetSensitivity.Text = "&Sensitivity";
-            // 
             // textBoxTargetSensitivityASA
             // 
             this.textBoxTargetSensitivityASA.Location = new System.Drawing.Point(97, 66);
             this.textBoxTargetSensitivityASA.Name = "textBoxTargetSensitivityASA";
             this.textBoxTargetSensitivityASA.Size = new System.Drawing.Size(100, 20);
             this.textBoxTargetSensitivityASA.TabIndex = 22;
-            // 
-            // labelASA
-            // 
-            labelASA.AutoSize = true;
-            labelASA.Location = new System.Drawing.Point(203, 69);
-            labelASA.Name = "labelASA";
-            labelASA.Size = new System.Drawing.Size(28, 13);
-            labelASA.TabIndex = 23;
-            labelASA.Text = "ASA";
-            // 
-            // labelDilution
-            // 
-            labelDilution.AutoSize = true;
-            labelDilution.Location = new System.Drawing.Point(12, 108);
-            labelDilution.Name = "labelDilution";
-            labelDilution.Size = new System.Drawing.Size(42, 13);
-            labelDilution.TabIndex = 24;
-            labelDilution.Text = "Di&lution";
             // 
             // radioButtonDilution1pn
             // 
@@ -231,15 +276,6 @@
             this.textBoxDilutionEx.Size = new System.Drawing.Size(113, 20);
             this.textBoxDilutionEx.TabIndex = 28;
             // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new System.Drawing.Point(12, 134);
-            label1.Name = "label1";
-            label1.Size = new System.Drawing.Size(47, 13);
-            label1.TabIndex = 29;
-            label1.Text = "D&uration";
-            // 
             // textBox3
             // 
             this.textBox3.Location = new System.Drawing.Point(97, 131);
@@ -248,24 +284,6 @@
             this.textBox3.Size = new System.Drawing.Size(37, 20);
             this.textBox3.TabIndex = 30;
             this.textBox3.Text = "0";
-            // 
-            // labelH
-            // 
-            labelH.AutoSize = true;
-            labelH.Location = new System.Drawing.Point(136, 134);
-            labelH.Name = "labelH";
-            labelH.Size = new System.Drawing.Size(13, 13);
-            labelH.TabIndex = 31;
-            labelH.Text = "h";
-            // 
-            // labelM
-            // 
-            labelM.AutoSize = true;
-            labelM.Location = new System.Drawing.Point(198, 134);
-            labelM.Name = "labelM";
-            labelM.Size = new System.Drawing.Size(15, 13);
-            labelM.TabIndex = 33;
-            labelM.Text = "m";
             // 
             // textBox4
             // 
@@ -276,15 +294,6 @@
             this.textBox4.TabIndex = 32;
             this.textBox4.Text = "10";
             // 
-            // labelS
-            // 
-            labelS.AutoSize = true;
-            labelS.Location = new System.Drawing.Point(261, 134);
-            labelS.Name = "labelS";
-            labelS.Size = new System.Drawing.Size(12, 13);
-            labelS.TabIndex = 35;
-            labelS.Text = "s";
-            // 
             // textBox5
             // 
             this.textBox5.Location = new System.Drawing.Point(223, 131);
@@ -293,15 +302,6 @@
             this.textBox5.Size = new System.Drawing.Size(37, 20);
             this.textBox5.TabIndex = 34;
             this.textBox5.Text = "0";
-            // 
-            // labelTemperature
-            // 
-            labelTemperature.AutoSize = true;
-            labelTemperature.Location = new System.Drawing.Point(12, 166);
-            labelTemperature.Name = "labelTemperature";
-            labelTemperature.Size = new System.Drawing.Size(67, 13);
-            labelTemperature.TabIndex = 36;
-            labelTemperature.Text = "&Temperature";
             // 
             // textBoxTemperature
             // 
@@ -388,7 +388,7 @@
             this.MaximizeBox = false;
             this.Name = "DevelopmentRecipeForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Developer Definition";
+            this.Text = "Development Recipe Definition";
             this.ResumeLayout(false);
             this.PerformLayout();
 
