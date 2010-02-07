@@ -14,7 +14,7 @@ namespace FilmTagger
         /// <summary>
         /// Film management
         /// </summary>
-        public static Manager<Film> Developers = new Manager<Film>();
+        public static Manager<Film> Manager = new Manager<Film>();
 
         /// <summary>
         /// Use the ASA sensitivity as a tag (e.g. "400")

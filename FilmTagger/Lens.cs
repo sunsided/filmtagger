@@ -16,7 +16,7 @@ namespace FilmTagger
         /// <summary>
         /// Lens management
         /// </summary>
-        public static Manager<Lens> Developers = new Manager<Lens>();
+        public static Manager<Lens> Manager = new Manager<Lens>();
 
         /// <summary>
         /// The value by which the aperture value is scaled internally

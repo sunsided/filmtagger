@@ -13,7 +13,7 @@ namespace FilmTagger
         /// <summary>
         /// Development recipe management
         /// </summary>
-        public static Manager<DevelopmentRecipe> Developers = new Manager<DevelopmentRecipe>();
+        public static Manager<DevelopmentRecipe> Manager = new Manager<DevelopmentRecipe>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Lens"/> class.

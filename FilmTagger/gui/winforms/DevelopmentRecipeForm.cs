@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace FilmTagger.gui.winforms
@@ -14,6 +15,7 @@ namespace FilmTagger.gui.winforms
         public DevelopmentRecipeForm()
         {
             InitializeComponent();
+            FillComboBoxes();
         }
 
         /// <summary>
@@ -24,6 +26,44 @@ namespace FilmTagger.gui.winforms
             : this()
         {
             Recipe = recipe;
+        }
+
+
+        private void FillComboBoxes()
+        {
+            comboBoxFilm.Items.Clear();
+            comboBoxFilm.Enabled = false;
+
+            Film[] films = Film.Manager.GetElements();
+            if (films.Length > 0)
+            {
+                comboBoxFilm.Enabled = true;
+                KeyValuePair<string, Film>[] list = new KeyValuePair<string, Film>[films.Length];
+                for (int i = 0; i < films.Length; ++i)
+                {
+                    list[i] = new KeyValuePair<string, Film>(films[i].Name, films[i]);
+                }
+                comboBoxFilm.DisplayMember = "Key";
+                comboBoxFilm.ValueMember = "Value";
+                comboBoxFilm.DataSource = list;
+            }
+
+            comboBoxDeveloper.Items.Clear();
+            comboBoxDeveloper.Enabled = false;
+
+            Developer[] developers = Developer.Manager.GetElements();
+            if (developers.Length > 0)
+            {
+                comboBoxDeveloper.Enabled = true;
+                KeyValuePair<string, Developer>[] list = new KeyValuePair<string, Developer>[developers.Length];
+                for (int i = 0; i < developers.Length; ++i)
+                {
+                    list[i] = new KeyValuePair<string, Developer>(developers[i].Name, developers[i]);
+                }
+                comboBoxDeveloper.DisplayMember = "Key";
+                comboBoxDeveloper.ValueMember = "Value";
+                comboBoxDeveloper.DataSource = list;
+            }
         }
 
         /// <summary>
