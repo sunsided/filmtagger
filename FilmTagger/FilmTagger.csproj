@@ -53,6 +53,9 @@
     <Compile Include="gui\winforms\DeveloperForm.Designer.cs">
       <DependentUpon>DeveloperForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="gui\winforms\NumberOnlyTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="io\xml\DeveloperXmlIo.cs" />
     <Compile Include="io\xml\FilmXmlIo.cs" />
     <Compile Include="io\xml\IXmlIo.cs" />
@@ -87,9 +90,6 @@
     </Compile>
     <Compile Include="gui\winforms\TagTextBox.cs">
       <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="gui\winforms\TagTextBox.Designer.cs">
-      <DependentUpon>TagTextBox.cs</DependentUpon>
     </Compile>
     <Compile Include="IGetCommandLineParameter.cs" />
     <Compile Include="InternalIdManager.cs" />

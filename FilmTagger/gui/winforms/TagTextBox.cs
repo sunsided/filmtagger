@@ -10,16 +10,8 @@ namespace FilmTagger.gui.winforms
     /// Text Box with tagging support
     /// </summary>
     [Browsable(true), DesignTimeVisible(true)]
-    public sealed partial class TagTextBox : TextBox
+    public sealed class TagTextBox : TextBox
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TagTextBox"/> class.
-        /// </summary>
-        public TagTextBox()
-        {
-            InitializeComponent();
-        }
-
         /// <summary>
         /// Overrides the OnTextChanged behavior
         /// </summary>

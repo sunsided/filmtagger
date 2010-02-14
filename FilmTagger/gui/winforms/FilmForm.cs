@@ -129,7 +129,8 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse minimum focal length
-            if(!Int32.TryParse(textBoxFilmSpeedASA.Text, out filmSpeed))
+            int filmSpeedASA = textBoxFilmSpeedASA.GetAsInt32();
+            if (filmSpeedASA == 0)
             {
                 if( MessageBox.Show(this, "Film speed has an invalid format.", "Film speed", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
@@ -147,7 +148,7 @@ namespace FilmTagger.gui.winforms
             string[] tags = tagTextBox.Keywords;
 
             // Compose
-            Film film = new Film(filmName, filmSpeed, type, colorType);
+            Film film = new Film(filmName, filmSpeedASA, type, colorType);
 
             // Set common values and tags
             film.AddTags(tags);

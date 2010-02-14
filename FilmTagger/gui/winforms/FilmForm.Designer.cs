@@ -31,7 +31,7 @@
             this.labelLensName = new System.Windows.Forms.Label();
             this.textBoxName = new System.Windows.Forms.TextBox();
             this.labelSensitivityASA = new System.Windows.Forms.Label();
-            this.textBoxFilmSpeedASA = new System.Windows.Forms.TextBox();
+            this.textBoxFilmSpeedASA = new NumberOnlyTextBox();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -192,7 +192,7 @@
         private System.Windows.Forms.Label labelLensName;
         private System.Windows.Forms.TextBox textBoxName;
         private System.Windows.Forms.Label labelSensitivityASA;
-        private System.Windows.Forms.TextBox textBoxFilmSpeedASA;
+        private NumberOnlyTextBox textBoxFilmSpeedASA;
         private System.Windows.Forms.Button buttonOK;
         private System.Windows.Forms.Button buttonCancel;
         private System.Windows.Forms.Label label2;

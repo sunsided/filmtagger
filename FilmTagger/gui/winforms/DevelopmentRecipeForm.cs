@@ -18,6 +18,7 @@ namespace FilmTagger.gui.winforms
         public DevelopmentRecipeForm()
         {
             InitializeComponent();
+            textBoxTemperature.AllowFloatingPoint = true;
             FillComboBoxes();
             SetDefinition(null);
         }
@@ -279,9 +280,10 @@ namespace FilmTagger.gui.winforms
             labelPushPull.Visible = false;
             if (film != null)
             {
+                // Get the ASA values
                 int filmASA = film.SensitivityASA;
-                int targetASA;
-                if (Int32.TryParse(textBoxTargetSensitivityASA.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out targetASA))
+                int targetASA = textBoxTargetSensitivityASA.GetAsInt32();
+                if (targetASA > 0)
                 {
                     // Calculate EV difference
                     float factor = (float)Math.Abs(Math.Log(targetASA, 2) - Math.Log(filmASA, 2));

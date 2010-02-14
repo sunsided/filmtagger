@@ -15,6 +15,8 @@ namespace FilmTagger.gui.winforms
         public LensForm()
         {
             InitializeComponent();
+            textBoxMaxMaxAperture.AllowFloatingPoint = true;
+            textBoxMinMaxAperture.AllowFloatingPoint = true;
             SetLensDefinition(null);
         }
 
@@ -86,7 +88,8 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse minimum focal length
-            if(!Int32.TryParse(textBoxMinFocalLength.Text, out minFocalLength))
+            minFocalLength = textBoxMinFocalLength.GetAsInt32();
+            if (minFocalLength == 0)
             {
                 if( MessageBox.Show(this, "Minimum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
@@ -97,7 +100,8 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse maximum focal length
-            if(!isPrime && !Int32.TryParse(textBoxMaxFocalLength.Text, out maxFocalLength))
+            maxFocalLength = textBoxMaxFocalLength.GetAsInt32();
+            if (!isPrime && maxFocalLength == 0)
             {
                 if (MessageBox.Show(this, "Maximum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
@@ -108,7 +112,8 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse smallest aperture value
-            if (!Single.TryParse(textBoxMinMaxAperture.Text, NumberStyles.Any, CultureInfo.InvariantCulture, out maxAperture))
+            maxAperture = textBoxMinMaxAperture.GetAsFloat();
+            if (maxAperture == 0.0F)
             {
                 if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
@@ -119,7 +124,8 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse largest aperture value
-            if (!isPrime && !Single.TryParse(textBoxMaxMaxAperture.Text, NumberStyles.Any, CultureInfo.InvariantCulture, out minAperture))
+            minAperture = textBoxMaxMaxAperture.GetAsFloat();
+            if (!isPrime && minAperture == 0.0F)
             {
                 if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
