@@ -2,7 +2,7 @@
 using System.Globalization;
 using System.Xml;
 
-namespace FilmTagger.io
+namespace FilmTagger.io.xml
 {
     /// <summary>
     /// I/O for lens data

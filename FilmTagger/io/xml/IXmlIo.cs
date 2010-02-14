@@ -1,6 +1,6 @@
 ﻿using System.Xml;
 
-namespace FilmTagger.io
+namespace FilmTagger.io.xml
 {
     /// <summary>
     /// Interface for XML IO classes
