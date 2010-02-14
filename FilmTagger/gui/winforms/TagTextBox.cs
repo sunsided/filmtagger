@@ -35,6 +35,7 @@ namespace FilmTagger.gui.winforms
                 if(i>0) builder.Append(", ");
                 builder.Append(tags[i]);
             }
+            Text = builder.ToString();
         }
 
         /// <summary>

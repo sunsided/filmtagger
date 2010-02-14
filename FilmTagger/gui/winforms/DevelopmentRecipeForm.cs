@@ -41,6 +41,7 @@ namespace FilmTagger.gui.winforms
             comboBoxFilm.Items.Clear();
             comboBoxFilm.Enabled = false;
 
+            // Set the films
             Film[] films = Film.Manager.GetElements();
             if (films.Length > 0)
             {
@@ -58,6 +59,7 @@ namespace FilmTagger.gui.winforms
             comboBoxDeveloper.Items.Clear();
             comboBoxDeveloper.Enabled = false;
 
+            // Set the developers
             Developer[] developers = Developer.Manager.GetElements();
             if (developers.Length > 0)
             {
@@ -71,6 +73,34 @@ namespace FilmTagger.gui.winforms
                 comboBoxDeveloper.ValueMember = "Value";
                 comboBoxDeveloper.DataSource = list;
             }
+
+            // Set the temperature units
+            TemperatureUnit[] temperatureUnits = (TemperatureUnit[])Enum.GetValues(typeof(TemperatureUnit));
+            IList<KeyValuePair<string, TemperatureUnit>> temperatureUnitArray = new List<KeyValuePair<string, TemperatureUnit>>(temperatureUnits.Length);
+            for(int i=0; i<temperatureUnits.Length; ++i)
+            {
+                TemperatureUnit value = temperatureUnits[i];
+                string translationKey = TranslationHelper.GetTranslationKeyFromEnumValue(value);
+                string translation = TranslationHelper.GetTranslation(translationKey);
+                temperatureUnitArray.Add(new KeyValuePair<string, TemperatureUnit>(translation, value));
+            }
+            comboBoxTemperatureUnit.Items.Clear();
+            comboBoxTemperatureUnit.Enabled = temperatureUnitArray.Count > 0;
+            comboBoxTemperatureUnit.DataSource = temperatureUnitArray;
+            comboBoxTemperatureUnit.DisplayMember = "Key";
+            comboBoxTemperatureUnit.ValueMember = "Value";
+        }
+
+        /// <summary>
+        /// Selects the value in combo box.
+        /// </summary>
+        /// <param name="box">The box.</param>
+        /// <param name="value">The value.</param>
+        private static void SelectValueInComboBox(ComboBox box, object value)
+        {
+            if (value != null) box.SelectedValue = value;
+            else if (box.Items.Count > 0) box.SelectedIndex = 0;
+            else box.SelectedValue = null;
         }
 
         /// <summary>
@@ -84,10 +114,15 @@ namespace FilmTagger.gui.winforms
                 Debug.Assert(instance.Film != null, "Recipe without film.");
                 Debug.Assert(instance.Developer != null, "Recipe without developer.");
 
+                SelectValueInComboBox(comboBoxFilm, instance.Film);
+                SelectValueInComboBox(comboBoxDeveloper, instance.Developer);
+                SelectValueInComboBox(comboBoxTemperatureUnit, instance.TemperatureUnit);
+
                 textBoxDevTimeH.Text = instance.DevelopmentTime.Hours.ToString(CultureInfo.InvariantCulture);
                 textBoxDevTimeM.Text = instance.DevelopmentTime.Minutes.ToString(CultureInfo.InvariantCulture);
                 textBoxDevTimeS.Text = instance.DevelopmentTime.Seconds.ToString(CultureInfo.InvariantCulture);
                 textBoxTemperature.Text = instance.Temperature.ToString(CultureInfo.InvariantCulture);
+                checkBoxStandDevelopment.Checked = instance.IsStandDevelopment;
 
                 // Select sensitivity
                 textBoxTargetSensitivityASA.Text = instance.TargetSensitivityASA.ToString(CultureInfo.InvariantCulture);
@@ -121,6 +156,9 @@ namespace FilmTagger.gui.winforms
             else
             {       
                 // Select sensitivity
+                SelectValueInComboBox(comboBoxFilm, null);
+                SelectValueInComboBox(comboBoxDeveloper, null);
+                
                 textBoxTargetSensitivityASA.Text = String.Empty;
                 Film film = comboBoxFilm.SelectedValue as Film;
                 if (film != null)
@@ -131,7 +169,9 @@ namespace FilmTagger.gui.winforms
                 textBoxDevTimeH.Text = "0";
                 textBoxDevTimeM.Text = "10";
                 textBoxDevTimeS.Text = "0";
+                checkBoxStandDevelopment.Checked = false;
                 textBoxTemperature.Text = "20";
+                SelectValueInComboBox(comboBoxTemperatureUnit, TemperatureUnit.Fahrenheit);
                 textBoxDilutionEx.Text = String.Empty;
                 textBoxDilution.Text = String.Empty;
                 radioButtonDilution1pn.Checked = true;

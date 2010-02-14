@@ -57,5 +57,18 @@ namespace FilmTagger
                 return _list.ToArray();
             }
         }
+
+        /// <summary>
+        /// Gets the element
+        /// </summary>
+        /// <returns></returns>
+        public T GetElementByIndex(int index)
+        {
+            lock (_list)
+            {
+                _list.Sort();
+                return _list[index];
+            }
+        }
     }
 }

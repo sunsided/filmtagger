@@ -36,7 +36,17 @@ namespace FilmTagger
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            DevelopmentRecipeForm form = new DevelopmentRecipeForm();
+            DevelopmentRecipe recipe = new DevelopmentRecipe(Film.Manager.GetElementByIndex(3), Developer.Manager.GetElementByIndex(2));
+            recipe.SetTemperature(168, TemperatureUnit.Fahrenheit);
+            recipe.SetDilution(50);
+            recipe.IsStandDevelopment = true;
+            recipe.DevelopmentTime = new TimeSpan(0, 0, 30, 0);
+            recipe.TargetSensitivityASA = 400;
+            recipe.IsStandDevelopment = true;
+            recipe.AddTag("awesome");
+            recipe.AddTag("foo");
+
+            DevelopmentRecipeForm form = new DevelopmentRecipeForm(recipe);
             Application.Run(form);
 
             DevelopmentRecipe instance = form.Recipe;
