@@ -11,11 +11,6 @@ namespace FilmTagger
         /// <summary>
         /// Initializes a new instance of the <see cref="NamedElementWithId"/> class.
         /// </summary>
-        private NamedElementWithId() {}
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="NamedElementWithId"/> class.
-        /// </summary>
         /// <param name="name">The name.</param>
         protected NamedElementWithId(string name)
         {

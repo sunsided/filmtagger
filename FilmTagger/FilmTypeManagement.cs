@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
-using FilmTagger.Properties;
 
 namespace FilmTagger
 {
@@ -14,12 +12,12 @@ namespace FilmTagger
         /// <summary>
         /// FilmType translation dictionary
         /// </summary>
-        private static IDictionary<FilmType, string> _filmTypeTranslations = null;
+        private static IDictionary<FilmType, string> _filmTypeTranslations;
 
         /// <summary>
         /// FilmColorType translation dictionary
         /// </summary>
-        private static IDictionary<FilmColorType, string> _filmColorTypeTranslations = null;
+        private static IDictionary<FilmColorType, string> _filmColorTypeTranslations;
 
         /// <summary>
         /// Initializes the <see cref="FilmTypeManagement"/> class.
@@ -71,9 +69,9 @@ namespace FilmTagger
             {
                 FilmType key = (FilmType) values.GetValue(i);
 
-                string translationKey = GetTranslationKey(key);
+                string translationKey = TranslationHelper.GetTranslationKeyFromEnumValue(key);
                 Trace.Assert(translationKey != null, "translation key is null");
-                string translation = GetTranslation(translationKey);
+                string translation = TranslationHelper.GetTranslation(translationKey);
 
                 _filmTypeTranslations.Add(key, translation);
             }
@@ -92,35 +90,12 @@ namespace FilmTagger
             {
                 FilmColorType key = (FilmColorType)values.GetValue(i);
 
-                string translationKey = GetTranslationKey(key);
+                string translationKey = TranslationHelper.GetTranslationKeyFromEnumValue(key);
                 Trace.Assert(translationKey != null, "translation key is null");
-                string translation = GetTranslation(translationKey);
+                string translation = TranslationHelper.GetTranslation(translationKey);
 
                 _filmColorTypeTranslations.Add(key, translation);
             }
-        }
-
-        /// <summary>
-        /// Gets the translation key.
-        /// </summary>
-        /// <param name="value">The value.</param>
-        /// <returns></returns>
-        private static string GetTranslationKey<T>(T value)
-        {
-            FieldInfo info = typeof(T).GetField(Enum.GetName(typeof(T), value));
-            TranslationKeyAttribute attribute = (TranslationKeyAttribute)Attribute.GetCustomAttribute(info, typeof(TranslationKeyAttribute));
-            if (attribute == null) return null;
-            return attribute.Key;
-        }
-
-        /// <summary>
-        /// Gets the translation.
-        /// </summary>
-        /// <param name="key">The key.</param>
-        /// <returns></returns>
-        private static string GetTranslation(string key)
-        {
-            return Resources.ResourceManager.GetString(key);
         }
     }
 }

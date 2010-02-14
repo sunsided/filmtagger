@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace FilmTagger
+﻿namespace FilmTagger
 {
     /// <summary>
     /// The temperature unit
@@ -12,11 +8,13 @@ namespace FilmTagger
         /// <summary>
         /// °C
         /// </summary>
+        [TranslationKey("DegreeCelsiusUnit")]
         Celsius,
 
         /// <summary>
         /// °F
         /// </summary>
+        [TranslationKey("DegreeFahrenheitUnit")]
         Fahrenheit
     }
 }

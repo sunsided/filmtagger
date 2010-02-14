@@ -61,6 +61,24 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to °C.
+        /// </summary>
+        internal static string DegreeCelsiusUnit {
+            get {
+                return ResourceManager.GetString("DegreeCelsiusUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to °F.
+        /// </summary>
+        internal static string DegreeFahrenheitUnit {
+            get {
+                return ResourceManager.GetString("DegreeFahrenheitUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to black/white.
         /// </summary>
         internal static string FilmColorType_BWFilm {
@@ -120,6 +138,24 @@ namespace FilmTagger.Properties {
         internal static string FilmType_Slide {
             get {
                 return ResourceManager.GetString("FilmType_Slide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (pull -{0} EV).
+        /// </summary>
+        internal static string PullProcessed {
+            get {
+                return ResourceManager.GetString("PullProcessed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (push +{0} EV).
+        /// </summary>
+        internal static string PushProcessed {
+            get {
+                return ResourceManager.GetString("PushProcessed", resourceCulture);
             }
         }
     }

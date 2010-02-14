@@ -1,6 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
 using System.Windows.Forms;
+using FilmTagger.Properties;
 
 namespace FilmTagger.gui.winforms
 {
@@ -16,6 +19,7 @@ namespace FilmTagger.gui.winforms
         {
             InitializeComponent();
             FillComboBoxes();
+            SetDefinition(null);
         }
 
         /// <summary>
@@ -28,7 +32,9 @@ namespace FilmTagger.gui.winforms
             Recipe = recipe;
         }
 
-
+        /// <summary>
+        /// Fills the combo boxes.
+        /// </summary>
         private void FillComboBoxes()
         {
             comboBoxFilm.Items.Clear();
@@ -72,22 +78,65 @@ namespace FilmTagger.gui.winforms
         /// <param name="instance">The developer.</param>
         private void SetDefinition(DevelopmentRecipe instance)
         {
-            /*
             if (instance != null)
             {
-                textBoxName.Text = instance.Name;
+                Debug.Assert(instance.Film != null, "Recipe without film.");
+                Debug.Assert(instance.Developer != null, "Recipe without developer.");
+
+                textBoxDevTimeH.Text = instance.DevelopmentTime.Hours.ToString(CultureInfo.InvariantCulture);
+                textBoxDevTimeM.Text = instance.DevelopmentTime.Minutes.ToString(CultureInfo.InvariantCulture);
+                textBoxDevTimeS.Text = instance.DevelopmentTime.Seconds.ToString(CultureInfo.InvariantCulture);
+                textBoxTemperature.Text = instance.Temperature.ToString(CultureInfo.InvariantCulture);
+
+                // Select sensitivity
+                textBoxTargetSensitivityASA.Text = instance.TargetSensitivityASA.ToString(CultureInfo.InvariantCulture);
+                if(instance.TargetSensitivityASA == 0 && instance.Film != null)
+                {
+                    textBoxTargetSensitivityASA.Text = instance.Film.SensitivityASA.ToString(CultureInfo.InvariantCulture);
+                }
+                
+                // Select dilution
+                if(instance.HasDilutionValue)
+                {
+                    if(instance.Dilution > 0)
+                    {
+                        textBoxDilution.Text = instance.Dilution.ToString(CultureInfo.InvariantCulture);
+                        radioButtonDilution1pn.Checked = true;
+                    }
+                    else
+                    {
+                        textBoxDilutionEx.Text = instance.DilutionEx;
+                        radioButtonDilutionEx.Checked = true;
+                    }
+                }
+                else
+                {
+                    radioButtonDilution1pn.Checked = true;
+                    textBoxDilution.Text = String.Empty;
+                }
+
                 tagTextBox.SetKeywords(instance);
             }
             else
-            {
-                textBoxName.Text = "New Developer";
-                textBoxName.Focus();
-                textBoxName.SelectAll();
+            {       
+                // Select sensitivity
+                textBoxTargetSensitivityASA.Text = String.Empty;
+                Film film = comboBoxFilm.SelectedValue as Film;
+                if (film != null)
+                {
+                    textBoxTargetSensitivityASA.Text = film.SensitivityASA.ToString(CultureInfo.CurrentCulture);
+                }
+
+                textBoxDevTimeH.Text = "0";
+                textBoxDevTimeM.Text = "10";
+                textBoxDevTimeS.Text = "0";
+                textBoxTemperature.Text = "20";
+                textBoxDilutionEx.Text = String.Empty;
+                textBoxDilution.Text = String.Empty;
+                radioButtonDilution1pn.Checked = true;
 
                 tagTextBox.Clear();
             }
-             * */
-            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -170,6 +219,96 @@ namespace FilmTagger.gui.winforms
         {
             // TODO: Add message box
             Close();
+        }
+
+        /// <summary>
+        /// Handles the CheckedChanged event of the radioButtonDilution1pn control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void radioButtonDilution1pn_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxDilution.Enabled = ((RadioButton)(sender)).Checked;
+            textBoxDilutionEx.Enabled = !((RadioButton)(sender)).Checked;
+        }
+
+        /// <summary>
+        /// Handles the CheckedChanged event of the radioButtonDilutionEx control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void radioButtonDilutionEx_CheckedChanged(object sender, EventArgs e)
+        {
+            textBoxDilution.Enabled = !((RadioButton)(sender)).Checked;
+            textBoxDilutionEx.Enabled = ((RadioButton)(sender)).Checked;
+        }
+
+        /// <summary>
+        /// Handles the SelectedValueChanged event of the comboBoxFilm control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void comboBoxFilm_SelectedValueChanged(object sender, EventArgs e)
+        {
+            Film film = ((ComboBox)sender).SelectedValue as Film;
+            if (film != null)
+            {
+                // TODO: Do not change value if user changed it manually before
+                textBoxTargetSensitivityASA.Text = film.SensitivityASA.ToString(CultureInfo.CurrentCulture);
+            }
+
+            // Updates the pull/push message
+            UpdatePullPushMessage(film);
+        }
+
+        /// <summary>
+        /// Updates the pull push message.
+        /// </summary>
+        private void UpdatePullPushMessage()
+        {
+            Film film = comboBoxFilm.SelectedValue as Film;
+            UpdatePullPushMessage(film);
+        }
+
+        /// <summary>
+        /// Updates the pull/push message.
+        /// </summary>
+        /// <param name="film">The film</param>
+        private void UpdatePullPushMessage(Film film)
+        {
+            labelPushPull.Visible = false;
+            if (film != null)
+            {
+                int filmASA = film.SensitivityASA;
+                int targetASA;
+                if (Int32.TryParse(textBoxTargetSensitivityASA.Text.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out targetASA))
+                {
+                    // Calculate EV difference
+                    float factor = (float)Math.Abs(Math.Log(targetASA, 2) - Math.Log(filmASA, 2));
+
+                    // Select the text
+                    if( targetASA > filmASA)
+                    {
+                        labelPushPull.Visible = true;
+                        labelPushPull.Text = String.Format(Resources.PushProcessed, factor.ToString("0.#", CultureInfo.InvariantCulture));
+                    }
+                    else if (targetASA < filmASA)
+                    {
+                        labelPushPull.Visible = true;
+                        labelPushPull.Text = String.Format(Resources.PullProcessed, factor.ToString("0.#", CultureInfo.InvariantCulture));
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Handles the TextChanged event of the textBoxTargetSensitivityASA control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void textBoxTargetSensitivityASA_TextChanged(object sender, EventArgs e)
+        {
+            UpdatePullPushMessage();
         }
     }
 }

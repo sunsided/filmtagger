@@ -52,8 +52,8 @@ namespace FilmTagger
             TextReader textReader = new StringReader(xml.ToString());
             XmlReader reader = XmlReader.Create(textReader);
             Film film2 = io.LoadFromXml(reader);
-            */
             Debugger.Break();
+            */
         }
     }
 }
