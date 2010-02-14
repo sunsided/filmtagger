@@ -53,8 +53,11 @@
     <Compile Include="gui\winforms\DeveloperForm.Designer.cs">
       <DependentUpon>DeveloperForm.cs</DependentUpon>
     </Compile>
-    <Compile Include="io\DeveloperXmlIo.cs" />
-    <Compile Include="io\FilmXmlIo.cs" />
+    <Compile Include="io\xml\DeveloperXmlIo.cs" />
+    <Compile Include="io\xml\FilmXmlIo.cs" />
+    <Compile Include="io\xml\IXmlIo.cs" />
+    <Compile Include="io\xml\LensXmlIo.cs" />
+    <Compile Include="io\xml\TagXmlIo.cs" />
     <Compile Include="Manager.cs" />
     <Compile Include="NamedElementWithId.cs" />
     <Compile Include="ElementWithId.cs" />
@@ -90,9 +93,6 @@
     </Compile>
     <Compile Include="IGetCommandLineParameter.cs" />
     <Compile Include="InternalIdManager.cs" />
-    <Compile Include="io\TagXmlIo.cs" />
-    <Compile Include="io\IXmlIo.cs" />
-    <Compile Include="io\LensXmlIo.cs" />
     <Compile Include="Lens.cs" />
     <Compile Include="gui\winforms\MainForm.cs">
       <SubType>Form</SubType>
