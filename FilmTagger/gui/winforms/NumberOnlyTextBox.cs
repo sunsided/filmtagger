@@ -44,7 +44,6 @@ namespace FilmTagger.gui.winforms
                 // Check for floating point mode
                 if(AllowFloatingPoint)
                 {
-
                     if(e.KeyChar == ',' || e.KeyChar == '.')
                     {
                         e.KeyChar = '.';
@@ -52,7 +51,7 @@ namespace FilmTagger.gui.winforms
                     }
                 }
             }
-            base.OnKeyPress(e);
+            if(!e.Handled) base.OnKeyPress(e);
         }
 
         /// <summary>

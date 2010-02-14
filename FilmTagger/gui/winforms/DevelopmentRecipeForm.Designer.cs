@@ -224,6 +224,7 @@
             this.comboBoxDeveloper.Name = "comboBoxDeveloper";
             this.comboBoxDeveloper.Size = new System.Drawing.Size(261, 21);
             this.comboBoxDeveloper.TabIndex = 5;
+            this.comboBoxDeveloper.SelectedValueChanged += new System.EventHandler(this.comboBoxDeveloper_SelectedValueChanged);
             // 
             // radioButtonDilution1pn
             // 
@@ -358,6 +359,7 @@
             this.textBoxTargetSensitivityASA.Size = new System.Drawing.Size(100, 20);
             this.textBoxTargetSensitivityASA.TabIndex = 8;
             this.textBoxTargetSensitivityASA.TextChanged += new System.EventHandler(this.textBoxTargetSensitivityASA_TextChanged);
+            this.textBoxTargetSensitivityASA.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxTargetSensitivityASA_KeyPress);
             // 
             // tagTextBox
             // 
