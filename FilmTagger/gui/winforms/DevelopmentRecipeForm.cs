@@ -75,7 +75,7 @@ namespace FilmTagger.gui.winforms
             }
 
             // Activate OK button
-            buttonOK.Enabled = developers.Length > 0 && films.Length > 0;
+            EnableOkButton();
 
             // Set the temperature units
             TemperatureUnit[] temperatureUnits = (TemperatureUnit[])Enum.GetValues(typeof(TemperatureUnit));
@@ -92,6 +92,14 @@ namespace FilmTagger.gui.winforms
             comboBoxTemperatureUnit.DataSource = temperatureUnitArray;
             comboBoxTemperatureUnit.DisplayMember = "Key";
             comboBoxTemperatureUnit.ValueMember = "Value";
+        }
+
+        /// <summary>
+        /// Enables the OK button.
+        /// </summary>
+        private void EnableOkButton()
+        {
+            buttonOK.Enabled = comboBoxDeveloper.Items.Count > 0 && comboBoxFilm.Items.Count > 0;
         }
 
         /// <summary>
@@ -185,6 +193,9 @@ namespace FilmTagger.gui.winforms
 
                 tagTextBox.Clear();
             }
+
+            // Set OK button
+            EnableOkButton();
         }
 
         /// <summary>

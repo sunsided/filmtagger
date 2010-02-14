@@ -21,7 +21,7 @@ namespace FilmTagger
             Developer.Manager.Add(new Developer("Agfa Rodinal"));
             Developer.Manager.Add(new Developer("Kodak HC110"));
             Developer.Manager.Add(new Developer("Spürsinn HCD"));
-
+ 
             Lens.Manager.Add(new Lens("Carl Zeiss Jena Sonnar", 180, 2.8F));
         }
 

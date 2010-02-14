@@ -66,6 +66,7 @@ namespace FilmTagger
         {
             lock (_list)
             {
+                if(index >= _list.Count) return null;
                 _list.Sort();
                 return _list[index];
             }
