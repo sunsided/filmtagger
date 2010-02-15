@@ -7,6 +7,9 @@ using System.Xml;
 using FilmTagger.gui.winforms;
 using FilmTagger.io;
 
+// TODO: Camera class and dialog
+// TODO: Wizard for adding cameras and lenses, ...
+
 namespace FilmTagger
 {
     static class Program
