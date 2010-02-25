@@ -231,6 +231,7 @@ namespace FilmTagger.gui.winforms
             {
                 recipe.SetDilution(dilutionEx);
             }
+            recipe.AddTags(tagTextBox.Keywords);
 
             return recipe;
         }

@@ -54,7 +54,7 @@
             this.textBoxName.Name = "textBoxName";
             this.textBoxName.Size = new System.Drawing.Size(300, 20);
             this.textBoxName.TabIndex = 1;
-            this.textBoxName.Text = "New Developer";
+            this.textBoxName.Text = "New Camera";
             // 
             // buttonOK
             // 
@@ -108,7 +108,7 @@
             this.tagTextBox.Size = new System.Drawing.Size(300, 69);
             this.tagTextBox.TabIndex = 14;
             // 
-            // DeveloperForm
+            // CameraForm
             // 
             this.AcceptButton = this.buttonOK;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -124,9 +124,9 @@
             this.Controls.Add(this.labelLensName);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
-            this.Name = "DeveloperForm";
+            this.Name = "CameraForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Developer Definition";
+            this.Text = "Camera Definition";
             this.ResumeLayout(false);
             this.PerformLayout();
 

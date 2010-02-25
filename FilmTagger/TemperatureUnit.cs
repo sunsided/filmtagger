@@ -6,10 +6,16 @@
     public enum TemperatureUnit
     {
         /// <summary>
+        /// n/a
+        /// </summary>
+        [TranslationKey("UnknownTemperatureUnit")]
+        Unknown = -1,
+
+        /// <summary>
         /// °C
         /// </summary>
         [TranslationKey("DegreeCelsiusUnit")]
-        Celsius,
+        Celsius = 0,
 
         /// <summary>
         /// °F

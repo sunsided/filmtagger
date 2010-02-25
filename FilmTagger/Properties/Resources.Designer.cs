@@ -158,5 +158,14 @@ namespace FilmTagger.Properties {
                 return ResourceManager.GetString("PushProcessed", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (unknown).
+        /// </summary>
+        internal static string UnknownTemperatureUnit {
+            get {
+                return ResourceManager.GetString("UnknownTemperatureUnit", resourceCulture);
+            }
+        }
     }
 }

@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace FilmTagger
 {
@@ -9,6 +7,14 @@ namespace FilmTagger
     /// </summary>
     public abstract class ElementWithId : ElementWithTags, IComparable
     {
+        /// <summary>
+        /// Gets this element's id
+        /// </summary>
+        public uint GetId()
+        {
+            return InternalIdManager.GetOrCreateId(this);
+        }
+
         #region Implementation of IComparable
 
         public abstract int CompareTo(object obj);

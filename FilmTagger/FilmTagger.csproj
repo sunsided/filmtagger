@@ -40,7 +40,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CommandLineParameter.cs" />
+    <Compile Include="Camera.cs" />
     <Compile Include="FilmTypeManagement.cs" />
+    <Compile Include="gui\winforms\CameraForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\CameraForm.Designer.cs">
+      <DependentUpon>CameraForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="gui\winforms\DevelopmentRecipeForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -56,6 +63,8 @@
     <Compile Include="gui\winforms\NumberOnlyTextBox.cs">
       <SubType>Component</SubType>
     </Compile>
+    <Compile Include="io\xml\CameraXmlIo.cs" />
+    <Compile Include="io\xml\RecipeXmlIo.cs" />
     <Compile Include="io\xml\DeveloperXmlIo.cs" />
     <Compile Include="io\xml\FilmXmlIo.cs" />
     <Compile Include="io\xml\IXmlIo.cs" />
@@ -104,6 +113,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <EmbeddedResource Include="gui\winforms\AddTagsDialog.resx">
       <DependentUpon>AddTagsDialog.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gui\winforms\CameraForm.resx">
+      <DependentUpon>CameraForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="gui\winforms\DevelopmentRecipeForm.resx">
       <DependentUpon>DevelopmentRecipeForm.cs</DependentUpon>

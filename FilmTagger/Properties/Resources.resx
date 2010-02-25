@@ -157,4 +157,8 @@
   <data name="PushProcessed" xml:space="preserve">
     <value>(push +{0} EV)</value>
   </data>
+  <data name="UnknownTemperatureUnit" xml:space="preserve">
+    <value>(unknown)</value>
+    <comment>Unknown temperature unit</comment>
+  </data>
 </root>

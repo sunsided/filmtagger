@@ -109,6 +109,20 @@ namespace FilmTagger
         }
 
         /// <summary>
+        /// Gets a value indicating whether this instance has an extended dilution value.
+        /// </summary>
+        /// <value>
+        /// 	<c>true</c> if this instance has a dilution value; otherwise, <c>false</c>.
+        /// </value>
+        public bool HasExtendedDilutionValue
+        {
+            get
+            {
+                return !String.IsNullOrEmpty(DilutionEx);
+            }
+        }
+
+        /// <summary>
         /// Sets the dilution (1+n)
         /// </summary>
         /// <param name="waterParts">The parts of water.</param>

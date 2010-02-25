@@ -31,8 +31,8 @@ namespace FilmTagger.io.xml
             if (reader.NodeType == XmlNodeType.XmlDeclaration) reader.Read();
 
             // Check for correct node type and name
-            if (reader.NodeType != XmlNodeType.Element) throw new ApplicationException("Cannot read Film entity from the given XML position. Node type: " + reader.NodeType);
-            if (!String.Equals(XmlTag, reader.Name, StringComparison.InvariantCultureIgnoreCase)) throw new ApplicationException("Cannot read Film entity from the given XML position. Node name: " + reader.Name);
+            if (reader.NodeType != XmlNodeType.Element) throw new ApplicationException("Cannot read Developer entity from the given XML position. Node type: " + reader.NodeType);
+            if (!String.Equals(XmlTag, reader.Name, StringComparison.InvariantCultureIgnoreCase)) throw new ApplicationException("Cannot read Developer entity from the given XML position. Node name: " + reader.Name);
 
             // Read ID
             uint id; if (!UInt32.TryParse(reader["id"], out id)) id = 0;

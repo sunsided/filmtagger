@@ -5,9 +5,8 @@ using System.Text;
 using System.Windows.Forms;
 using System.Xml;
 using FilmTagger.gui.winforms;
-using FilmTagger.io;
+using FilmTagger.io.xml;
 
-// TODO: Camera class and dialog
 // TODO: Wizard for adding cameras and lenses, ...
 
 namespace FilmTagger
@@ -54,8 +53,7 @@ namespace FilmTagger
 
             DevelopmentRecipe instance = form.Recipe;
 
-            /*
-            io.FilmXmlIo io = new FilmXmlIo();
+            RecipeXmlIo io = new RecipeXmlIo();
 
             StringBuilder xml = new StringBuilder();
             XmlWriter writer = XmlWriter.Create(xml);
@@ -64,9 +62,8 @@ namespace FilmTagger
 
             TextReader textReader = new StringReader(xml.ToString());
             XmlReader reader = XmlReader.Create(textReader);
-            Film film2 = io.LoadFromXml(reader);
+            DevelopmentRecipe instance2 = io.LoadFromXml(reader);
             Debugger.Break();
-            */
         }
     }
 }
