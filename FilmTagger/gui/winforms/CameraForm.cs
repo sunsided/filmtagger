@@ -1,0 +1,128 @@
+﻿using System;
+using System.Windows.Forms;
+
+namespace FilmTagger.gui.winforms
+{
+    /// <summary>
+    /// Dialog to create a camera definition
+    /// </summary>
+    public sealed partial class CameraForm : Form
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CameraForm"/> class.
+        /// </summary>
+        public CameraForm()
+        {
+            InitializeComponent();
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CameraForm"/> class.
+        /// </summary>
+        /// <param name="camera">The camera definition.</param>
+        public CameraForm(Camera camera)
+            : this()
+        {
+            Camera = camera;
+        }
+
+        /// <summary>
+        /// Sets the camera definition.
+        /// </summary>
+        /// <param name="instance">The camera.</param>
+        private void SetDefinition(Camera instance)
+        {
+            if (instance != null)
+            {
+                textBoxName.Text = instance.Name;
+                tagTextBox.SetKeywords(instance);
+            }
+            else
+            {
+                textBoxName.Text = "New Camera";
+                textBoxName.Focus();
+                textBoxName.SelectAll();
+
+                tagTextBox.Clear();
+            }
+        }
+
+        /// <summary>
+        /// Composes the developer definition from GUI.
+        /// </summary>
+        /// <returns></returns>
+        private Camera ComposeDefinitionFromGUI()
+        {
+            string name = textBoxName.Text.Trim();
+
+            // Check name
+            if (String.IsNullOrEmpty(name))
+            {
+                if (MessageBox.Show(this, "Name must not be empty.", "Camera name", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                {
+                    textBoxName.Focus();
+                    textBoxName.SelectAll();
+                }
+                return null;
+            }
+
+            // Get the tags
+            string[] tags = tagTextBox.Keywords;
+
+            // Compose
+            Camera instance = new Camera(name);
+
+            // Set common values and tags
+            instance.AddTags(tags);
+            return instance;
+        }
+
+        /// <summary>
+        /// The definition.
+        /// </summary>
+        private Camera _instance;
+
+        /// <summary>
+        /// Gets or sets the camera definition.
+        /// </summary>
+        /// <value>The lens.</value>
+        public Camera Camera
+        {
+            get { return _instance; }
+            set
+            {
+                if (_instance == value) return;
+                _instance = value;
+                SetDefinition(value);
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the buttonOK control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void buttonOK_Click(object sender, EventArgs e)
+        {
+            Camera camera = ComposeDefinitionFromGUI();
+            if (camera != null)
+            {
+                // TODO: Check if there already is a camera with that name and prepend a number
+
+                Camera = camera;
+                Close();
+            }
+        }
+
+        /// <summary>
+        /// Handles the Click event of the buttonCancel control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
+        private void buttonCancel_Click(object sender, EventArgs e)
+        {
+            // TODO: Add message box
+            Close();
+        }
+    }
+}

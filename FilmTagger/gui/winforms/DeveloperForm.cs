@@ -53,10 +53,10 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private Developer ComposeDefinitionFromGUI()
         {
-            string filmName = textBoxName.Text.Trim();
+            string name = textBoxName.Text.Trim();
 
             // Check name
-            if (String.IsNullOrEmpty(filmName))
+            if (String.IsNullOrEmpty(name))
             {
                 if (MessageBox.Show(this, "Name must not be empty.", "Developer name", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
@@ -70,7 +70,7 @@ namespace FilmTagger.gui.winforms
             string[] tags = tagTextBox.Keywords;
 
             // Compose
-            Developer instance = new Developer(filmName);
+            Developer instance = new Developer(name);
 
             // Set common values and tags
             instance.AddTags(tags);
@@ -83,9 +83,9 @@ namespace FilmTagger.gui.winforms
         private Developer _instance;
 
         /// <summary>
-        /// Gets or sets the lens definition.
+        /// Gets or sets the developer definition.
         /// </summary>
-        /// <value>The lens.</value>
+        /// <value>The developer.</value>
         public Developer Developer
         {
             get { return _instance; }
