@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Windows.Forms;
+using FilmTagger.elements;
+using FilmTagger.elements.enums;
 
 namespace FilmTagger.gui.winforms
 {

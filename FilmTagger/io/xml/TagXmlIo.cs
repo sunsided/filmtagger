@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Xml;
+using FilmTagger.elements.@base;
 
 namespace FilmTagger.io.xml
 {
@@ -9,8 +10,6 @@ namespace FilmTagger.io.xml
     /// </summary>
     public sealed class TagXmlIo
     {
-        #region Implementation of IXmlIo<Lens>
-
         /// <summary>
         /// The XML tag of this element (upper case, culture invariant)
         /// </summary>
@@ -70,7 +69,5 @@ namespace FilmTagger.io.xml
 
             writer.WriteEndElement();
         }
-
-        #endregion
     }
 }

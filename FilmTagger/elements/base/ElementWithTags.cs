@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using FilmTagger.elements.commandline;
 
-namespace FilmTagger
+namespace FilmTagger.elements.@base
 {
     /// <summary>
     /// An element that can contain tags

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Globalization;
 using System.Xml;
+using FilmTagger.elements;
+using FilmTagger.elements.@base;
 
 namespace FilmTagger.io.xml
 {
@@ -9,8 +11,6 @@ namespace FilmTagger.io.xml
     /// </summary>
     public sealed class DeveloperXmlIo : IXmlIo<Developer>
     {
-        #region Implementation of IXmlIo<Developer>
-
         /// <summary>
         /// The XML tag of this element
         /// </summary>
@@ -105,7 +105,5 @@ namespace FilmTagger.io.xml
 
             writer.WriteEndElement();
         }
-
-        #endregion
     }
 }

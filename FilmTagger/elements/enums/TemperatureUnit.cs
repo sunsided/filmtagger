@@ -1,4 +1,4 @@
-﻿namespace FilmTagger
+﻿namespace FilmTagger.elements.enums
 {
     /// <summary>
     /// The temperature unit

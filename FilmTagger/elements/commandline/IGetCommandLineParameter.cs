@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace FilmTagger
+namespace FilmTagger.elements.commandline
 {
     /// <summary>
     /// Interface for classes that can return a command line parameter

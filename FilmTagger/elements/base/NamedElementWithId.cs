@@ -1,7 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using FilmTagger.elements.commandline;
 
-namespace FilmTagger
+namespace FilmTagger.elements.@base
 {
     /// <summary>
     /// An element that has a name

@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Windows.Forms;
+using FilmTagger.elements;
+using FilmTagger.elements.enums;
 using FilmTagger.Properties;
 
 namespace FilmTagger.gui.winforms
