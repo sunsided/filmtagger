@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace FilmTagger
+namespace FilmTagger.elements.@base
 {
     /// <summary>
     /// An element that has an internal ID

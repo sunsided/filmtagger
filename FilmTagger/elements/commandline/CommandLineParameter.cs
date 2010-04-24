@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace FilmTagger
+namespace FilmTagger.elements.commandline
 {
     /// <summary>
     /// A command line parameter

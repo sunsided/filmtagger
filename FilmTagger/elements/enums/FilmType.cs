@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace FilmTagger
+namespace FilmTagger.elements.enums
 {
     /// <summary>
     /// Film type definition

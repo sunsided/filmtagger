@@ -4,3 +4,7 @@ _Resharper.*
 _ReSharper.FilmTagger
 bin
 obj
+*.rar
+*.user
+UpgradeLog.*
+_Upgrade*

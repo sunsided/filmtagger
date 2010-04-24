@@ -2,8 +2,11 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using FilmTagger.elements.@base;
+using FilmTagger.elements.commandline;
+using FilmTagger.elements.enums;
 
-namespace FilmTagger
+namespace FilmTagger.elements
 {
     /// <summary>
     /// Class defining a development recipe

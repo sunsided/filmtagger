@@ -4,6 +4,8 @@ using System.IO;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
+using FilmTagger.elements;
+using FilmTagger.elements.enums;
 using FilmTagger.gui.winforms;
 using FilmTagger.io.xml;
 

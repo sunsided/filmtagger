@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Diagnostics;
+using FilmTagger.elements.@base;
+using FilmTagger.elements.commandline;
 
-namespace FilmTagger
+namespace FilmTagger.elements
 {
     /// <summary>
     /// Class defining a developer

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows.Forms;
+using FilmTagger.elements;
 
 namespace FilmTagger.gui.winforms
 {
