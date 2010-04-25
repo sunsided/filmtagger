@@ -8,6 +8,7 @@ using FilmTagger.elements;
 using FilmTagger.elements.enums;
 using FilmTagger.gui.winforms;
 using FilmTagger.io.xml;
+using FilmTagger.Properties;
 
 // TODO: Wizard for adding cameras and lenses, ...
 
@@ -60,36 +61,29 @@ namespace FilmTagger
 
             XmlIo io = new XmlIo();
             io.WriteToXml(writer);
-
-            /*
-            writer.WriteStartElement("FilmTagger");
-            writer.WriteAttributeString("version", "1.0");
-            writer.WriteAttributeString("lastSaveDate", DateTime.UtcNow.ToString("R"));
-           
-
-            FilmXmlIo filmWriter = new FilmXmlIo();
-            filmWriter.WriteToXml(writer, fportra);
-            filmWriter.WriteToXml(writer, ftmy);
-            filmWriter.WriteToXml(writer, ftx320);
-            filmWriter.WriteToXml(writer, ffp4);
-
-            DeveloperXmlIo developerWriter = new DeveloperXmlIo();
-            developerWriter.WriteToXml(writer, drodinal);
-            developerWriter.WriteToXml(writer, dhc110);
-            developerWriter.WriteToXml(writer, dhcd);
-
-            RecipeXmlIo recipeWriter = new RecipeXmlIo();
-            recipeWriter.WriteToXml(writer, rtmyinhc110);
-
-            LensXmlIo lensWriter = new LensXmlIo();
-            lensWriter.WriteToXml(writer, lsonnar);
-
-            CameraXmlIo cameraWriter = new CameraXmlIo();
-            cameraWriter.WriteToXml(writer, cpsix);
-
-            writer.WriteEndElement();
-            */
             writer.Flush();
+
+            XmlReaderSettings readerSettings = new XmlReaderSettings();
+            readerSettings.ConformanceLevel = ConformanceLevel.Document;
+            readerSettings.IgnoreComments = true;
+            readerSettings.IgnoreProcessingInstructions = false;
+            readerSettings.IgnoreWhitespace = true;
+            readerSettings.ValidationType = ValidationType.Schema;
+            readerSettings.ProhibitDtd = false;
+            //readerSettings.Schemas.Add("FilmTagger/1.0", Resources.XmlSchemaUrl);
+            readerSettings.Schemas.Add(XmlIo.GetXmlSchema());
+
+            string xmlString = xml.ToString();
+            TextReader textReader = new StringReader(xmlString);
+            XmlReader reader = XmlReader.Create(textReader, readerSettings);
+
+            Film.Manager.Clear();
+            Developer.Manager.Clear();
+            DevelopmentRecipe.Manager.Clear();
+            Lens.Manager.Clear();
+            Camera.Manager.Clear();
+
+            io.LoadFromXml(reader);
 
             Debugger.Break();
         }

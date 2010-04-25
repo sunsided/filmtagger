@@ -61,6 +61,8 @@ namespace FilmTagger.io.xml
             bool canSkip = false;
             while (canSkip || reader.Read())
             {
+                if (reader.NodeType == XmlNodeType.EndElement) break;
+
                 canSkip = false;
                 switch(reader.Name.ToUpperInvariant())
                 {

@@ -1,8 +1,8 @@
 ﻿using System;
-using System.Globalization;
+using System.IO;
 using System.Xml;
+using System.Xml.Schema;
 using FilmTagger.elements;
-using FilmTagger.elements.@base;
 using FilmTagger.Properties;
 
 namespace FilmTagger.io.xml
@@ -21,55 +21,112 @@ namespace FilmTagger.io.xml
         }
 
         /// <summary>
+        /// Gets the XML doctype
+        /// </summary>
+        /// <returns>The DTD</returns>
+        public static string GetXmlDoctype()
+        {
+            return Resources.XmlDoctype;
+        }
+
+        /// <summary>
+        /// Gets the XML Schema
+        /// </summary>
+        /// <returns>The XSD</returns>
+        public static string GetXmlSchemaString()
+        {
+            return Resources.XmlSchema;
+        }
+
+        /// <summary>
+        /// Gets an <see cref="XmlReader"/> for the XML Schema document
+        /// </summary>
+        /// <returns>An <see cref="XmlReader"/> for the XSD</returns>
+        public static XmlSchema GetXmlSchema()
+        {
+            StringReader reader = new StringReader(Resources.XmlSchema);
+            return XmlSchema.Read(reader, OnValidationEvent);
+        }
+
+        /// <summary>
+        /// Called when an XML Validation event occurs
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private static void OnValidationEvent( Object sender, ValidationEventArgs e)
+        {
+            throw new NotImplementedException("XML Schema Validation not implemented.");
+        }
+ 
+
+        /// <summary>
         /// Loads a new instance from an XML reader
         /// </summary>
         /// <param name="reader">The reader to use</param>
         /// <returns>The loaded instance</returns>
-        public void LoadFromXml(XmlReader reader)
+        public bool LoadFromXml(XmlReader reader)
         {
-            // Skip file start
-            if (reader.NodeType == XmlNodeType.None) reader.Read();
-            if (reader.NodeType == XmlNodeType.XmlDeclaration) reader.Read();
-
-            // Check for correct node type and name
-            if (reader.NodeType != XmlNodeType.Element) throw new ApplicationException("Cannot read Camera entity from the given XML position. Node type: " + reader.NodeType);
-            if (!String.Equals(XmlTag, reader.Name, StringComparison.InvariantCultureIgnoreCase)) throw new ApplicationException("Cannot read Camera entity from the given XML position. Node name: " + reader.Name);
-
-            // Read ID
-            uint id; if (!UInt32.TryParse(reader["id"], out id)) id = 0;
-
-            // Values to read
-            bool useNameAsTag = false;
-            string name = String.Empty;
-
-            // Tag reader
-            ElementWithTags tags = null;
-            TagXmlIo tagXmlIo = new TagXmlIo();
-
-            // Loop contents
-            bool canSkip = false;
-            while (canSkip || reader.Read())
+            try
             {
-                canSkip = false;
-                switch(reader.Name.ToUpperInvariant())
+                // Skip file start
+                if (reader.NodeType == XmlNodeType.None) reader.Read();
+                if (reader.NodeType == XmlNodeType.XmlDeclaration) reader.Read();
+
+                // Prepare readers
+                FilmXmlIo filmXmlIo = new FilmXmlIo();
+                DeveloperXmlIo developerXmlIo = new DeveloperXmlIo();
+                RecipeXmlIo recipeXmlIo = new RecipeXmlIo();
+                LensXmlIo lensXmlIo = new LensXmlIo();
+                CameraXmlIo cameraXmlIo = new CameraXmlIo();
+
+                // Loop contents
+                reader.ReadToFollowing(XmlTag);
+                while (reader.Read())
                 {
-                    case "NAME":
-                        {
-                            if (!Boolean.TryParse(reader["useAsTag"], out useNameAsTag)) useNameAsTag = false;
-                            name = reader.ReadElementContentAsString();
-                            canSkip = true;
-                            break;
-                        }
-                    case TagXmlIo.XmlTagUpperInvariant:
-                        {
-                            XmlReader tagReader = reader.ReadSubtree();
-                            tagReader.Read();
-                            tags = tagXmlIo.LoadFromXml(tagReader);
-                            tagReader.Close();
-                            break;
-                        }
+                    switch (reader.Name.ToUpperInvariant())
+                    {
+                        case "FILM":
+                            {
+                                Film element = filmXmlIo.LoadFromXml(reader);
+                                Film.Manager.Add(element);
+                                break;
+                            }
+                        case "DEVELOPER":
+                            {
+                                Developer element = developerXmlIo.LoadFromXml(reader);
+                                Developer.Manager.Add(element);
+                                break;
+                            }
+                        case "RECIPE":
+                            {
+                                DevelopmentRecipe element = recipeXmlIo.LoadFromXml(reader);
+                                DevelopmentRecipe.Manager.Add(element);
+                                break;
+                            }
+                        case "LENS":
+                            {
+                                Lens element = lensXmlIo.LoadFromXml(reader);
+                                Lens.Manager.Add(element);
+                                break;
+                            }
+                        case "CAMERA":
+                            {
+                                Camera element = cameraXmlIo.LoadFromXml(reader);
+                                Camera.Manager.Add(element);
+                                break;
+                            }
+                    }
                 }
-            } 
+
+                // Success.
+                return true;
+            }
+            catch(XmlSchemaValidationException e)
+            {
+                // TODO: React on schema validation exception
+                throw;
+                return false;
+            }
         }
 
         /// <summary>

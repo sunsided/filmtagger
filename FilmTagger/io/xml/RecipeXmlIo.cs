@@ -57,6 +57,8 @@ namespace FilmTagger.io.xml
             bool canSkip = false;
             while (canSkip || reader.Read())
             {
+                if (reader.NodeType == XmlNodeType.EndElement) break;
+
                 canSkip = false;
                 switch(reader.Name.ToUpperInvariant())
                 {
@@ -92,8 +94,8 @@ namespace FilmTagger.io.xml
                             }
                             else
                             {
-                                string content = reader.ReadContentAsString();
-                                if(!Int32.TryParse(content, NumberStyles.Any, CultureInfo.CurrentCulture, out dilutionValue))
+                                string content = reader.ReadElementContentAsString();
+                                if (!Int32.TryParse(content, NumberStyles.Any, CultureInfo.CurrentCulture, out dilutionValue))
                                 {
                                     dilutionValue = -1;
                                     dilutionEx = content;

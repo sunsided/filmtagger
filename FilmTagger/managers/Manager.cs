@@ -15,6 +15,14 @@ namespace FilmTagger
         private readonly List<T> _list = new List<T>();
 
         /// <summary>
+        /// Clears the list
+        /// </summary>
+        public void Clear()
+        {
+            lock(_list) _list.Clear();
+        }
+
+        /// <summary>
         /// Adds an element.
         /// </summary>
         /// <param name="element">The Element.</param>
