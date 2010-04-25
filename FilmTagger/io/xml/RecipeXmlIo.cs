@@ -60,14 +60,14 @@ namespace FilmTagger.io.xml
                 canSkip = false;
                 switch(reader.Name.ToUpperInvariant())
                 {
-                    case "FILM":
+                    case "FILMREF":
                         {
                             uint filmId;
                             if (!UInt32.TryParse(reader["id"], NumberStyles.Any, CultureInfo.InvariantCulture, out filmId)) filmId = 0;
                             film = (Film)InternalIdManager.GetElement(filmId);
                             break;
                         }
-                    case "DEVELOPER":
+                    case "DEVELOPERREF":
                         {
                             uint developerId;
                             if (!UInt32.TryParse(reader["id"], NumberStyles.Any, CultureInfo.InvariantCulture, out developerId)) developerId = 0;
@@ -179,11 +179,11 @@ namespace FilmTagger.io.xml
             if (id > 0) writer.WriteAttributeString("id", id.ToString(CultureInfo.InvariantCulture));
             
             // Write film and developer
-            writer.WriteStartElement("Film");
+            writer.WriteStartElement("FilmRef");
             writer.WriteAttributeString("id", instance.Film.GetId().ToString(CultureInfo.InvariantCulture));
             writer.WriteEndElement();
 
-            writer.WriteStartElement("Developer");
+            writer.WriteStartElement("DeveloperRef");
             writer.WriteAttributeString("id", instance.Developer.GetId().ToString(CultureInfo.InvariantCulture));
             writer.WriteEndElement();
 

@@ -116,7 +116,6 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private Film ComposeFilmDefinitionFromGUI()
         {
-            int filmSpeed;
             string filmName = textBoxName.Text.Trim();
 
             // Check name
