@@ -354,5 +354,26 @@ namespace FilmTagger
                 if(removedId > 0) InvokeElementUnregistered(removedId, element);
             }
         }
+
+        /// <summary>
+        /// Gets the number of known elements
+        /// </summary>
+        internal static int KnownElements
+        {
+            get { return ElementIdMap.Count; }
+        }
+
+        /// <summary>
+        /// Removes all IDs
+        /// </summary>
+        internal static void Purge()
+        {
+            lock (LockObject)
+            {
+                ElementIdMap.Clear();
+                IdElementMap.Clear();
+                FreeIdList.Clear();
+            }
+        }
     }
 }

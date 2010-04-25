@@ -5,9 +5,15 @@ using NUnit.Framework;
 
 namespace FilmTagger.UnitTests.managers
 {
+    /// <summary>
+    /// Tests the methods of <see cref="Manager{T}"/> and <see cref="InternalIdManager"/>
+    /// </summary>
     [TestFixture]
     public class Manager
     {
+        /// <summary>
+        /// Tests if the <see cref="Manager{T}.Add"/> and <see cref="Manager{T}.Remove"/> methods work
+        /// </summary>
         [Test]
         public void TestAddRemoveCount()
         {
@@ -36,6 +42,9 @@ namespace FilmTagger.UnitTests.managers
             Assert.AreEqual(false, returnValue, "Return value is true, should be false.");
         }
 
+        /// <summary>
+        /// Test if the <see cref="Manager{T}.GetElements"/> method works
+        /// </summary>
         [Test]
         public void TestListItems()
         {
@@ -64,6 +73,9 @@ namespace FilmTagger.UnitTests.managers
             }
         }
 
+        /// <summary>
+        /// Tests if adding or removing an element to/from a <see cref="Manager{T}"/> also creates or frees an ID in the <see cref="InternalIdManager"/>
+        /// </summary>
         [Test]
         public void TestInternalIdCreation()
         {
@@ -82,7 +94,9 @@ namespace FilmTagger.UnitTests.managers
             Assert.AreEqual(0, InternalIdManager.GetId(camera), "Test if newly created item has an id after removing from manager");
         }
 
-
+        /// <summary>
+        /// Tests that a call to <see cref="Manager{T}.Clear"/> also frees the IDs in the <see cref="InternalIdManager"/>
+        /// </summary>
         [Test]
         public void TestListClearRemovesInternalIds()
         {
@@ -110,6 +124,38 @@ namespace FilmTagger.UnitTests.managers
             {
                 Assert.AreEqual(0, InternalIdManager.GetId(camera), "Test if removed element has no id");
             }
+        }
+
+        /// <summary>
+        /// Tests if the <see cref="InternalIdManager"/> correctly triggers the events.
+        /// Also tests if the internal <see cref="InternalIdManager.Purge"/> method works.
+        /// </summary>
+        [Test]
+        public void TestInternalIdManagerInvokesEvents()
+        {
+            bool elementRegistered = false;
+            bool elementUnregistered = false;
+
+            // Remove all IDs
+            InternalIdManager.Purge();
+            Assert.AreEqual(0, InternalIdManager.KnownElements, "Test that no items are registered in the internal ID manager");
+
+            // Hook events
+            InternalIdManager.ElementRegistered += (a, b) => elementRegistered = true;
+            InternalIdManager.ElementUnregistered += (a, b) => elementUnregistered = true;
+
+            // Trigger events
+            Camera camera = new Camera("Test camera");
+
+            // 1. Add element
+            Assert.AreEqual(false, elementRegistered);
+            InternalIdManager.GetOrCreateId(camera);
+            Assert.AreEqual(true, elementRegistered);
+
+            // 2. Remove element
+            Assert.AreEqual(false, elementUnregistered);
+            InternalIdManager.FreeId(camera);
+            Assert.AreEqual(true, elementUnregistered);
         }
     }
 }
