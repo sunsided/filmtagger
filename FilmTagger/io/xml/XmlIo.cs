@@ -75,13 +75,54 @@ namespace FilmTagger.io.xml
         /// Writes an existing instance to an XML writer
         /// </summary>
         /// <param name="writer">The writer to use</param>
-        /// <param name="instance">The instance to write</param>
-        public void WriteToXml(XmlWriter writer, Camera instance)
+        public void WriteToXml(XmlWriter writer)
         {
-            writer.WriteStartDocument(false);
-            //writer.WriteDocType(XmlTag, "");
-            writer.WriteStartElement(XmlTag);
+            writer.WriteStartDocument();
+            writer.WriteDocType(XmlTag, "FilmTagger/1.0", "http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/33/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd", null);
 
+            writer.WriteStartElement(XmlTag);
+            writer.WriteAttributeString("version", "1.0");
+            writer.WriteAttributeString("lastSaveDate", DateTime.UtcNow.ToString("s"));
+
+            // write films
+            Film[] films = Film.Manager.GetElements();
+            FilmXmlIo filmXmlIo = new FilmXmlIo();
+            for (int i = 0; i < films.Length; ++i )
+            {
+                filmXmlIo.WriteToXml(writer, films[i]);
+            }
+
+            // write developers
+            Developer[] developers = Developer.Manager.GetElements();
+            DeveloperXmlIo developerXmlIo = new DeveloperXmlIo();
+            for (int i = 0; i < developers.Length; ++i)
+            {
+                developerXmlIo.WriteToXml(writer, developers[i]);
+            }
+
+            // write recipes
+            DevelopmentRecipe[] recipes = DevelopmentRecipe.Manager.GetElements();
+            RecipeXmlIo recipeXmlIo = new RecipeXmlIo();
+            for (int i = 0; i < recipes.Length; ++i)
+            {
+                recipeXmlIo.WriteToXml(writer, recipes[i]);
+            }
+
+            // write lenses
+            Lens[] lenses = Lens.Manager.GetElements();
+            LensXmlIo lensXmlIo = new LensXmlIo();
+            for (int i = 0; i < lenses.Length; ++i)
+            {
+                lensXmlIo.WriteToXml(writer, lenses[i]);
+            }
+
+            // write cameras
+            Camera[] cameras = Camera.Manager.GetElements();
+            CameraXmlIo cameraXmlIo = new CameraXmlIo();
+            for (int i = 0; i < cameras.Length; ++i)
+            {
+                cameraXmlIo.WriteToXml(writer, cameras[i]);
+            }
 
             writer.WriteEndElement();
         }
