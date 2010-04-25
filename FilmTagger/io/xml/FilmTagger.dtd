@@ -27,8 +27,8 @@
 <!ATTLIST Film
 	id CDATA #REQUIRED
 	speedAsa CDATA #REQUIRED
-	type CDATA #REQUIRED
-	ctype CDATA #REQUIRED
+	type CDATA "0"
+	ctype CDATA "0"
 	>
 	
 <!ATTLIST Developer
