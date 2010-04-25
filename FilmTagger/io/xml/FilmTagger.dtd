@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT FilmTagger (Film*, Developer*, Recipe*, Lens*, Camera*)>
+<!ELEMENT Film (Name, Tags?)>
+<!ELEMENT Developer (Name, Tags?)>
+<!ELEMENT Recipe (FilmRef, DeveloperRef, Dilution, TargetSensitivity, DevelopmentTime, Temperature, FilmDevRecipe?, Tags?)>
+<!ELEMENT Lens (Name, FocalLength, Aperture, Tags?)>
+<!ELEMENT Camera (Name, Tags?)>
+
+<!ELEMENT Name (#PCDATA)>
+<!ELEMENT Dilution (#PCDATA)>
+<!ELEMENT TargetSensitivity (#PCDATA)>
+<!ELEMENT DevelopmentTime (#PCDATA)>
+<!ELEMENT Temperature EMPTY>
+<!ELEMENT FilmDevRecipe EMPTY>
+<!ELEMENT FocalLength EMPTY>
+<!ELEMENT Aperture EMPTY>
+<!ELEMENT Tags (Tag*)>
+<!ELEMENT Tag (#PCDATA)>
+<!ELEMENT FilmRef EMPTY>
+<!ELEMENT DeveloperRef EMPTY>
+
+<!ATTLIST FilmTagger
+	version CDATA #FIXED "1.0"
+	lastSaveDate CDATA #REQUIRED
+	>
+	
+<!ATTLIST Film
+	id CDATA #REQUIRED
+	speedAsa CDATA #REQUIRED
+	type CDATA #REQUIRED
+	ctype CDATA #REQUIRED
+	>
+	
+<!ATTLIST Developer
+	id CDATA #REQUIRED
+	>
+	
+<!ATTLIST Recipe
+	id CDATA #REQUIRED
+	>
+	
+<!ATTLIST Lens
+	id CDATA #REQUIRED
+	isPrime (True|False) "False"
+	>
+
+<!ATTLIST Camera
+	id CDATA #REQUIRED
+	>
+	
+<!ATTLIST Name
+	useAsTag (True|False) "False"
+	>	
+	
+<!ATTLIST Dilution
+	stock (True|False) "False"
+	extended (True|False) "False"
+	>
+	
+<!ATTLIST TargetSensitivity
+	value CDATA #REQUIRED
+	>	
+	
+<!ATTLIST DevelopmentTime
+	standDevelopment (True|False) "False"
+	>	
+	
+<!ATTLIST Temperature
+	value CDATA #REQUIRED
+	unit (0|1) "0"
+	>	
+	
+<!ATTLIST FilmDevRecipe
+	number CDATA #REQUIRED
+	>
+	
+<!ATTLIST FocalLength
+	smallestValue CDATA #REQUIRED
+	largestValue CDATA #IMPLIED
+	>
+	
+<!ATTLIST Aperture
+	smallestValue CDATA #REQUIRED
+	largestValue CDATA #IMPLIED
+	>
+	
+<!ATTLIST FilmRef
+	id CDATA #REQUIRED
+	>
+	
+<!ATTLIST DeveloperRef
+	id CDATA #REQUIRED
+	>
