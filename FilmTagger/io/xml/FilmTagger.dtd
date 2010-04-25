@@ -52,11 +52,6 @@
 	useAsTag (True|False) "False"
 	>	
 	
-<!ATTLIST Dilution
-	stock (True|False) "False"
-	extended (True|False) "False"
-	>
-	
 <!ATTLIST TargetSensitivity
 	value CDATA #REQUIRED
 	>	
