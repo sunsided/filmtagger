@@ -122,23 +122,31 @@
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="Name">
-		<xs:complexType mixed="true">
-			<xs:attribute name="useAsTag" type="boolean" default="False"/>
+		<xs:complexType mixed="false">
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="useAsTag" type="boolean" default="False"/>				
+				</xs:extension>
+			</xs:simpleContent>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="Dilution">
-		<xs:complexType mixed="true">
-			<xs:attribute name="stock" type="boolean" default="False"/>
-			<xs:attribute name="extended" type="boolean" default="False"/>
+		<xs:complexType mixed="false">
+			<xs:simpleContent>
+				<xs:extension base="xs:string">
+					<xs:attribute name="stock" type="boolean" default="False"/>
+					<xs:attribute name="extended" type="boolean" default="False"/>				
+				</xs:extension>
+			</xs:simpleContent>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="TargetSensitivity">
-		<xs:complexType mixed="true">
+		<xs:complexType mixed="false">
 			<xs:attribute name="value" type="xs:anySimpleType" use="required"/>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="DevelopmentTime">
-		<xs:complexType mixed="true">
+		<xs:complexType mixed="false">
 			<xs:simpleContent>
 				<xs:extension base="xs:time">
 					<xs:attribute name="standDevelopment" type="boolean" use="optional" default="False"/>
@@ -153,9 +161,9 @@
 		</xs:complexType>
 	</xs:element>
 	<xs:simpleType name="temperatureUnit">
-		<xs:restriction base="xs:NMTOKEN">
-			<xs:enumeration value="0"/>
-			<xs:enumeration value="1"/>
+		<xs:restriction base="xs:integer">
+			<xs:minInclusive value="0"/>
+			<xs:maxInclusive value="1"/>
 		</xs:restriction>
 	</xs:simpleType>
 	<xs:element name="FilmDevRecipe">
@@ -182,8 +190,7 @@
 			</xs:sequence>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="Tag">
-		<xs:complexType mixed="true"/>
+	<xs:element name="Tag" type="xs:string">
 	</xs:element>
 	<xs:element name="FilmRef">
 		<xs:complexType>
