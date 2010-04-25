@@ -53,10 +53,15 @@ namespace FilmTagger
             StringBuilder xml = new StringBuilder();
             XmlWriter writer = XmlWriter.Create(xml);
 
+            XmlIo io = new XmlIo();
+            io.WriteToXml(writer);
+
+            /*
             writer.WriteStartElement("FilmTagger");
             writer.WriteAttributeString("version", "1.0");
             writer.WriteAttributeString("lastSaveDate", DateTime.UtcNow.ToString("R"));
-            
+           
+
             FilmXmlIo filmWriter = new FilmXmlIo();
             filmWriter.WriteToXml(writer, fportra);
             filmWriter.WriteToXml(writer, ftmy);
@@ -78,6 +83,7 @@ namespace FilmTagger
             cameraWriter.WriteToXml(writer, cpsix);
 
             writer.WriteEndElement();
+            */
             writer.Flush();
 
             Debugger.Break();
