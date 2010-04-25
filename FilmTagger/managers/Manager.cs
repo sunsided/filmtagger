@@ -19,7 +19,22 @@ namespace FilmTagger
         /// </summary>
         public void Clear()
         {
-            lock(_list) _list.Clear();
+            lock(_list)
+            {
+                for (int i = 0; i < _list.Count; ++i )
+                {
+                    InternalIdManager.FreeId(_list[i]);
+                }
+                _list.Clear();
+            }
+        }
+
+        /// <summary>
+        /// Returns the number of items in the list
+        /// </summary>
+        public int Count
+        {
+            get { return _list.Count; }
         }
 
         /// <summary>
@@ -47,7 +62,7 @@ namespace FilmTagger
         {
             lock (_list)
             {
-                if (_list.Contains(element)) return false;
+                if (!_list.Contains(element)) return false;
                 _list.Remove(element);
                 InternalIdManager.FreeId(element);
                 return true;

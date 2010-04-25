@@ -3,6 +3,8 @@ Microsoft Visual Studio Solution File, Format Version 11.00
 # Visual Studio 2010
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilmTagger", "FilmTagger\FilmTagger.csproj", "{EBA4B81F-88C6-4066-9CAC-ECD029E5F0B9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FilmTagger.UnitTests", "FilmTagger.UnitTests\FilmTagger.UnitTests.csproj", "{DD178F01-D592-4F7B-B8FD-6D8E03B49E03}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -13,6 +15,10 @@ Global
 		{EBA4B81F-88C6-4066-9CAC-ECD029E5F0B9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{EBA4B81F-88C6-4066-9CAC-ECD029E5F0B9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{EBA4B81F-88C6-4066-9CAC-ECD029E5F0B9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD178F01-D592-4F7B-B8FD-6D8E03B49E03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD178F01-D592-4F7B-B8FD-6D8E03B49E03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD178F01-D592-4F7B-B8FD-6D8E03B49E03}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD178F01-D592-4F7B-B8FD-6D8E03B49E03}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
