@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Xml;
 using FilmTagger.elements;
 using FilmTagger.elements.@base;
+using FilmTagger.Properties;
 
 namespace FilmTagger.io.xml
 {
@@ -78,9 +79,11 @@ namespace FilmTagger.io.xml
         public void WriteToXml(XmlWriter writer)
         {
             writer.WriteStartDocument();
-            writer.WriteDocType(XmlTag, "FilmTagger/1.0", "http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/33/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd", null);
+            writer.WriteDocType(XmlTag, "FilmTagger/1.0", Resources.XmlDoctypeUrl, null);
 
-            writer.WriteStartElement(XmlTag);
+            writer.WriteStartElement(XmlTag, "FilmTagger/1.0");
+            writer.WriteAttributeString("xmlns", "xsi", null, "http://www.w3.org/2001/XMLSchema-instance");
+            writer.WriteAttributeString("xsi", "schemaLocation", null, "FilmTagger/1.0 " + Resources.XmlSchemaUrl);
             writer.WriteAttributeString("version", "1.0");
             writer.WriteAttributeString("lastSaveDate", DateTime.UtcNow.ToString("s"));
 

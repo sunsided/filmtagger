@@ -51,7 +51,12 @@ namespace FilmTagger
             Camera.Manager.Add(cpsix);
 
             StringBuilder xml = new StringBuilder();
-            XmlWriter writer = XmlWriter.Create(xml);
+            XmlWriterSettings settings = new XmlWriterSettings();
+            settings.OmitXmlDeclaration = false;
+            settings.Indent = true;
+            settings.Encoding = Encoding.UTF8;
+            settings.ConformanceLevel = ConformanceLevel.Document;
+            XmlWriter writer = XmlWriter.Create(xml, settings);
 
             XmlIo io = new XmlIo();
             io.WriteToXml(writer);

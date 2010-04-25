@@ -167,5 +167,23 @@ namespace FilmTagger.Properties {
                 return ResourceManager.GetString("UnknownTemperatureUnit", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd.
+        /// </summary>
+        internal static string XmlDoctypeUrl {
+            get {
+                return ResourceManager.GetString("XmlDoctypeUrl", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd.
+        /// </summary>
+        internal static string XmlSchemaUrl {
+            get {
+                return ResourceManager.GetString("XmlSchemaUrl", resourceCulture);
+            }
+        }
     }
 }

@@ -161,4 +161,12 @@
     <value>(unknown)</value>
     <comment>Unknown temperature unit</comment>
   </data>
+  <data name="XmlDoctypeUrl" xml:space="preserve">
+    <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd</value>
+    <comment>DTD</comment>
+  </data>
+  <data name="XmlSchemaUrl" xml:space="preserve">
+    <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd</value>
+    <comment>XSD</comment>
+  </data>
 </root>
