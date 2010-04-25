@@ -130,16 +130,7 @@
 			</xs:simpleContent>
 		</xs:complexType>
 	</xs:element>
-	<xs:element name="Dilution">
-		<xs:complexType mixed="false">
-			<xs:simpleContent>
-				<xs:extension base="xs:string">
-					<xs:attribute name="stock" type="boolean" default="False"/>
-					<xs:attribute name="extended" type="boolean" default="False"/>		
-				</xs:extension>
-			</xs:simpleContent>
-		</xs:complexType>
-	</xs:element>
+	<xs:element name="Dilution" type="xs:string" />
 	<xs:element name="TargetSensitivity">
 		<xs:complexType mixed="false">
 			<xs:attribute name="value" type="xs:nonNegativeInteger" use="required"/>

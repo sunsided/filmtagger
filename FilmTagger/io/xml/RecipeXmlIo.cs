@@ -86,25 +86,17 @@ namespace FilmTagger.io.xml
                         }
                     case "DILUTION":
                         {
-                            bool isStock;
-                            if (Boolean.TryParse(reader["stock"], out isStock) && isStock)
+                            if (reader.IsEmptyElement)
                             {
-                                dilutionValue = 0;
+                                dilutionValue = 0; // stock solution
                             }
                             else
                             {
-                                bool isExtended;
-                                if(Boolean.TryParse(reader["extended"], out isExtended) && isExtended)
+                                string content = reader.ReadContentAsString();
+                                if(!Int32.TryParse(content, NumberStyles.Any, CultureInfo.CurrentCulture, out dilutionValue))
                                 {
-                                    // extended
-                                    dilutionEx = reader.ReadElementContentAsString();
-                                    canSkip = true;
-                                }
-                                else
-                                {
-                                    // simple
-                                    dilutionValue = reader.ReadElementContentAsInt();
-                                    canSkip = true;
+                                    dilutionValue = -1;
+                                    dilutionEx = content;
                                 }
                             }
                             break;
@@ -192,13 +184,8 @@ namespace FilmTagger.io.xml
             {
                 writer.WriteComment(instance.DilutionTag);
                 writer.WriteStartElement("Dilution");
-                if (instance.IsStockSolution)
+                if (!instance.IsStockSolution)
                 {
-                    writer.WriteAttributeString("stock", Boolean.TrueString);
-                }
-                else
-                {
-                    writer.WriteAttributeString("extended", instance.HasExtendedDilutionValue ? Boolean.TrueString : Boolean.FalseString);
                     if (instance.HasExtendedDilutionValue)
                     {
                         writer.WriteCData(instance.DilutionEx);
