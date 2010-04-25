@@ -135,14 +135,14 @@
 			<xs:simpleContent>
 				<xs:extension base="xs:string">
 					<xs:attribute name="stock" type="boolean" default="False"/>
-					<xs:attribute name="extended" type="boolean" default="False"/>				
+					<xs:attribute name="extended" type="boolean" default="False"/>		
 				</xs:extension>
 			</xs:simpleContent>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="TargetSensitivity">
 		<xs:complexType mixed="false">
-			<xs:attribute name="value" type="xs:anySimpleType" use="required"/>
+			<xs:attribute name="value" type="xs:nonNegativeInteger" use="required"/>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="DevelopmentTime">
@@ -168,7 +168,7 @@
 	</xs:simpleType>
 	<xs:element name="FilmDevRecipe">
 		<xs:complexType>
-			<xs:attribute name="number" type="xs:anySimpleType" use="required"/>
+			<xs:attribute name="number" type="xs:nonNegativeInteger" use="required"/>
 		</xs:complexType>
 	</xs:element>
 	<xs:element name="FocalLength">
