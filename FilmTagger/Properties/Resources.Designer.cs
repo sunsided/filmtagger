@@ -667,7 +667,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd.
+        ///   Looks up a localized string similar to http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/code%40defx.de-20100425181048-94c6r3zpltsr7s6x/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd.
         /// </summary>
         internal static string XmlDoctypeUrl {
             get {
@@ -678,13 +678,15 @@ namespace FilmTagger.Properties {
         /// <summary>
         ///   Looks up a localized string similar to &lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot; standalone=&quot;no&quot;?&gt;
         ///&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns=&quot;urn:FilmTagger:xsd:1.0&quot; xmlns:ft=&quot;urn:FilmTagger:xsd:1.0&quot; targetNamespace=&quot;urn:FilmTagger:xsd:1.0&quot; elementFormDefault=&quot;qualified&quot;&gt;
-        ///	&lt;!-- &lt;xs:import namespace=&quot;http://www.w3.org/XML/1998/namespace&quot;/&gt; --&gt;
         ///	&lt;xs:simpleType name=&quot;idType&quot;&gt;
         ///		&lt;xs:restriction base=&quot;xs:nonNegativeInteger&quot;/&gt;
         ///	&lt;/xs:simpleType&gt;
         ///	&lt;xs:simpleType name=&quot;version&quot;&gt;
         ///		&lt;xs:restriction base=&quot;xs:string&quot;&gt;
-        ///			&lt;xs:minLength v [rest of string was truncated]&quot;;.
+        ///			&lt;xs:minLength value=&quot;1&quot;/&gt;
+        ///			&lt;xs:pattern value=&quot;\d+\.\d+&quot;/&gt;
+        ///		&lt;/xs:restriction&gt;
+        ///	&lt;/xs [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string XmlSchemaDocument {
             get {
@@ -702,7 +704,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd.
+        ///   Looks up a localized string similar to http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/code%40defx.de-20100426235309-b7ytc34fbxqmszpx/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd.
         /// </summary>
         internal static string XmlSchemaUrl {
             get {

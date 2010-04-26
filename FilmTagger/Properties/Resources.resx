@@ -166,14 +166,14 @@
     <value>..\io\xml\FilmTagger.dtd;System.String, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>
   <data name="XmlDoctypeUrl" xml:space="preserve">
-    <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd</value>
+    <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/code%40defx.de-20100425181048-94c6r3zpltsr7s6x/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd</value>
     <comment>DTD</comment>
   </data>
   <data name="XmlSchemaDocument" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\io\xml\FilmTagger.xsd;System.String, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>
   <data name="XmlSchemaUrl" xml:space="preserve">
-    <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd</value>
+    <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/code%40defx.de-20100426235309-b7ytc34fbxqmszpx/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd</value>
     <comment>XSD</comment>
   </data>
   <data name="ErrorFilmSpeedInvalid" xml:space="preserve">
