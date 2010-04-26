@@ -46,6 +46,9 @@ namespace FilmTagger.gui.winforms
             if (instance != null)
             {
                 textBoxName.Text = instance.Name;
+                textBoxName.Focus();
+                textBoxName.SelectAll();
+
                 tagTextBox.SetKeywords(instance);
             }
             else
@@ -121,7 +124,7 @@ namespace FilmTagger.gui.winforms
                 // TODO: Check if there already is a camera with that name and prepend a number
                 if (!EditMode && Camera.Manager.NameExists(camera.Name))
                 {
-                    string newName = NamedElementWithId.SuggestNewName(Camera.Manager, camera.Name);
+                    string newName = NamedElementWithTags.SuggestNewName(Camera.Manager, camera.Name);
                     Debugger.Break();
                 }
 

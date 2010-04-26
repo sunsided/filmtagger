@@ -13,6 +13,20 @@ namespace FilmTagger.io.xml
     public sealed class DeveloperXmlIo : IXmlIo<Developer>
     {
         /// <summary>
+        /// The ID manager to be used
+        /// </summary>
+        private IdManager IdManager { get; set; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FilmXmlIo"/> class.
+        /// </summary>
+        /// <param name="idManager">The id manager.</param>
+        internal DeveloperXmlIo(IdManager idManager)
+        {
+            IdManager = idManager;
+        }
+
+        /// <summary>
         /// The XML tag of this element
         /// </summary>
         public string XmlTag
@@ -79,8 +93,8 @@ namespace FilmTagger.io.xml
             instance.AddTags(tags);
 
             // Register element
-            if (id > 0) InternalIdManager.RegisterKnownId(instance, id);
-            else InternalIdManager.GetOrCreateId(instance);
+            if (id > 0) IdManager.RegisterKnownId(instance, id);
+            else IdManager.GetOrCreateId(instance);
 
             return instance;
         }
@@ -93,7 +107,7 @@ namespace FilmTagger.io.xml
         public void WriteToXml(XmlWriter writer, Developer instance)
         {
             writer.WriteStartElement(XmlTag);
-            uint id = InternalIdManager.GetId(instance);
+            uint id = IdManager.GetId(instance);
             if (id > 0) writer.WriteAttributeString("id", id.ToString(CultureInfo.InvariantCulture));
             
             // Write the name

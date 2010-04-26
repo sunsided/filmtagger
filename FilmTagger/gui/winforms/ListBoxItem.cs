@@ -7,7 +7,7 @@ namespace FilmTagger.gui.winforms
     /// <summary>
     /// Item container for a <see cref="ListBox"/>
     /// </summary>
-    internal sealed class ListBoxItem<T> : IEquatable<ElementWithId> where T: ElementWithId
+    internal sealed class ListBoxItem<T> : IEquatable<ElementWithTags> where T: ElementWithTags
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ListBoxItem&lt;T&gt;"/> class.
@@ -41,7 +41,7 @@ namespace FilmTagger.gui.winforms
         /// </returns>
         public override string ToString()
         {
-            if (Element is NamedElementWithId) return ((NamedElementWithId)(ElementWithId)Element).Name;
+            if (Element is NamedElementWithTags) return ((NamedElementWithTags)(ElementWithTags)Element).Name;
             return Element.ToString();
         }
 
@@ -69,7 +69,7 @@ namespace FilmTagger.gui.winforms
         public override bool Equals(object obj)
         {
             if (ReferenceEquals(obj, null)) return false;
-            if (obj is ElementWithId) return Element.Equals(obj);
+            if (obj is ElementWithTags) return Element.Equals(obj);
             return base.Equals(obj);
         }
 
@@ -83,7 +83,7 @@ namespace FilmTagger.gui.winforms
         /// <exception cref="T:System.NullReferenceException">
         /// The <paramref name="obj"/> parameter is null.
         /// </exception>
-        public bool Equals(ElementWithId obj)
+        public bool Equals(ElementWithTags obj)
         {
             if (ReferenceEquals(obj, null)) return false;
             return Element.Equals(obj);

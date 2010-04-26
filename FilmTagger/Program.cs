@@ -8,6 +8,7 @@ using System.Xml.Schema;
 using FilmTagger.elements;
 using FilmTagger.elements.enums;
 using FilmTagger.gui.winforms;
+using FilmTagger.io;
 using FilmTagger.io.xml;
 
 // TODO: Wizard for adding cameras and lenses, ...
@@ -50,6 +51,17 @@ namespace FilmTagger
 
             Camera cpsix = new Camera("Pentacon Six");
             Camera.Manager.Add(cpsix);
+
+            IFileIo fileIo = new XmlIo();
+            fileIo.SaveToFile(new FileInfo(@"c:\dev\foo.xml"));
+
+            Film.Manager.Clear();
+            DevelopmentRecipe.Manager.Clear();
+            Developer.Manager.Clear();
+            Lens.Manager.Clear();
+            Camera.Manager.Clear();
+
+            fileIo.LoadFromFile(new FileInfo(@"c:\dev\foo.xml"));
         }
 
         /// <summary>

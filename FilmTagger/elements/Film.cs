@@ -13,7 +13,7 @@ namespace FilmTagger.elements
     /// Class defining a film
     /// </summary>
     [DebuggerDisplay("{Name} ({SensitivityISO})")]
-    public sealed class Film : NamedElementWithId, IAssignValues<Film>
+    public sealed class Film : NamedElementWithTags, IAssignValues<Film>
     {
         /// <summary>
         /// Film management

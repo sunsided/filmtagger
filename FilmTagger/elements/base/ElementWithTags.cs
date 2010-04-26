@@ -2,13 +2,14 @@
 using System.Collections.Generic;
 using System.Text;
 using FilmTagger.elements.commandline;
+using FilmTagger.Properties;
 
 namespace FilmTagger.elements.@base
 {
     /// <summary>
     /// An element that can contain tags
     /// </summary>
-    public class ElementWithTags : IGetCommandLineParameter
+    public class ElementWithTags : IGetCommandLineParameter, IGetName, IComparable
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ElementWithTags"/> class.
@@ -53,7 +54,7 @@ namespace FilmTagger.elements.@base
         /// <param name="tag">The tag.</param>
         public void AddTag(string tag)
         {
-            if (String.IsNullOrEmpty(tag)) throw new ArgumentException("Tag must not be empty", "tag");
+            if (String.IsNullOrEmpty(tag)) throw new ArgumentException(Resources.ExceptionTagMustNotBeEmpty, "tag");
             lock (_tags)
             {
                 _tags.Add(tag);
@@ -66,7 +67,7 @@ namespace FilmTagger.elements.@base
         /// <param name="tags">The tags.</param>
         public void AddTags(IList<string> tags)
         {
-            if (tags == null) throw new ArgumentNullException("tags", "Tag list must not be null");
+            if (tags == null) throw new ArgumentNullException("tags", Resources.ExceptionTagListMustNotBeNull);
             lock (_tags)
             {
                 for (int i = 0; i < tags.Count; ++i)
@@ -85,7 +86,7 @@ namespace FilmTagger.elements.@base
         /// <param name="tags">The tags.</param>
         public void AddTags(ElementWithTags tags)
         {
-            if (tags == null) throw new ArgumentNullException("tags", "Tag list must not be null");
+            if (tags == null) throw new ArgumentNullException("tags", Resources.ExceptionTagListMustNotBeNull);
             lock (_tags)
             {
                 for (int i = 0; i < tags._tags.Count; ++i)
@@ -103,7 +104,7 @@ namespace FilmTagger.elements.@base
         /// <param name="tag">The tag.</param>
         public bool RemoveTag(string tag)
         {
-            if (String.IsNullOrEmpty(tag)) throw new ArgumentException("Tag must not be empty", "tag");
+            if (String.IsNullOrEmpty(tag)) throw new ArgumentException(Resources.ExceptionTagMustNotBeEmpty, "tag");
             lock (_tags)
             {
                 return _tags.Remove(tag);
@@ -164,10 +165,43 @@ namespace FilmTagger.elements.@base
         }
 
         /// <summary>
+        /// Compares the current instance with another object of the same type and returns an integer that indicates whether the current instance precedes, follows, or occurs in the same position in the sort order as the other object.
+        /// </summary>
+        /// <param name="obj">An object to compare with this instance.</param>
+        /// <returns>
+        /// A 32-bit signed integer that indicates the relative order of the objects being compared. The return value has these meanings:
+        /// Value
+        /// Meaning
+        /// Less than zero
+        /// This instance is less than <paramref name="obj"/>.
+        /// Zero
+        /// This instance is equal to <paramref name="obj"/>.
+        /// Greater than zero
+        /// This instance is greater than <paramref name="obj"/>.
+        /// </returns>
+        /// <exception cref="T:System.ArgumentException">
+        /// 	<paramref name="obj"/> is not the same type as this instance.
+        /// </exception>
+        public virtual int CompareTo(object obj)
+        {
+            if(!(obj is IGetName)) throw new ArgumentException("obj");
+            return GetReadableName().CompareTo(((IGetName)obj).GetReadableName());
+        }
+
+        /// <summary>
+        /// Gets the name.
+        /// </summary>
+        /// <returns></returns>
+        public virtual string GetReadableName()
+        {
+            return ToString();
+        }
+
+        /// <summary>
         /// Assigns the values from the given <paramref name="element"/> and assigns them to the current instance.
         /// </summary>
         /// <param name="element">The element to take values from</param>
-        protected virtual void AssignValues(ElementWithId element)
+        protected virtual void AssignValues(ElementWithTags element)
         {
             if (ReferenceEquals(null, element)) throw new ArgumentNullException("element");
 

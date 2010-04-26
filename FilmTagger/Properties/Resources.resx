@@ -162,14 +162,14 @@
     <comment>Unknown temperature unit</comment>
   </data>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="XmlDoctype" type="System.Resources.ResXFileRef, System.Windows.Forms">
+  <data name="XmlDoctypeDocument" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\io\xml\FilmTagger.dtd;System.String, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>
   <data name="XmlDoctypeUrl" xml:space="preserve">
     <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.dtd-20100425155057-cr89ubfn59ap0t4x-1/FilmTagger.dtd</value>
     <comment>DTD</comment>
   </data>
-  <data name="XmlSchema" type="System.Resources.ResXFileRef, System.Windows.Forms">
+  <data name="XmlSchemaDocument" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\io\xml\FilmTagger.xsd;System.String, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>
   <data name="XmlSchemaUrl" xml:space="preserve">
@@ -281,8 +281,8 @@
   <data name="ManageFilmsDescription" xml:space="preserve">
     <value>Here you can add, edit or remove films.</value>
   </data>
-  <data name="ExceptionNamendElementWithIdExpected" xml:space="preserve">
-    <value>Parameter must be of type NamedElementWithId</value>
+  <data name="ExceptionNamendElementWithTagsExpected" xml:space="preserve">
+    <value>Parameter must be of type NamedElementWithTags</value>
   </data>
   <data name="ExceptionCameraExpected" xml:space="preserve">
     <value>Element of type Camera expected</value>
@@ -324,10 +324,22 @@
   <data name="ManageRecipesTitle" xml:space="preserve">
     <value>Manage recipes</value>
   </data>
-	<data name="ExceptionExpectedCelsiusRange">
-		<value xml:space="preserve">Expected Celsius range: {0}..{1}</value>
-	</data>
-	<data name="ExceptionExpectedFahrenheitRange">
-		<value xml:space="preserve">Expected Fahrenheit range: {0}..{1}</value>
-	</data>
+  <data name="ExceptionExpectedCelsiusRange" xml:space="preserve">
+    <value>Expected Celsius range: {0}..{1}</value>
+  </data>
+  <data name="ExceptionExpectedFahrenheitRange" xml:space="preserve">
+    <value>Expected Fahrenheit range: {0}..{1}</value>
+  </data>
+  <data name="ExceptionTagMustNotBeEmpty" xml:space="preserve">
+    <value>Tag must not be empty</value>
+  </data>
+  <data name="ExceptionTagListMustNotBeNull" xml:space="preserve">
+    <value>Tag list must not be null</value>
+  </data>
+  <data name="XmlDoctypeNs" xml:space="preserve">
+    <value>urn:FilmTagger:dtd:1.0</value>
+  </data>
+  <data name="XmlSchemaNs" xml:space="preserve">
+    <value>urn:FilmTagger:xsd:1.0</value>
+  </data>
 </root>

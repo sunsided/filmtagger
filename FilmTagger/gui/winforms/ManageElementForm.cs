@@ -10,7 +10,7 @@ namespace FilmTagger.gui.winforms
     /// Form to manage elements
     /// </summary>
     /// <typeparam name="T">The element type</typeparam>
-    public abstract partial class ManageElementForm<T> : Form where T : ElementWithId
+    public abstract partial class ManageElementForm<T> : Form where T : ElementWithTags
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ManageElementForm{T}"/> class.

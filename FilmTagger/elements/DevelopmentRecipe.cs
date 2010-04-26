@@ -13,7 +13,7 @@ namespace FilmTagger.elements
     /// <summary>
     /// Class defining a development recipe
     /// </summary>
-    public sealed class DevelopmentRecipe : ElementWithId, IAssignValues<DevelopmentRecipe>
+    public sealed class DevelopmentRecipe : ElementWithTags, IAssignValues<DevelopmentRecipe>, IComparable<DevelopmentRecipe>
     {
         /// <summary>
         /// Development recipe management
@@ -368,7 +368,7 @@ namespace FilmTagger.elements
         /// </summary>
         /// <param name="obj">The obj.</param>
         /// <returns></returns>
-        public override int CompareTo(object obj)
+        public int CompareTo(object obj)
         {
             DevelopmentRecipe recipe = obj as DevelopmentRecipe;
             if (recipe == null) throw new ArgumentException();
@@ -399,6 +399,25 @@ namespace FilmTagger.elements
             TargetSensitivityASA = other.TargetSensitivityASA;
             Temperature = other.Temperature;
             TemperatureUnit = other.TemperatureUnit;
+        }
+
+        /// <summary>
+        /// Gets the name.
+        /// </summary>
+        /// <returns></returns>
+        public override string GetReadableName()
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Compares this instance to another recipe
+        /// </summary>
+        /// <param name="other">The other.</param>
+        /// <returns></returns>
+        public int CompareTo(DevelopmentRecipe other)
+        {
+            return GetReadableName().CompareTo(other.GetReadableName());
         }
     }
 }

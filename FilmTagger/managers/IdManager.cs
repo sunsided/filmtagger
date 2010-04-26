@@ -11,7 +11,7 @@ namespace FilmTagger.managers
     /// These IDs are used primarily when it comes to import elements from a file, since they need to cross-reference each other.
     /// The manager should not be used directly. Instead, it will be triggered from within the <see cref="Manager{T}"/> classes.
     /// </summary>
-    internal static class InternalIdManager
+    internal sealed class IdManager
     {
 
         /// <summary>
@@ -47,7 +47,7 @@ namespace FilmTagger.managers
             /// </summary>
             /// <param name="id">The id.</param>
             /// <param name="element">The element.</param>
-            internal ElementIdEventArgs(uint id, ElementWithId element)
+            internal ElementIdEventArgs(uint id, ElementWithTags element)
             {
                 Id = id;
                 Element = element;
@@ -63,7 +63,7 @@ namespace FilmTagger.managers
             /// Gets the element.
             /// </summary>
             /// <value>The element.</value>
-            public ElementWithId Element { get; private set; }
+            public ElementWithTags Element { get; private set; }
         }
 
         #endregion
@@ -73,27 +73,27 @@ namespace FilmTagger.managers
         /// <summary>
         /// The internal dictionary that maps IDs to elements
         /// </summary>
-        private static readonly IDictionary<uint, ElementWithId> IdElementMap = new Dictionary<uint, ElementWithId>();
+        private readonly IDictionary<uint, ElementWithTags> _idElementMap = new Dictionary<uint, ElementWithTags>();
 
         /// <summary>
         /// The internal dictionary that maps IDs to elements
         /// </summary>
-        private static readonly IDictionary<ElementWithId, uint> ElementIdMap = new Dictionary<ElementWithId, uint>();
+        private readonly IDictionary<ElementWithTags, uint> _elementIdMap = new Dictionary<ElementWithTags, uint>();
 
         /// <summary>
         /// A sorted list of available IDs (smallest number first)
         /// </summary>
-        private static readonly List<uint> FreeIdList = new List<uint>();
+        private readonly List<uint> _freeIdList = new List<uint>();
 
         /// <summary>
         /// Object used for thread synchronization
         /// </summary>
-        private static readonly object LockObject = new object();
+        private readonly object _lockObject = new object();
 
         /// <summary>
         /// The largest known ID
         /// </summary>
-        private static uint _largestKnownId;
+        private uint _largestKnownId;
 
         #endregion
 
@@ -102,14 +102,14 @@ namespace FilmTagger.managers
         /// <summary>
         /// Occurs when an element was unregistered
         /// </summary>
-        public static event EventHandler<ElementIdEventArgs> ElementUnregistered;
+        public event EventHandler<ElementIdEventArgs> ElementUnregistered;
 
         /// <summary>
         /// Invokes the element unregistered event
         /// </summary>
         /// <param name="id">The id</param>
         /// <param name="element">The element</param>
-        private static void InvokeElementUnregistered(uint id, ElementWithId element)
+        private void InvokeElementUnregistered(uint id, ElementWithTags element)
         {
             EventHandler<ElementIdEventArgs> unregistered = ElementUnregistered;
             if (unregistered != null) unregistered(null, new ElementIdEventArgs(id, element));
@@ -118,14 +118,14 @@ namespace FilmTagger.managers
         /// <summary>
         /// Occurs when an element was registered
         /// </summary>
-        public static event EventHandler<ElementIdEventArgs> ElementRegistered;
+        public  event EventHandler<ElementIdEventArgs> ElementRegistered;
 
         /// <summary>
         /// Invokes the element registered event
         /// </summary>
         /// <param name="id">The id</param>
         /// <param name="element">The element</param>
-        private static void InvokeElementRegistered(uint id, ElementWithId element)
+        private void InvokeElementRegistered(uint id, ElementWithTags element)
         {
             EventHandler<ElementIdEventArgs> registered = ElementRegistered;
             if (registered != null) registered(null, new ElementIdEventArgs(id, element));
@@ -139,14 +139,14 @@ namespace FilmTagger.managers
         /// <param name="element">The element.</param>
         /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <returns>The ID or <c>0</c> (zero), if the element was unknown.</returns>
-        public static uint GetId(ElementWithId element)
+        public uint GetId(ElementWithTags element)
         {
             if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
 
-            lock(LockObject)
+            lock(_lockObject)
             {
-                if (!ElementIdMap.ContainsKey(element)) return 0;
-                return ElementIdMap[element];
+                if (!_elementIdMap.ContainsKey(element)) return 0;
+                return _elementIdMap[element];
             }
         }
 
@@ -156,24 +156,24 @@ namespace FilmTagger.managers
         /// <param name="element">The element.</param>
         /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <returns>The ID.</returns>
-        public static uint GetOrCreateId(ElementWithId element)
+        public uint GetOrCreateId(ElementWithTags element)
         {
             if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
             uint newId = 0;
 
             try
             {
-                lock (LockObject)
+                lock (_lockObject)
                 {
                     // If the element is known, return it's ID
-                    if (ElementIdMap.ContainsKey(element)) return ElementIdMap[element];
+                    if (_elementIdMap.ContainsKey(element)) return _elementIdMap[element];
 
                     // If there is an old ID available in the list, use that
                     uint id;
-                    if (FreeIdList.Count > 0)
+                    if (_freeIdList.Count > 0)
                     {
-                        id = FreeIdList[0];
-                        FreeIdList.RemoveAt(0);
+                        id = _freeIdList[0];
+                        _freeIdList.RemoveAt(0);
                     }
                     else // increase the largest known ID number and use it as the new ID
                     {
@@ -182,8 +182,8 @@ namespace FilmTagger.managers
                     Debug.Assert(id > 0, "ID out of range. Expected value greater than zero, but got: " + id);
 
                     // Add entries
-                    ElementIdMap.Add(element, id);
-                    IdElementMap.Add(id, element);
+                    _elementIdMap.Add(element, id);
+                    _idElementMap.Add(id, element);
 
                     // Mark ID for event invocation and return
                     newId = id;
@@ -205,7 +205,7 @@ namespace FilmTagger.managers
         /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <exception cref="ArgumentOutOfRangeException">Thrown if the id was 0</exception>
         /// <returns><c>true</c> if the id was registered, <c>false</c> otherwise</returns>
-        public static RegistrationResult RegisterKnownId(ElementWithId element, uint id)
+        public RegistrationResult RegisterKnownId(ElementWithTags element, uint id)
         {
             if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
             if (id == 0) throw new ArgumentOutOfRangeException("id", id, Resources.ExceptionIdMustNotBeZero);
@@ -214,19 +214,19 @@ namespace FilmTagger.managers
 
             try
             {
-                lock (LockObject)
+                lock (_lockObject)
                 {
-                    if (ElementIdMap.ContainsKey(element)) return RegistrationResult.ElementAlreadyKnown;
-                    else if (IdElementMap.ContainsKey(id)) return RegistrationResult.IdAlreadyKnown;
+                    if (_elementIdMap.ContainsKey(element)) return RegistrationResult.ElementAlreadyKnown;
+                    else if (_idElementMap.ContainsKey(id)) return RegistrationResult.IdAlreadyKnown;
 
                     // Add entry
-                    ElementIdMap.Add(element, id);
-                    IdElementMap.Add(id, element);
+                    _elementIdMap.Add(element, id);
+                    _idElementMap.Add(id, element);
 
                     // Set ID
-                    if(FreeIdList.Contains(id))
+                    if(_freeIdList.Contains(id))
                     {
-                        FreeIdList.Remove(id);
+                        _freeIdList.Remove(id);
                     }
                     else
                     {
@@ -238,9 +238,9 @@ namespace FilmTagger.managers
 
                         for(uint i=startIndex; i<id; ++i)
                         {
-                            FreeIdList.Add(i);
+                            _freeIdList.Add(i);
                         }
-                        FreeIdList.Sort();
+                        _freeIdList.Sort();
                     }
 
                     // Mark for event invocation and return
@@ -261,14 +261,14 @@ namespace FilmTagger.managers
         /// <param name="id">The id.</param>
         /// <exception cref="ArgumentOutOfRangeException">Thrown if the id was 0</exception>
         /// <returns>The element or <c>null</c> if the ID was unknown.</returns>
-        public static ElementWithId GetElement(uint id)
+        public ElementWithTags GetElement(uint id)
         {
             if (id == 0) throw new ArgumentOutOfRangeException("id", id, Resources.ExceptionIdMustNotBeZero);
 
-            lock(LockObject)
+            lock(_lockObject)
             {
-                if(!IdElementMap.ContainsKey(id)) return null;
-                return IdElementMap[id];
+                if(!_idElementMap.ContainsKey(id)) return null;
+                return _idElementMap[id];
             }
         }
 
@@ -278,23 +278,23 @@ namespace FilmTagger.managers
         /// <param name="id">The id.</param>
         /// <exception cref="ArgumentOutOfRangeException">Thrown if the id was 0</exception>
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
-        public static bool FreeId(uint id)
+        public bool FreeId(uint id)
         {
             if (id == 0) throw new ArgumentOutOfRangeException("id", id, Resources.ExceptionIdMustNotBeZero);
 
-            ElementWithId removedElement = null;
+            ElementWithTags removedElement = null;
 
             try
             {
-                lock (LockObject)
+                lock (_lockObject)
                 {
                     // Sanity check
-                    if (!IdElementMap.ContainsKey(id)) return false;
+                    if (!_idElementMap.ContainsKey(id)) return false;
 
                     // Remove the element
-                    ElementWithId element = IdElementMap[id];
-                    IdElementMap.Remove(id);
-                    ElementIdMap.Remove(element);
+                    ElementWithTags element = _idElementMap[id];
+                    _idElementMap.Remove(id);
+                    _elementIdMap.Remove(element);
 
                     // Mark ID as free
                     if (id == _largestKnownId)
@@ -303,8 +303,8 @@ namespace FilmTagger.managers
                     }
                     else
                     {
-                        FreeIdList.Add(id);
-                        FreeIdList.Sort();
+                        _freeIdList.Add(id);
+                        _freeIdList.Sort();
                     }
 
                     // Mark element for event invocation and return
@@ -325,22 +325,22 @@ namespace FilmTagger.managers
         /// <param name="element">The element.</param>
         /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
-        public static bool FreeId(ElementWithId element)
+        public bool FreeId(ElementWithTags element)
         {
             if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
             uint removedId = 0;
 
             try
             {
-                lock (LockObject)
+                lock (_lockObject)
                 {
                     // Get the ID
                     uint id = GetId(element);
                     if (id == 0) return false;
 
                     // Remove entries
-                    ElementIdMap.Remove(element);
-                    IdElementMap.Remove(id);
+                    _elementIdMap.Remove(element);
+                    _idElementMap.Remove(id);
 
                     // Mark ID as free
                     if (id == _largestKnownId)
@@ -349,8 +349,8 @@ namespace FilmTagger.managers
                     }
                     else
                     {
-                        FreeIdList.Add(id);
-                        FreeIdList.Sort();
+                        _freeIdList.Add(id);
+                        _freeIdList.Sort();
                     }
 
                     // Mark ID for event invocation and return
@@ -368,21 +368,21 @@ namespace FilmTagger.managers
         /// <summary>
         /// Gets the number of known elements
         /// </summary>
-        internal static int KnownElements
+        internal int KnownElements
         {
-            get { return ElementIdMap.Count; }
+            get { return _elementIdMap.Count; }
         }
 
         /// <summary>
         /// Removes all IDs
         /// </summary>
-        internal static void Purge()
+        internal void Purge()
         {
-            lock (LockObject)
+            lock (_lockObject)
             {
-                ElementIdMap.Clear();
-                IdElementMap.Clear();
-                FreeIdList.Clear();
+                _elementIdMap.Clear();
+                _idElementMap.Clear();
+                _freeIdList.Clear();
             }
         }
     }

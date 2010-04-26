@@ -60,6 +60,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="elements\base\IGetName.cs" />
     <Compile Include="elements\base\IAssignValues.cs" />
     <Compile Include="elements\commandline\CommandLineParameter.cs" />
     <Compile Include="elements\Camera.cs" />
@@ -85,6 +86,7 @@
     <Compile Include="gui\winforms\ManageElementForm.Designer.cs">
       <DependentUpon>ManageElementForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="io\IFileIo.cs" />
     <Compile Include="io\xml\XmlIo.cs" />
     <Compile Include="managers\FilmTypeManagement.cs" />
     <Compile Include="gui\winforms\CameraForm.cs">
@@ -116,8 +118,7 @@
     <Compile Include="io\xml\LensXmlIo.cs" />
     <Compile Include="io\xml\TagXmlIo.cs" />
     <Compile Include="managers\Manager.cs" />
-    <Compile Include="elements\base\NamedElementWithId.cs" />
-    <Compile Include="elements\base\ElementWithId.cs" />
+    <Compile Include="elements\base\NamedElementWithTags.cs" />
     <Compile Include="elements\DevelopmentRecipe.cs" />
     <Compile Include="elements\Developer.cs" />
     <Compile Include="elements\base\ElementWithTags.cs" />
@@ -146,7 +147,7 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="elements\commandline\IGetCommandLineParameter.cs" />
-    <Compile Include="managers\InternalIdManager.cs" />
+    <Compile Include="managers\IdManager.cs" />
     <Compile Include="elements\Lens.cs" />
     <Compile Include="gui\winforms\MainForm.cs">
       <SubType>Form</SubType>

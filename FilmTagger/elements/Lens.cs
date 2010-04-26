@@ -15,7 +15,7 @@ namespace FilmTagger.elements
     /// Class defining a lens setting
     /// </summary>
     [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MinApertureValue}-{MaxApertureValue}")]
-    public sealed class Lens : NamedElementWithId, IAssignValues<Lens>
+    public sealed class Lens : NamedElementWithTags, IAssignValues<Lens>
     {
         /// <summary>
         /// Lens management

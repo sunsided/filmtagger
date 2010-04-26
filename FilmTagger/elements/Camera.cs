@@ -12,7 +12,7 @@ namespace FilmTagger.elements
     /// Class defining a film
     /// </summary>
     [DebuggerDisplay("{Name}")]
-    public sealed class Camera : NamedElementWithId, IAssignValues<Camera>
+    public sealed class Camera : NamedElementWithTags, IAssignValues<Camera>
     {
         // TODO: Support serial numbers
 

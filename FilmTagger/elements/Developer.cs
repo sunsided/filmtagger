@@ -11,7 +11,7 @@ namespace FilmTagger.elements
     /// Class defining a developer
     /// </summary>
     [DebuggerDisplay("{Name}")]
-    public sealed class Developer : NamedElementWithId, IAssignValues<Developer>
+    public sealed class Developer : NamedElementWithTags, IAssignValues<Developer>
     {
         /// <summary>
         /// Developer management

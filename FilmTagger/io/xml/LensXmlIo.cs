@@ -13,6 +13,20 @@ namespace FilmTagger.io.xml
     public sealed class LensXmlIo : IXmlIo<Lens>
     {
         /// <summary>
+        /// The ID manager to be used
+        /// </summary>
+        private IdManager IdManager { get; set; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FilmXmlIo"/> class.
+        /// </summary>
+        /// <param name="idManager">The id manager.</param>
+        internal LensXmlIo(IdManager idManager)
+        {
+            IdManager = idManager;
+        }
+
+        /// <summary>
         /// The XML tag of this element
         /// </summary>
         public string XmlTag
@@ -96,8 +110,8 @@ namespace FilmTagger.io.xml
             lens.AddTags(tags);
 
             // Register element
-            if (id > 0) InternalIdManager.RegisterKnownId(lens, id);
-            else InternalIdManager.GetOrCreateId(lens);
+            if (id > 0) IdManager.RegisterKnownId(lens, id);
+            else IdManager.GetOrCreateId(lens);
 
             return lens;
         }
@@ -110,7 +124,7 @@ namespace FilmTagger.io.xml
         public void WriteToXml(XmlWriter writer, Lens instance)
         {
             writer.WriteStartElement(XmlTag);
-            uint id = InternalIdManager.GetId(instance);
+            uint id = IdManager.GetId(instance);
             if (id > 0) writer.WriteAttributeString("id", id.ToString(CultureInfo.InvariantCulture));
             writer.WriteAttributeString("isPrime", instance.IsPrime ? Boolean.TrueString : Boolean.FalseString);
             

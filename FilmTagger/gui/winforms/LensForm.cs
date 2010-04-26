@@ -52,6 +52,9 @@ namespace FilmTagger.gui.winforms
                 checkBoxNameAsTag.Checked = lens.UseNameAsTag;
                 checkBoxPrimeLens.Checked = lens.IsPrime;
                 textBoxLensName.Text = lens.Name;
+                textBoxLensName.Focus();
+                textBoxLensName.SelectAll();
+
                 textBoxMinFocalLength.Text = lens.MinFocalLength.ToString(CultureInfo.InvariantCulture);
                 textBoxMaxFocalLength.Text = lens.MaxFocalLength.ToString(CultureInfo.InvariantCulture);
                 textBoxMinMaxAperture.Text = lens.MinApertureValue.ToString("0.0", CultureInfo.InvariantCulture);
@@ -215,7 +218,7 @@ namespace FilmTagger.gui.winforms
                 // TODO: Check if there already is a lens with that name and prepend a number
                 if (!EditMode && Lens.Manager.NameExists(lens.Name))
                 {
-                    string newName = NamedElementWithId.SuggestNewName(Lens.Manager, lens.Name);
+                    string newName = NamedElementWithTags.SuggestNewName(Lens.Manager, lens.Name);
                     Debugger.Break();
                 }
 

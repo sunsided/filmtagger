@@ -102,6 +102,9 @@ namespace FilmTagger.gui.winforms
             if (film != null)
             {
                 textBoxName.Text = film.Name;
+                textBoxName.Focus();
+                textBoxName.SelectAll();
+
                 textBoxFilmSpeedASA.Text = film.SensitivityASA.ToString(CultureInfo.InvariantCulture);
                 SelectFilmTypeValue(film.Type);
                 SelectFilmTypeValue(film.ColorType);
@@ -201,7 +204,7 @@ namespace FilmTagger.gui.winforms
                 if (!EditMode && Film.Manager.NameExists(film.Name))
                 {
                     // TODO: Show a message box!
-                    string newName = NamedElementWithId.SuggestNewName(Film.Manager, film.Name);
+                    string newName = NamedElementWithTags.SuggestNewName(Film.Manager, film.Name);
                     Debugger.Break();
                 }
 

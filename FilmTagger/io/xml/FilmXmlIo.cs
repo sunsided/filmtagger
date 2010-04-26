@@ -11,8 +11,22 @@ namespace FilmTagger.io.xml
     /// <summary>
     /// I/O for lens data
     /// </summary>
-    public sealed class FilmXmlIo : IXmlIo<Film>
+    internal sealed class FilmXmlIo : IXmlIo<Film>
     {
+        /// <summary>
+        /// The ID manager to be used
+        /// </summary>
+        private IdManager IdManager { get; set; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FilmXmlIo"/> class.
+        /// </summary>
+        /// <param name="idManager">The id manager.</param>
+        internal FilmXmlIo(IdManager idManager)
+        {
+            IdManager = idManager;
+        }
+
         /// <summary>
         /// The XML tag of this element
         /// </summary>
@@ -91,8 +105,8 @@ namespace FilmTagger.io.xml
             film.AddTags(tags);
 
             // Register element
-            if (id > 0) InternalIdManager.RegisterKnownId(film, id);
-            else InternalIdManager.GetOrCreateId(film);
+            if (id > 0) IdManager.RegisterKnownId(film, id);
+            else IdManager.GetOrCreateId(film);
 
             return film;
         }
@@ -105,7 +119,7 @@ namespace FilmTagger.io.xml
         public void WriteToXml(XmlWriter writer, Film instance)
         {
             writer.WriteStartElement(XmlTag);
-            uint id = InternalIdManager.GetId(instance);
+            uint id = IdManager.GetId(instance);
             if (id > 0) writer.WriteAttributeString("id", id.ToString(CultureInfo.InvariantCulture));
             writer.WriteAttributeString("speedAsa", instance.SensitivityASA.ToString(CultureInfo.InvariantCulture));
             writer.WriteAttributeString("type", ((int)instance.Type).ToString(CultureInfo.InvariantCulture));

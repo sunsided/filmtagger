@@ -46,6 +46,9 @@ namespace FilmTagger.gui.winforms
             if (instance != null)
             {
                 textBoxName.Text = instance.Name;
+                textBoxName.Focus();
+                textBoxName.SelectAll();
+
                 tagTextBox.SetKeywords(instance);
             }
             else
@@ -121,7 +124,7 @@ namespace FilmTagger.gui.winforms
                 // TODO: Check if there already is a developer with that name and prepend a number
                 if (!EditMode && Developer.Manager.NameExists(developer.Name))
                 {
-                    string newName = NamedElementWithId.SuggestNewName(Developer.Manager, developer.Name);
+                    string newName = NamedElementWithTags.SuggestNewName(Developer.Manager, developer.Name);
                     Debugger.Break();
                 }
 

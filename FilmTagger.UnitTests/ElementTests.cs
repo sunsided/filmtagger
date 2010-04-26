@@ -24,19 +24,19 @@ namespace FilmTagger.UnitTests
             // Test case 1, only one item with the same name exists
             const string testName1 = baseName;
             string expectedName1 = String.Format(Resources.NameSuggestionScheme, baseName, 2);
-            Assert.AreEqual(expectedName1, NamedElementWithId.SuggestNewName(testName1), "Suggest new name from first item");
+            Assert.AreEqual(expectedName1, NamedElementWithTags.SuggestNewName(testName1), "Suggest new name from first item");
             
             // Test case 2, more than one item with the same name exist (according to the numbers)
             string testName2 = String.Format(Resources.NameSuggestionScheme, baseName, 10);
             string expectedName2 = String.Format(Resources.NameSuggestionScheme, baseName, 11);
-            Assert.AreEqual(expectedName2, NamedElementWithId.SuggestNewName(testName2), "Suggest new name from existing item");
+            Assert.AreEqual(expectedName2, NamedElementWithTags.SuggestNewName(testName2), "Suggest new name from existing item");
         }
 
         /// <summary>
         /// Adds some tags
         /// </summary>
         /// <param name="element"></param>
-        private static void AddTags(ElementWithId element)
+        private static void AddTags(ElementWithTags element)
         {
             element.AddTag("foo");
             element.AddTag("bar");
@@ -47,7 +47,7 @@ namespace FilmTagger.UnitTests
         /// Tests the tags added in <see cref="AddTags"/>
         /// </summary>
         /// <param name="element"></param>
-        private static void TestTags(ElementWithId element)
+        private static void TestTags(ElementWithTags element)
         {
             IList<string> tags = element.GetTags();
             Assert.AreEqual(2, tags.Count, "Test number of tags");
@@ -60,7 +60,7 @@ namespace FilmTagger.UnitTests
         /// </summary>
         /// <param name="expected"></param>
         /// <param name="other"></param>
-        private static void TestPublicValues(ElementWithId expected, ElementWithId other)
+        private static void TestPublicValues(ElementWithTags expected, ElementWithTags other)
         {
             Type type = expected.GetType();
             PropertyInfo[] properties = type.GetProperties(BindingFlags.Public | BindingFlags.GetProperty | BindingFlags.Instance |

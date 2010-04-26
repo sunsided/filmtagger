@@ -12,26 +12,26 @@ namespace FilmTagger.elements.@base
     /// <summary>
     /// An element that has a name
     /// </summary>
-    public abstract class NamedElementWithId : ElementWithId, IComparable<string>
+    public abstract class NamedElementWithTags : ElementWithTags, IComparable<string>, IComparable<NamedElementWithTags>
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="NamedElementWithId"/> class.
+        /// Initializes a new instance of the <see cref="NamedElementWithTags"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
         /// <exception cref="ArgumentException">Thrown if the <paramref name="name"/> was null</exception>
-        protected NamedElementWithId(string name)
+        protected NamedElementWithTags(string name)
         {
             if (String.IsNullOrEmpty(name)) throw new ArgumentException(Resources.ExceptionNameMustNotBeEmpty, "name");
             Name = name.Trim();
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NamedElementWithId"/> class.
+        /// Initializes a new instance of the <see cref="NamedElementWithTags"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
         /// <exception cref="ArgumentException">Thrown if the <paramref name="name"/> was null</exception>
         /// <param name="useAsTag">if set to <c>true</c>, the name will be used as a tag.</param>
-        protected NamedElementWithId(string name, bool useAsTag)
+        protected NamedElementWithTags(string name, bool useAsTag)
         {
             if (String.IsNullOrEmpty(name)) throw new ArgumentException(Resources.ExceptionNameMustNotBeEmpty, "name");
             Name = name.Trim();
@@ -68,8 +68,8 @@ namespace FilmTagger.elements.@base
         /// <returns></returns>
         public override int CompareTo(object obj)
         {
-            if(!(obj is NamedElementWithId)) throw new ArgumentException();
-            return Name.CompareTo(((NamedElementWithId) obj).Name);
+            if(!(obj is NamedElementWithTags)) throw new ArgumentException();
+            return Name.CompareTo(((NamedElementWithTags) obj).Name);
         }
 
         /// <summary>
@@ -77,9 +77,19 @@ namespace FilmTagger.elements.@base
         /// </summary>
         /// <param name="other">The name of another element.</param>
         /// <returns></returns>
-        public int CompareTo(string other)
+        public virtual int CompareTo(string other)
         {
             return Name.CompareTo(other);
+        }
+
+        /// <summary>
+        /// Compares the name of this element with the name of another element
+        /// </summary>
+        /// <param name="other">The name of another element.</param>
+        /// <returns></returns>
+        public virtual int CompareTo(NamedElementWithTags other)
+        {
+            return CompareTo(other.Name);
         }
 
         /// <summary>
@@ -88,7 +98,7 @@ namespace FilmTagger.elements.@base
         /// <param name="element">The element.</param>
         /// <exception cref="ArgumentException">Thrown if the <paramref name="element"/> was null</exception>
         /// <returns></returns>
-        public bool NameEquals(NamedElementWithId element)
+        public bool NameEquals(NamedElementWithTags element)
         {
             if (element == null) throw new ArgumentNullException("element");
             return Name.Equals(element.Name);
@@ -112,7 +122,7 @@ namespace FilmTagger.elements.@base
         /// <param name="element">The element.</param>
         /// <exception cref="ArgumentException">Thrown if the <paramref name="element"/> was null</exception>
         /// <returns></returns>
-        public int CompareToName(NamedElementWithId element)
+        public int CompareToName(NamedElementWithTags element)
         {
             if (element == null) throw new ArgumentNullException("element");
             return Name.CompareTo(element.Name);
@@ -172,7 +182,7 @@ namespace FilmTagger.elements.@base
         /// <param name="manager"></param>
         /// <param name="name"></param>
         /// <returns></returns>
-        public static string SuggestNewName<T>(Manager<T> manager, string name) where T: NamedElementWithId
+        public static string SuggestNewName<T>(Manager<T> manager, string name) where T: NamedElementWithTags
         {
             lock (manager.SyncRoot)
             {
@@ -197,15 +207,24 @@ namespace FilmTagger.elements.@base
         /// Assigns the values from the given <paramref name="element"/> and assigns them to the current instance.
         /// </summary>
         /// <param name="element">The element to take values from</param>
-        protected override void AssignValues(ElementWithId element)
+        protected override void AssignValues(ElementWithTags element)
         {
             if (ReferenceEquals(null, element)) throw new ArgumentNullException("element");
-            if (!(element is NamedElementWithId)) throw new ArgumentException(Resources.ExceptionNamendElementWithIdExpected, "element");
+            if (!(element is NamedElementWithTags)) throw new ArgumentException(Resources.ExceptionNamendElementWithTagsExpected, "element");
 
             base.AssignValues(element);
-            NamedElementWithId namedElement = (NamedElementWithId)element;
+            NamedElementWithTags namedElement = (NamedElementWithTags)element;
             Name = namedElement.Name;
             UseNameAsTag = namedElement.UseNameAsTag;
+        }
+
+        /// <summary>
+        /// Gets the name.
+        /// </summary>
+        /// <returns></returns>
+        public override string GetReadableName()
+        {
+            return Name;
         }
     }
 }

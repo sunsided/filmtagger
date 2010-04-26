@@ -8,7 +8,7 @@ namespace FilmTagger.managers
     /// Managemenent class
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public sealed class Manager<T> where T: ElementWithId
+    public sealed class Manager<T> where T: ElementWithTags
     {
         /// <summary>
         /// The list of developers
@@ -35,10 +35,6 @@ namespace FilmTagger.managers
         {
             lock (_lockObject)
             {
-                for (int i = 0; i < _list.Count; ++i )
-                {
-                    InternalIdManager.FreeId(_list[i]);
-                }
                 _list.Clear();
             }
         }
@@ -62,7 +58,6 @@ namespace FilmTagger.managers
             {
                 if (_list.Contains(element)) return false;
                 _list.Add(element);
-                InternalIdManager.GetOrCreateId(element);
                 return true;
             }
         }
@@ -78,7 +73,6 @@ namespace FilmTagger.managers
             {
                 if (!_list.Contains(element)) return false;
                 _list.Remove(element);
-                InternalIdManager.FreeId(element);
                 return true;
             }
         }
@@ -118,14 +112,14 @@ namespace FilmTagger.managers
         public bool NameExists(string name)
         {
 #if DEBUG
-            Type namedType = typeof(NamedElementWithId);
+            Type namedType = typeof(NamedElementWithTags);
             if (!namedType.IsAssignableFrom(typeof(T))) throw new InvalidOperationException("This method is not allowed in the current manager.");
 #endif
             lock (_lockObject)
             {
                 for (int i = 0; i < _list.Count; ++i)
                 {
-                    NamedElementWithId element = _list[i] as NamedElementWithId;
+                    NamedElementWithTags element = _list[i] as NamedElementWithTags;
                     if (element == null) continue;
                     if (element.NameEquals(name)) return true;
                 }

@@ -5,6 +5,7 @@ using System.Text;
 using System.Xml;
 using System.Xml.Schema;
 using FilmTagger.elements;
+using FilmTagger.managers;
 using FilmTagger.Properties;
 
 namespace FilmTagger.io.xml
@@ -28,7 +29,7 @@ namespace FilmTagger.io.xml
         /// <returns>The DTD</returns>
         public static string GetXmlDoctype()
         {
-            return Resources.XmlDoctype;
+            return Resources.XmlDoctypeDocument;
         }
 
         /// <summary>
@@ -37,7 +38,7 @@ namespace FilmTagger.io.xml
         /// <returns>The XSD</returns>
         public static string GetXmlSchemaString()
         {
-            return Resources.XmlSchema;
+            return Resources.XmlSchemaDocument;
         }
 
         /// <summary>
@@ -46,7 +47,7 @@ namespace FilmTagger.io.xml
         /// <returns>An <see cref="XmlReader"/> for the XSD</returns>
         public static XmlSchema GetXmlSchema()
         {
-            StringReader reader = new StringReader(Resources.XmlSchema);
+            StringReader reader = new StringReader(Resources.XmlSchemaDocument);
             return XmlSchema.Read(reader, OnValidationEvent);
         }
 
@@ -66,7 +67,7 @@ namespace FilmTagger.io.xml
                 Trace.WriteLine("XML validation error: " + e.Message);
             }
         }
- 
+
         /// <summary>
         /// Loads an XML file
         /// </summary>
@@ -94,7 +95,7 @@ namespace FilmTagger.io.xml
                 readerSettings.IgnoreWhitespace = true;
                 readerSettings.ValidationType = ValidationType.Schema;
                 readerSettings.ValidationFlags = XmlSchemaValidationFlags.ProcessInlineSchema |
-                                                 XmlSchemaValidationFlags.ProcessSchemaLocation |
+                                                 // XmlSchemaValidationFlags.ProcessSchemaLocation |
                                                  XmlSchemaValidationFlags.ProcessIdentityConstraints |
                                                  XmlSchemaValidationFlags.ReportValidationWarnings;
                 readerSettings.ValidationEventHandler += OnValidationEvent;
@@ -127,11 +128,10 @@ namespace FilmTagger.io.xml
                 settings.ConformanceLevel = ConformanceLevel.Document;
 
                 // Write the data
-                XmlWriter writer = XmlWriter.Create(streamWriter, settings);
-                WriteToXml(writer);
-
-                // Flush the buffer
-                bufferedStream.Flush();
+                using (XmlWriter writer = XmlWriter.Create(streamWriter, settings))
+                {
+                    WriteToXml(writer);
+                }
             }
         }
         
@@ -142,6 +142,8 @@ namespace FilmTagger.io.xml
         /// <returns>The loaded instance</returns>
         private bool LoadFromXml(XmlReader reader)
         {
+            IdManager idManager = new IdManager();
+
             try
             {
                 // Skip file start
@@ -149,11 +151,11 @@ namespace FilmTagger.io.xml
                 if (reader.NodeType == XmlNodeType.XmlDeclaration) reader.Read();
 
                 // Prepare readers
-                FilmXmlIo filmXmlIo = new FilmXmlIo();
-                DeveloperXmlIo developerXmlIo = new DeveloperXmlIo();
-                RecipeXmlIo recipeXmlIo = new RecipeXmlIo();
-                LensXmlIo lensXmlIo = new LensXmlIo();
-                CameraXmlIo cameraXmlIo = new CameraXmlIo();
+                FilmXmlIo filmXmlIo = new FilmXmlIo(idManager);
+                DeveloperXmlIo developerXmlIo = new DeveloperXmlIo(idManager);
+                RecipeXmlIo recipeXmlIo = new RecipeXmlIo(idManager);
+                LensXmlIo lensXmlIo = new LensXmlIo(idManager);
+                CameraXmlIo cameraXmlIo = new CameraXmlIo(idManager);
 
                 // Loop contents
                 reader.ReadToFollowing(XmlTag);
@@ -211,52 +213,59 @@ namespace FilmTagger.io.xml
         /// <param name="writer">The writer to use</param>
         private void WriteToXml(XmlWriter writer)
         {
-            writer.WriteStartDocument();
-            writer.WriteDocType(XmlTag, "urn:FilmTagger:1.0", Resources.XmlDoctypeUrl, null);
+            IdManager idManager = new IdManager();
 
-            writer.WriteStartElement(XmlTag, "urn:FilmTagger:1.0");
+            writer.WriteStartDocument();
+            writer.WriteDocType(XmlTag, Resources.XmlDoctypeNs, Resources.XmlDoctypeUrl, null);
+
+            writer.WriteStartElement(XmlTag, "urn:FilmTagger:xsd:1.0");
             writer.WriteAttributeString("xmlns", "xsi", null, "http://www.w3.org/2001/XMLSchema-instance");
-            writer.WriteAttributeString("xsi", "schemaLocation", null, "urn:FilmTagger:1.0 " + Resources.XmlSchemaUrl);
+            writer.WriteAttributeString("xsi", "schemaLocation", null, Resources.XmlSchemaNs + " " + Resources.XmlSchemaUrl);
             writer.WriteAttributeString("version", "1.0");
             writer.WriteAttributeString("lastSaveDate", DateTime.UtcNow.ToString("s"));
 
             // write films
             Film[] films = Film.Manager.GetElements();
-            FilmXmlIo filmXmlIo = new FilmXmlIo();
+            FilmXmlIo filmXmlIo = new FilmXmlIo(idManager);
             for (int i = 0; i < films.Length; ++i )
             {
+                idManager.GetOrCreateId(films[i]);
                 filmXmlIo.WriteToXml(writer, films[i]);
             }
 
             // write developers
             Developer[] developers = Developer.Manager.GetElements();
-            DeveloperXmlIo developerXmlIo = new DeveloperXmlIo();
+            DeveloperXmlIo developerXmlIo = new DeveloperXmlIo(idManager);
             for (int i = 0; i < developers.Length; ++i)
             {
+                idManager.GetOrCreateId(developers[i]);
                 developerXmlIo.WriteToXml(writer, developers[i]);
             }
 
             // write recipes
             DevelopmentRecipe[] recipes = DevelopmentRecipe.Manager.GetElements();
-            RecipeXmlIo recipeXmlIo = new RecipeXmlIo();
+            RecipeXmlIo recipeXmlIo = new RecipeXmlIo(idManager);
             for (int i = 0; i < recipes.Length; ++i)
             {
+                idManager.GetOrCreateId(recipes[i]);
                 recipeXmlIo.WriteToXml(writer, recipes[i]);
             }
 
             // write lenses
             Lens[] lenses = Lens.Manager.GetElements();
-            LensXmlIo lensXmlIo = new LensXmlIo();
+            LensXmlIo lensXmlIo = new LensXmlIo(idManager);
             for (int i = 0; i < lenses.Length; ++i)
             {
+                idManager.GetOrCreateId(lenses[i]);
                 lensXmlIo.WriteToXml(writer, lenses[i]);
             }
 
             // write cameras
             Camera[] cameras = Camera.Manager.GetElements();
-            CameraXmlIo cameraXmlIo = new CameraXmlIo();
+            CameraXmlIo cameraXmlIo = new CameraXmlIo(idManager);
             for (int i = 0; i < cameras.Length; ++i)
             {
+                idManager.GetOrCreateId(cameras[i]);
                 cameraXmlIo.WriteToXml(writer, cameras[i]);
             }
 

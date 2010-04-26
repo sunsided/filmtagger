@@ -7,7 +7,7 @@ namespace FilmTagger.io.xml
     /// Interface for XML IO classes
     /// </summary>
     /// <typeparam name="T">The element to serialize</typeparam>
-    public interface IXmlIo<T> where T : ElementWithId
+    public interface IXmlIo<T> where T : ElementWithTags
     {
         /// <summary>
         /// The XML tag of this element

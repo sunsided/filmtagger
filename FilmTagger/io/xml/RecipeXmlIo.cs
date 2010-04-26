@@ -14,6 +14,20 @@ namespace FilmTagger.io.xml
     public sealed class RecipeXmlIo : IXmlIo<DevelopmentRecipe>
     {
         /// <summary>
+        /// The ID manager to be used
+        /// </summary>
+        private IdManager IdManager { get; set; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FilmXmlIo"/> class.
+        /// </summary>
+        /// <param name="idManager">The id manager.</param>
+        internal RecipeXmlIo(IdManager idManager)
+        {
+            IdManager = idManager;
+        }
+
+        /// <summary>
         /// The XML tag of this element
         /// </summary>
         public string XmlTag
@@ -67,14 +81,14 @@ namespace FilmTagger.io.xml
                         {
                             uint filmId;
                             if (!UInt32.TryParse(reader["id"], NumberStyles.Any, CultureInfo.InvariantCulture, out filmId)) filmId = 0;
-                            film = (Film)InternalIdManager.GetElement(filmId);
+                            film = (Film)IdManager.GetElement(filmId);
                             break;
                         }
                     case "DEVELOPERREF":
                         {
                             uint developerId;
                             if (!UInt32.TryParse(reader["id"], NumberStyles.Any, CultureInfo.InvariantCulture, out developerId)) developerId = 0;
-                            developer = (Developer)InternalIdManager.GetElement(developerId);
+                            developer = (Developer)IdManager.GetElement(developerId);
                             break;
                         }
                     case "TARGETSENSITIVITY":
@@ -96,6 +110,7 @@ namespace FilmTagger.io.xml
                             else
                             {
                                 string content = reader.ReadElementContentAsString();
+                                canSkip = true;
                                 if (!Int32.TryParse(content, NumberStyles.Any, CultureInfo.CurrentCulture, out dilutionValue))
                                 {
                                     dilutionValue = -1;
@@ -156,8 +171,8 @@ namespace FilmTagger.io.xml
             instance.AddTags(tags);
 
             // Register element
-            if (id > 0) InternalIdManager.RegisterKnownId(instance, id);
-            else InternalIdManager.GetOrCreateId(instance);
+            if (id > 0) IdManager.RegisterKnownId(instance, id);
+            else IdManager.GetOrCreateId(instance);
 
             return instance;
         }
@@ -170,16 +185,16 @@ namespace FilmTagger.io.xml
         public void WriteToXml(XmlWriter writer, DevelopmentRecipe instance)
         {
             writer.WriteStartElement(XmlTag);
-            uint id = InternalIdManager.GetId(instance);
+            uint id = IdManager.GetId(instance);
             if (id > 0) writer.WriteAttributeString("id", id.ToString(CultureInfo.InvariantCulture));
             
             // Write film and developer
             writer.WriteStartElement("FilmRef");
-            writer.WriteAttributeString("id", instance.Film.GetId().ToString(CultureInfo.InvariantCulture));
+            writer.WriteAttributeString("id", IdManager.GetId(instance.Film).ToString(CultureInfo.InvariantCulture));
             writer.WriteEndElement();
 
             writer.WriteStartElement("DeveloperRef");
-            writer.WriteAttributeString("id", instance.Developer.GetId().ToString(CultureInfo.InvariantCulture));
+            writer.WriteAttributeString("id", IdManager.GetId(instance.Developer).ToString(CultureInfo.InvariantCulture));
             writer.WriteEndElement();
 
             // Write Dilution
