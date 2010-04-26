@@ -50,46 +50,6 @@ namespace FilmTagger
 
             Camera cpsix = new Camera("Pentacon Six");
             Camera.Manager.Add(cpsix);
-
-            StringBuilder xml = new StringBuilder();
-            XmlWriterSettings settings = new XmlWriterSettings();
-            settings.OmitXmlDeclaration = false;
-            settings.Indent = true;
-            settings.Encoding = Encoding.UTF8;
-            settings.ConformanceLevel = ConformanceLevel.Document;
-            XmlWriter writer = XmlWriter.Create(xml, settings);
-
-            XmlIo io = new XmlIo();
-            io.WriteToXml(writer);
-            writer.Flush();
-
-            XmlReaderSettings readerSettings = new XmlReaderSettings();
-            readerSettings.ConformanceLevel = ConformanceLevel.Document;
-            readerSettings.IgnoreComments = true;
-            readerSettings.IgnoreProcessingInstructions = false;
-            readerSettings.IgnoreWhitespace = true;
-            readerSettings.ValidationType = ValidationType.Schema;
-            readerSettings.ValidationFlags = XmlSchemaValidationFlags.ProcessInlineSchema |
-                                             XmlSchemaValidationFlags.ProcessSchemaLocation |
-                                             XmlSchemaValidationFlags.ProcessIdentityConstraints |
-                                             XmlSchemaValidationFlags.ReportValidationWarnings;
-            readerSettings.ValidationEventHandler += ReaderSettingsValidationEventHandler;
-            readerSettings.ProhibitDtd = false;
-            readerSettings.Schemas.Add(XmlIo.GetXmlSchema());
-
-            string xmlString = xml.ToString();
-            TextReader textReader = new StringReader(xmlString);
-            XmlReader reader = XmlReader.Create(textReader, readerSettings);
-
-            Film.Manager.Clear();
-            Developer.Manager.Clear();
-            DevelopmentRecipe.Manager.Clear();
-            Lens.Manager.Clear();
-            Camera.Manager.Clear();
-
-            io.LoadFromXml(reader);
-
-            Debugger.Break();
         }
 
         /// <summary>

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+using System.Text;
 using System.Xml;
 using System.Xml.Schema;
 using FilmTagger.elements;
@@ -56,16 +57,90 @@ namespace FilmTagger.io.xml
         /// <param name="e"></param>
         private static void OnValidationEvent( Object sender, ValidationEventArgs e)
         {
-            throw new NotImplementedException("XML Schema Validation not implemented.");
+            if (XmlSeverityType.Warning == e.Severity)
+            {
+                Trace.WriteLine("XML validation warning: " + e.Message);
+            }
+            else
+            {
+                Trace.WriteLine("XML validation error: " + e.Message);
+            }
         }
  
+        /// <summary>
+        /// Loads an XML file
+        /// </summary>
+        /// <remarks>
+        /// This method does not clear the managers. The application (GUI, whatever) needs to take care of that.
+        /// </remarks>
+        /// <param name="file">The file to load</param>
+        /// <returns></returns>
+        public bool LoadFromFile(FileInfo file)
+        {
+            if (file == null) throw new ArgumentNullException("file");
 
+            using (FileStream stream = file.Open(FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (BufferedStream bufferedStream = new BufferedStream(stream))
+            using (StreamReader streamReader = new StreamReader(bufferedStream, Encoding.UTF8))
+            {
+                // Get the schema
+                XmlSchema schema = GetXmlSchema();
+
+                // Prepare settings
+                XmlReaderSettings readerSettings = new XmlReaderSettings();
+                readerSettings.ConformanceLevel = ConformanceLevel.Document;
+                readerSettings.IgnoreComments = true;
+                readerSettings.IgnoreProcessingInstructions = false;
+                readerSettings.IgnoreWhitespace = true;
+                readerSettings.ValidationType = ValidationType.Schema;
+                readerSettings.ValidationFlags = XmlSchemaValidationFlags.ProcessInlineSchema |
+                                                 XmlSchemaValidationFlags.ProcessSchemaLocation |
+                                                 XmlSchemaValidationFlags.ProcessIdentityConstraints |
+                                                 XmlSchemaValidationFlags.ReportValidationWarnings;
+                readerSettings.ValidationEventHandler += OnValidationEvent;
+                readerSettings.ProhibitDtd = false;
+                readerSettings.Schemas.Add(schema);
+
+                // Create the reader and read the file
+                XmlReader reader = XmlReader.Create(streamReader, readerSettings);
+                return LoadFromXml(reader);
+            }
+        }
+
+        /// <summary>
+        /// Saves the data to an XML file
+        /// </summary>
+        /// <param name="file">The file to write to</param>
+        public void SaveToXml(FileInfo file)
+        {
+            if (file == null) throw new ArgumentNullException("file");
+
+            using (FileStream stream = file.Open(FileMode.Create, FileAccess.Write, FileShare.Read))
+            using (BufferedStream bufferedStream = new BufferedStream(stream))
+            using (StreamWriter streamWriter = new StreamWriter(bufferedStream, Encoding.UTF8))
+            {
+                // Prepare settings
+                XmlWriterSettings settings = new XmlWriterSettings();
+                settings.OmitXmlDeclaration = false;
+                settings.Indent = true;
+                settings.Encoding = Encoding.UTF8;
+                settings.ConformanceLevel = ConformanceLevel.Document;
+
+                // Write the data
+                XmlWriter writer = XmlWriter.Create(streamWriter, settings);
+                WriteToXml(writer);
+
+                // Flush the buffer
+                bufferedStream.Flush();
+            }
+        }
+        
         /// <summary>
         /// Loads a new instance from an XML reader
         /// </summary>
         /// <param name="reader">The reader to use</param>
         /// <returns>The loaded instance</returns>
-        public bool LoadFromXml(XmlReader reader)
+        private bool LoadFromXml(XmlReader reader)
         {
             try
             {
@@ -134,7 +209,7 @@ namespace FilmTagger.io.xml
         /// Writes an existing instance to an XML writer
         /// </summary>
         /// <param name="writer">The writer to use</param>
-        public void WriteToXml(XmlWriter writer)
+        private void WriteToXml(XmlWriter writer)
         {
             writer.WriteStartDocument();
             writer.WriteDocType(XmlTag, "urn:FilmTagger:1.0", Resources.XmlDoctypeUrl, null);
