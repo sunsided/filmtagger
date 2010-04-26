@@ -269,7 +269,7 @@
     <value>ID must not be zero.</value>
   </data>
   <data name="NameSuggestionRegex" xml:space="preserve">
-    <value>(?&lt;name&gt;\\.+) \\((?&lt;number&gt;\\d+)\\)</value>
+    <value>(?&lt;name&gt;.+) \((?&lt;number&gt;\d+)\)</value>
   </data>
   <data name="NameSuggestionScheme" xml:space="preserve">
     <value>{0} ({1})</value>
@@ -281,16 +281,16 @@
   <data name="ManageFilmsDescription" xml:space="preserve">
     <value>Here you can add, edit or remove films.</value>
   </data>
-	<data name="ExceptionNamendElementWithIdExpected">
-		<value xml:space="preserve">Parameter must be of type NamedElementWithId</value>
-	</data>
-	<data name="ExceptionCameraExpected">
-		<value xml:space="preserve">Element of type Camera expected</value>
-	</data>
-	<data name="ExceptionApertureValueTooSmall">
-		<value xml:space="preserve">Aperture value must be larger than zero.</value>
-	</data>
-	<data name="ExceptionFocalLengthTooSmall">
-		<value xml:space="preserve">Focal length value must be larger than zero.</value>
-	</data>
+  <data name="ExceptionNamendElementWithIdExpected" xml:space="preserve">
+    <value>Parameter must be of type NamedElementWithId</value>
+  </data>
+  <data name="ExceptionCameraExpected" xml:space="preserve">
+    <value>Element of type Camera expected</value>
+  </data>
+  <data name="ExceptionApertureValueTooSmall" xml:space="preserve">
+    <value>Aperture value must be larger than zero.</value>
+  </data>
+  <data name="ExceptionFocalLengthTooSmall" xml:space="preserve">
+    <value>Focal length value must be larger than zero.</value>
+  </data>
 </root>

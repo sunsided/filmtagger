@@ -349,7 +349,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to (?&lt;name&gt;\\.+) \\((?&lt;number&gt;\\d+)\\).
+        ///   Looks up a localized string similar to (?&lt;name&gt;.+) \((?&lt;number&gt;\d+)\).
         /// </summary>
         internal static string NameSuggestionRegex {
             get {
