@@ -12,7 +12,7 @@ namespace FilmTagger.io.xml
     /// <summary>
     /// I/O for lens data
     /// </summary>
-    public sealed class XmlIo
+    public sealed class XmlIo : IFileIo
     {
         /// <summary>
         /// The XML tag of this element
@@ -111,7 +111,7 @@ namespace FilmTagger.io.xml
         /// Saves the data to an XML file
         /// </summary>
         /// <param name="file">The file to write to</param>
-        public void SaveToXml(FileInfo file)
+        public void SaveToFile(FileInfo file)
         {
             if (file == null) throw new ArgumentNullException("file");
 
