@@ -4,11 +4,10 @@ using System.IO;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
+using System.Xml.Schema;
 using FilmTagger.elements;
 using FilmTagger.elements.enums;
-using FilmTagger.gui.winforms;
 using FilmTagger.io.xml;
-using FilmTagger.Properties;
 
 // TODO: Wizard for adding cameras and lenses, ...
 
@@ -69,8 +68,12 @@ namespace FilmTagger
             readerSettings.IgnoreProcessingInstructions = false;
             readerSettings.IgnoreWhitespace = true;
             readerSettings.ValidationType = ValidationType.Schema;
+            readerSettings.ValidationFlags = XmlSchemaValidationFlags.ProcessInlineSchema |
+                                             XmlSchemaValidationFlags.ProcessSchemaLocation |
+                                             XmlSchemaValidationFlags.ProcessIdentityConstraints |
+                                             XmlSchemaValidationFlags.ReportValidationWarnings;
+            readerSettings.ValidationEventHandler += ReaderSettingsValidationEventHandler;
             readerSettings.ProhibitDtd = false;
-            //readerSettings.Schemas.Add("FilmTagger/1.0", Resources.XmlSchemaUrl);
             readerSettings.Schemas.Add(XmlIo.GetXmlSchema());
 
             string xmlString = xml.ToString();
@@ -86,6 +89,23 @@ namespace FilmTagger
             io.LoadFromXml(reader);
 
             Debugger.Break();
+        }
+
+        /// <summary>
+        /// Handles the ValidationEventHandler event of the readerSettings control.
+        /// </summary>
+        /// <param name="sender">The source of the event.</param>
+        /// <param name="e">The <see cref="System.Xml.Schema.ValidationEventArgs"/> instance containing the event data.</param>
+        static void ReaderSettingsValidationEventHandler(object sender, ValidationEventArgs e)
+        {
+            if(XmlSeverityType.Warning == e.Severity)
+            {
+                Trace.WriteLine("XML validation warning: " + e.Message);
+            }
+            else
+            {
+                Trace.WriteLine("XML validation error: " + e.Message);
+            }
         }
 
         /// <summary>
