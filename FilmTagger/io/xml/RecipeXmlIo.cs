@@ -4,6 +4,7 @@ using System.Xml;
 using FilmTagger.elements;
 using FilmTagger.elements.@base;
 using FilmTagger.elements.enums;
+using FilmTagger.managers;
 
 namespace FilmTagger.io.xml
 {

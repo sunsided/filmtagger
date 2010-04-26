@@ -53,7 +53,7 @@
             this.textBoxTags.Name = "textBoxTags";
             this.textBoxTags.Size = new System.Drawing.Size(325, 51);
             this.textBoxTags.TabIndex = 1;
-            this.textBoxTags.TextChanged += new System.EventHandler(this.textBoxTags_TextChanged);
+            this.textBoxTags.TextChanged += new System.EventHandler(this.TextBoxTagsTextChanged);
             // 
             // buttonOK
             // 
@@ -64,7 +64,7 @@
             this.buttonOK.TabIndex = 2;
             this.buttonOK.Text = "&OK";
             this.buttonOK.UseVisualStyleBackColor = true;
-            this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
+            this.buttonOK.Click += new System.EventHandler(this.ButtonOkClick);
             // 
             // buttonCancel
             // 
@@ -76,7 +76,7 @@
             this.buttonCancel.TabIndex = 3;
             this.buttonCancel.Text = "&cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            this.buttonCancel.Click += new System.EventHandler(this.ButtonCancelClick);
             // 
             // labelKeywordCount
             // 
@@ -88,7 +88,7 @@
             this.labelKeywordCount.Size = new System.Drawing.Size(56, 13);
             this.labelKeywordCount.TabIndex = 4;
             this.labelKeywordCount.Text = "1 keyword";
-            this.labelKeywordCount.Click += new System.EventHandler(this.labelKeywordCount_Click);
+            this.labelKeywordCount.Click += new System.EventHandler(this.LabelKeywordCountClick);
             // 
             // AddTagsDialog
             // 

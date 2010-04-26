@@ -140,7 +140,7 @@ namespace FilmTagger.gui.winforms
                 // Select sensitivity
                 _userChangedTargetSensitivity = true;
                 textBoxTargetSensitivityASA.Text = instance.TargetSensitivityASA.ToString(CultureInfo.InvariantCulture);
-                if(instance.TargetSensitivityASA == 0 && instance.Film != null)
+                if(instance.TargetSensitivityASA == 0)
                 {
                     textBoxTargetSensitivityASA.Text = instance.Film.SensitivityASA.ToString(CultureInfo.InvariantCulture);
                 }
@@ -183,11 +183,11 @@ namespace FilmTagger.gui.winforms
                     textBoxTargetSensitivityASA.Text = film.SensitivityASA.ToString(CultureInfo.CurrentCulture);
                 }
 
-                textBoxDevTimeH.Text = "0";
-                textBoxDevTimeM.Text = "10";
-                textBoxDevTimeS.Text = "0";
+                textBoxDevTimeH.Text = Resources.NewDeveloperTimeH;
+                textBoxDevTimeM.Text = Resources.NewDeveloperTimeM;
+                textBoxDevTimeS.Text = Resources.NewDeveloperTimeS;
                 checkBoxStandDevelopment.Checked = false;
-                textBoxTemperature.Text = "20";
+                textBoxTemperature.Text = Resources.NewDeveloperTemperature;
                 SelectValueInComboBox(comboBoxTemperatureUnit, TemperatureUnit.Fahrenheit);
                 textBoxDilutionEx.Text = String.Empty;
                 textBoxDilution.Text = String.Empty;
@@ -263,7 +263,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonOK_Click(object sender, EventArgs e)
+        private void ButtonOkClick(object sender, EventArgs e)
         {
             DevelopmentRecipe instance = ComposeDefinitionFromGUI();
             if (instance != null)
@@ -280,7 +280,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonCancel_Click(object sender, EventArgs e)
+        private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box
             Close();
@@ -291,7 +291,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void radioButtonDilution1pn_CheckedChanged(object sender, EventArgs e)
+        private void RadioButtonDilution1PnCheckedChanged(object sender, EventArgs e)
         {
             textBoxDilution.Enabled = ((RadioButton)(sender)).Checked;
             textBoxDilutionEx.Enabled = !((RadioButton)(sender)).Checked;
@@ -302,7 +302,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void radioButtonDilutionEx_CheckedChanged(object sender, EventArgs e)
+        private void RadioButtonDilutionExCheckedChanged(object sender, EventArgs e)
         {
             textBoxDilution.Enabled = !((RadioButton)(sender)).Checked;
             textBoxDilutionEx.Enabled = ((RadioButton)(sender)).Checked;
@@ -354,7 +354,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void textBoxTargetSensitivityASA_TextChanged(object sender, EventArgs e)
+        private void TextBoxTargetSensitivityASATextChanged(object sender, EventArgs e)
         {
             UpdatePullPushMessage();
         }
@@ -364,7 +364,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void comboBoxFilm_SelectedValueChanged(object sender, EventArgs e)
+        private void ComboBoxFilmSelectedValueChanged(object sender, EventArgs e)
         {
             Film film = ((ComboBox)sender).SelectedValue as Film;
             if (film != null && !_userChangedTargetSensitivity)
@@ -384,7 +384,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void comboBoxDeveloper_SelectedValueChanged(object sender, EventArgs e)
+        private void ComboBoxDeveloperSelectedValueChanged(object sender, EventArgs e)
         {
             // OK button is enabled only if there is a value
             buttonOK.Enabled = (((ComboBox)sender).SelectedValue != null);
@@ -400,7 +400,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
-        private void textBoxTargetSensitivityASA_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBoxTargetSensitivityASAKeyPress(object sender, KeyPressEventArgs e)
         {
             if(e.Handled) return;
             _userChangedTargetSensitivity = true;

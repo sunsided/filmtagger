@@ -136,7 +136,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void textBoxTags_TextChanged(object sender, EventArgs e)
+        private void TextBoxTagsTextChanged(object sender, EventArgs e)
         {
             ParseKeywords(textBoxTags.Text);
         }
@@ -146,7 +146,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void labelKeywordCount_Click(object sender, EventArgs e)
+        private void LabelKeywordCountClick(object sender, EventArgs e)
         {
             for(int i=0; i<_keywords.Count; ++i)
             {
@@ -159,7 +159,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonOK_Click(object sender, EventArgs e)
+        private void ButtonOkClick(object sender, EventArgs e)
         {
             Close();
         }
@@ -169,7 +169,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonCancel_Click(object sender, EventArgs e)
+        private void ButtonCancelClick(object sender, EventArgs e)
         {
             Close();
         }

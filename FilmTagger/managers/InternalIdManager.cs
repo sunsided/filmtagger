@@ -3,12 +3,14 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using FilmTagger.elements.@base;
 
-namespace FilmTagger
+namespace FilmTagger.managers
 {
     /// <summary>
-    /// Management class for internal element IDs
+    /// Management class for internal element IDs.
+    /// These IDs are used primarily when it comes to import elements from a file, since they need to cross-reference each other.
+    /// The manager should not be used directly. Instead, it will be triggered from within the <see cref="Manager{T}"/> classes.
     /// </summary>
-    public static class InternalIdManager
+    internal static class InternalIdManager
     {
 
         /// <summary>
@@ -134,6 +136,7 @@ namespace FilmTagger
         /// Gets an id, but does not create a new entry if the element was unknown.
         /// </summary>
         /// <param name="element">The element.</param>
+        /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <returns>The ID or <c>0</c> (zero), if the element was unknown.</returns>
         public static uint GetId(ElementWithId element)
         {
@@ -150,6 +153,7 @@ namespace FilmTagger
         /// Gets an id and creates a new entry if the element was unknown.
         /// </summary>
         /// <param name="element">The element.</param>
+        /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <returns>The ID.</returns>
         public static uint GetOrCreateId(ElementWithId element)
         {
@@ -197,6 +201,8 @@ namespace FilmTagger
         /// </summary>
         /// <param name="element">The element.</param>
         /// <param name="id">The id</param>
+        /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown if the id was 0</exception>
         /// <returns><c>true</c> if the id was registered, <c>false</c> otherwise</returns>
         public static RegistrationResult RegisterKnownId(ElementWithId element, uint id)
         {
@@ -252,6 +258,7 @@ namespace FilmTagger
         /// Gets the element with the given ID.
         /// </summary>
         /// <param name="id">The id.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown if the id was 0</exception>
         /// <returns>The element or <c>null</c> if the ID was unknown.</returns>
         public static ElementWithId GetElement(uint id)
         {
@@ -268,6 +275,7 @@ namespace FilmTagger
         /// Frees an id (unregisteres an element)
         /// </summary>
         /// <param name="id">The id.</param>
+        /// <exception cref="ArgumentOutOfRangeException">Thrown if the id was 0</exception>
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(uint id)
         {
@@ -314,6 +322,7 @@ namespace FilmTagger
         /// Frees an id (unregisteres an element)
         /// </summary>
         /// <param name="element">The element.</param>
+        /// <exception cref="ArgumentNullException">Thrown if the element was null</exception>
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(ElementWithId element)
         {

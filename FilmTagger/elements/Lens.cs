@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using FilmTagger.elements.@base;
 using FilmTagger.elements.commandline;
+using FilmTagger.managers;
 
 namespace FilmTagger.elements
 {

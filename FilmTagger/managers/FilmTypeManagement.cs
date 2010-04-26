@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using FilmTagger.elements.enums;
 
-namespace FilmTagger
+namespace FilmTagger.managers
 {
     /// <summary>
     /// Management class for film type enumerations

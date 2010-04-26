@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using FilmTagger.elements;
+using FilmTagger.Properties;
 
 namespace FilmTagger.gui.winforms
 {
@@ -40,7 +41,7 @@ namespace FilmTagger.gui.winforms
             }
             else
             {
-                textBoxName.Text = "New Camera";
+                textBoxName.Text = Resources.NewCameraName;
                 textBoxName.Focus();
                 textBoxName.SelectAll();
 
@@ -59,7 +60,7 @@ namespace FilmTagger.gui.winforms
             // Check name
             if (String.IsNullOrEmpty(name))
             {
-                if (MessageBox.Show(this, "Name must not be empty.", "Camera name", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if (MessageBox.Show(this, Resources.ErrorNameMustNotBeEmpty, Resources.MessageBoxCameraNameTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxName.Focus();
                     textBoxName.SelectAll();
@@ -103,7 +104,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonOK_Click(object sender, EventArgs e)
+        private void ButtonOkClick(object sender, EventArgs e)
         {
             Camera camera = ComposeDefinitionFromGUI();
             if (camera != null)
@@ -120,7 +121,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonCancel_Click(object sender, EventArgs e)
+        private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box
             Close();

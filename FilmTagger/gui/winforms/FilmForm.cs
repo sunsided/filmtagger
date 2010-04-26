@@ -4,6 +4,8 @@ using System.Globalization;
 using System.Windows.Forms;
 using FilmTagger.elements;
 using FilmTagger.elements.enums;
+using FilmTagger.managers;
+using FilmTagger.Properties;
 
 namespace FilmTagger.gui.winforms
 {
@@ -98,11 +100,11 @@ namespace FilmTagger.gui.winforms
             }
             else
             {
-                textBoxFilmSpeedASA.Text = "100";
+                textBoxFilmSpeedASA.Text = Resources.NewFilmSpeed;
                 SelectFilmTypeValue(FilmType.NotSet);
                 SelectFilmTypeValue(FilmColorType.NotSet);
 
-                textBoxName.Text = "New Film";
+                textBoxName.Text = Resources.NewFilmName;
                 textBoxName.Focus();
                 textBoxName.SelectAll();
 
@@ -121,7 +123,7 @@ namespace FilmTagger.gui.winforms
             // Check name
             if (String.IsNullOrEmpty(filmName))
             {
-                if (MessageBox.Show(this, "Name must not be empty.", "Lens name", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if (MessageBox.Show(this, Resources.ErrorNameMustNotBeEmpty, Resources.MessageBoxFilmNameTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxName.Focus();
                     textBoxName.SelectAll();
@@ -133,7 +135,7 @@ namespace FilmTagger.gui.winforms
             int filmSpeedASA = textBoxFilmSpeedASA.GetAsInt32();
             if (filmSpeedASA == 0)
             {
-                if( MessageBox.Show(this, "Film speed has an invalid format.", "Film speed", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if( MessageBox.Show(this, Resources.ErrorFilmSpeedInvalid, Resources.MessageBoxFilmSpeedTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxFilmSpeedASA.Focus();
                     textBoxFilmSpeedASA.SelectAll();
@@ -181,7 +183,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonOK_Click(object sender, EventArgs e)
+        private void ButtonOkClick(object sender, EventArgs e)
         {
             Film film = ComposeFilmDefinitionFromGUI();
             if (film != null)
@@ -198,7 +200,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonCancel_Click(object sender, EventArgs e)
+        private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box
             Close();
@@ -209,7 +211,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
-        private void textBoxMinFocalLength_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBoxMinFocalLengthKeyPress(object sender, KeyPressEventArgs e)
         {
             if(e.KeyChar == '.' || e.KeyChar == ',') e.Handled = true;
         }

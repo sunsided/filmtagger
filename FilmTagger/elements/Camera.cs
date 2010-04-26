@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using FilmTagger.elements.@base;
 using FilmTagger.elements.commandline;
+using FilmTagger.managers;
 
 namespace FilmTagger.elements
 {

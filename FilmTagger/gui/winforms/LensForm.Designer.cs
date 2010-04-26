@@ -83,7 +83,7 @@
             this.textBoxMinFocalLength.Size = new System.Drawing.Size(59, 20);
             this.textBoxMinFocalLength.TabIndex = 4;
             this.textBoxMinFocalLength.Text = "10";
-            this.textBoxMinFocalLength.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxMinFocalLength_KeyPress);
+            this.textBoxMinFocalLength.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBoxMinFocalLengthKeyPress);
             // 
             // labelFocalLengthDash
             // 
@@ -101,7 +101,7 @@
             this.textBoxMaxFocalLength.Size = new System.Drawing.Size(59, 20);
             this.textBoxMaxFocalLength.TabIndex = 6;
             this.textBoxMaxFocalLength.Text = "20";
-            this.textBoxMaxFocalLength.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxMaxFocalLength_KeyPress);
+            this.textBoxMaxFocalLength.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBoxMaxFocalLengthKeyPress);
             // 
             // labelFocalLengthUnit
             // 
@@ -122,7 +122,7 @@
             this.checkBoxPrimeLens.Text = "&Prime Lens";
             this.checkBoxPrimeLens.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.checkBoxPrimeLens.UseVisualStyleBackColor = true;
-            this.checkBoxPrimeLens.CheckedChanged += new System.EventHandler(this.checkBoxPrimeLens_CheckedChanged);
+            this.checkBoxPrimeLens.CheckedChanged += new System.EventHandler(this.CheckBoxPrimeLensCheckedChanged);
             // 
             // labelMaxAperture
             // 
@@ -140,7 +140,7 @@
             this.textBoxMaxMaxAperture.Size = new System.Drawing.Size(59, 20);
             this.textBoxMaxMaxAperture.TabIndex = 12;
             this.textBoxMaxMaxAperture.Text = "5.6";
-            this.textBoxMaxMaxAperture.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxMaxMaxAperture_KeyPress);
+            this.textBoxMaxMaxAperture.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBoxMaxMaxApertureKeyPress);
             // 
             // labelApertureDash
             // 
@@ -158,7 +158,7 @@
             this.textBoxMinMaxAperture.Size = new System.Drawing.Size(59, 20);
             this.textBoxMinMaxAperture.TabIndex = 10;
             this.textBoxMinMaxAperture.Text = "3.5";
-            this.textBoxMinMaxAperture.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxMinMaxAperture_KeyPress);
+            this.textBoxMinMaxAperture.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBoxMinMaxApertureKeyPress);
             // 
             // checkBoxNameAsTag
             // 
@@ -179,7 +179,7 @@
             this.buttonOK.TabIndex = 15;
             this.buttonOK.Text = "&OK";
             this.buttonOK.UseVisualStyleBackColor = true;
-            this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
+            this.buttonOK.Click += new System.EventHandler(this.ButtonOkClick);
             // 
             // buttonCancel
             // 
@@ -191,7 +191,7 @@
             this.buttonCancel.TabIndex = 16;
             this.buttonCancel.Text = "&Cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            this.buttonCancel.Click += new System.EventHandler(this.ButtonCancelClick);
             // 
             // label2
             // 

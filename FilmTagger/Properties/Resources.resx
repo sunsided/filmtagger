@@ -161,7 +161,7 @@
     <value>(unknown)</value>
     <comment>Unknown temperature unit</comment>
   </data>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
   <data name="XmlDoctype" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\io\xml\FilmTagger.dtd;System.String, mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;Windows-1252</value>
   </data>
@@ -175,5 +175,88 @@
   <data name="XmlSchemaUrl" xml:space="preserve">
     <value>http://bazaar.launchpad.net/%7Esunside/%2Bjunk/filmtagger-devel/download/head%3A/filmtagger.xsd-20100425171212-5aatb6tq8ytyzgkm-1/FilmTagger.xsd</value>
     <comment>XSD</comment>
+  </data>
+  <data name="ErrorFilmSpeedInvalid" xml:space="preserve">
+    <value>Film speed has an invalid format.</value>
+  </data>
+  <data name="MessageBoxFilmSpeedTitle" xml:space="preserve">
+    <value>Film speed</value>
+  </data>
+  <data name="MessageBoxLensNameTitle" xml:space="preserve">
+    <value>Lens name</value>
+  </data>
+  <data name="NewFilmName" xml:space="preserve">
+    <value>New Film</value>
+  </data>
+  <data name="NewFilmSpeed" xml:space="preserve">
+    <value>100</value>
+  </data>
+  <data name="NewCameraName" xml:space="preserve">
+    <value>New Camera</value>
+  </data>
+  <data name="MessageBoxCameraNameTitle" xml:space="preserve">
+    <value>Camera name</value>
+  </data>
+  <data name="ErrorNameMustNotBeEmpty" xml:space="preserve">
+    <value>Name must not be empty.</value>
+  </data>
+  <data name="NewDeveloperName" xml:space="preserve">
+    <value>New Developer</value>
+  </data>
+  <data name="MessageBoxDeveloperNameTitle" xml:space="preserve">
+    <value>Developer name</value>
+  </data>
+  <data name="NewDeveloperTimeH" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="NewDeveloperTimeM" xml:space="preserve">
+    <value>10</value>
+  </data>
+  <data name="NewDeveloperTimeS" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="NewDeveloperTemperature" xml:space="preserve">
+    <value>20</value>
+  </data>
+  <data name="NewLensMinFocalLength" xml:space="preserve">
+    <value>18</value>
+  </data>
+  <data name="NewLensMaxFocalLength" xml:space="preserve">
+    <value>70</value>
+  </data>
+  <data name="NewLensMinAperture" xml:space="preserve">
+    <value>3.5</value>
+  </data>
+  <data name="NewLensMaxAperture" xml:space="preserve">
+    <value>5.6</value>
+  </data>
+  <data name="NewLensName" xml:space="preserve">
+    <value>New Lens</value>
+  </data>
+  <data name="MessageBoxFocalLengthTitle" xml:space="preserve">
+    <value>Focal length</value>
+  </data>
+  <data name="ErrorMinFocalLengthInvalid" xml:space="preserve">
+    <value>Minimum focal length has an invalid format.</value>
+  </data>
+  <data name="ErrorMaxFocalLengthInvalid" xml:space="preserve">
+    <value>Maximum focal length has an invalid format.</value>
+  </data>
+  <data name="ErrorApertureFormatInvalid" xml:space="preserve">
+    <value>Aperture number is in an invalid format.</value>
+  </data>
+  <data name="MessageBoxApertureTitle" xml:space="preserve">
+    <value>Aperture</value>
+  </data>
+  <data name="LensFormPrimeUnit" xml:space="preserve">
+    <value>mm</value>
+    <comment>mm</comment>
+  </data>
+  <data name="LensFormPrimeDash" xml:space="preserve">
+    <value>-</value>
+    <comment>-</comment>
+  </data>
+  <data name="MessageBoxFilmNameTitle" xml:space="preserve">
+    <value>Film name</value>
   </data>
 </root>

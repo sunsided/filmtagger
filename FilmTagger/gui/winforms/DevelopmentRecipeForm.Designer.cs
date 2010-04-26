@@ -193,7 +193,7 @@
             this.buttonOK.TabIndex = 30;
             this.buttonOK.Text = "&OK";
             this.buttonOK.UseVisualStyleBackColor = true;
-            this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
+            this.buttonOK.Click += new System.EventHandler(this.ButtonOkClick);
             // 
             // buttonCancel
             // 
@@ -205,7 +205,7 @@
             this.buttonCancel.TabIndex = 31;
             this.buttonCancel.Text = "&Cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            this.buttonCancel.Click += new System.EventHandler(this.ButtonCancelClick);
             // 
             // comboBoxFilm
             // 
@@ -215,7 +215,7 @@
             this.comboBoxFilm.Name = "comboBoxFilm";
             this.comboBoxFilm.Size = new System.Drawing.Size(261, 21);
             this.comboBoxFilm.TabIndex = 2;
-            this.comboBoxFilm.SelectedValueChanged += new System.EventHandler(this.comboBoxFilm_SelectedValueChanged);
+            this.comboBoxFilm.SelectedValueChanged += new System.EventHandler(this.ComboBoxFilmSelectedValueChanged);
             // 
             // comboBoxDeveloper
             // 
@@ -225,7 +225,7 @@
             this.comboBoxDeveloper.Name = "comboBoxDeveloper";
             this.comboBoxDeveloper.Size = new System.Drawing.Size(261, 21);
             this.comboBoxDeveloper.TabIndex = 5;
-            this.comboBoxDeveloper.SelectedValueChanged += new System.EventHandler(this.comboBoxDeveloper_SelectedValueChanged);
+            this.comboBoxDeveloper.SelectedValueChanged += new System.EventHandler(this.ComboBoxDeveloperSelectedValueChanged);
             // 
             // radioButtonDilution1pn
             // 
@@ -238,7 +238,7 @@
             this.radioButtonDilution1pn.TabStop = true;
             this.radioButtonDilution1pn.Text = "1+";
             this.radioButtonDilution1pn.UseVisualStyleBackColor = true;
-            this.radioButtonDilution1pn.CheckedChanged += new System.EventHandler(this.radioButtonDilution1pn_CheckedChanged);
+            this.radioButtonDilution1pn.CheckedChanged += new System.EventHandler(this.RadioButtonDilution1PnCheckedChanged);
             // 
             // radioButtonDilutionEx
             // 
@@ -249,7 +249,7 @@
             this.radioButtonDilutionEx.TabIndex = 14;
             this.radioButtonDilutionEx.Text = "custom:";
             this.radioButtonDilutionEx.UseVisualStyleBackColor = true;
-            this.radioButtonDilutionEx.CheckedChanged += new System.EventHandler(this.radioButtonDilutionEx_CheckedChanged);
+            this.radioButtonDilutionEx.CheckedChanged += new System.EventHandler(this.RadioButtonDilutionExCheckedChanged);
             // 
             // textBoxDilutionEx
             // 
@@ -359,8 +359,8 @@
             this.textBoxTargetSensitivityASA.Name = "textBoxTargetSensitivityASA";
             this.textBoxTargetSensitivityASA.Size = new System.Drawing.Size(100, 20);
             this.textBoxTargetSensitivityASA.TabIndex = 8;
-            this.textBoxTargetSensitivityASA.TextChanged += new System.EventHandler(this.textBoxTargetSensitivityASA_TextChanged);
-            this.textBoxTargetSensitivityASA.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxTargetSensitivityASA_KeyPress);
+            this.textBoxTargetSensitivityASA.TextChanged += new System.EventHandler(this.TextBoxTargetSensitivityASATextChanged);
+            this.textBoxTargetSensitivityASA.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBoxTargetSensitivityASAKeyPress);
             // 
             // tagTextBox
             // 

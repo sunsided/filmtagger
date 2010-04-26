@@ -79,6 +79,51 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aperture number is in an invalid format..
+        /// </summary>
+        internal static string ErrorApertureFormatInvalid {
+            get {
+                return ResourceManager.GetString("ErrorApertureFormatInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Film speed has an invalid format..
+        /// </summary>
+        internal static string ErrorFilmSpeedInvalid {
+            get {
+                return ResourceManager.GetString("ErrorFilmSpeedInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum focal length has an invalid format..
+        /// </summary>
+        internal static string ErrorMaxFocalLengthInvalid {
+            get {
+                return ResourceManager.GetString("ErrorMaxFocalLengthInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Minimum focal length has an invalid format..
+        /// </summary>
+        internal static string ErrorMinFocalLengthInvalid {
+            get {
+                return ResourceManager.GetString("ErrorMinFocalLengthInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name must not be empty..
+        /// </summary>
+        internal static string ErrorNameMustNotBeEmpty {
+            get {
+                return ResourceManager.GetString("ErrorNameMustNotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to black/white.
         /// </summary>
         internal static string FilmColorType_BWFilm {
@@ -138,6 +183,204 @@ namespace FilmTagger.Properties {
         internal static string FilmType_Slide {
             get {
                 return ResourceManager.GetString("FilmType_Slide", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to -.
+        /// </summary>
+        internal static string LensFormPrimeDash {
+            get {
+                return ResourceManager.GetString("LensFormPrimeDash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to mm.
+        /// </summary>
+        internal static string LensFormPrimeUnit {
+            get {
+                return ResourceManager.GetString("LensFormPrimeUnit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Aperture.
+        /// </summary>
+        internal static string MessageBoxApertureTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxApertureTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Camera name.
+        /// </summary>
+        internal static string MessageBoxCameraNameTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxCameraNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Developer name.
+        /// </summary>
+        internal static string MessageBoxDeveloperNameTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxDeveloperNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Film name.
+        /// </summary>
+        internal static string MessageBoxFilmNameTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxFilmNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Film speed.
+        /// </summary>
+        internal static string MessageBoxFilmSpeedTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxFilmSpeedTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Focal length.
+        /// </summary>
+        internal static string MessageBoxFocalLengthTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxFocalLengthTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Lens name.
+        /// </summary>
+        internal static string MessageBoxLensNameTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxLensNameTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Camera.
+        /// </summary>
+        internal static string NewCameraName {
+            get {
+                return ResourceManager.GetString("NewCameraName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Developer.
+        /// </summary>
+        internal static string NewDeveloperName {
+            get {
+                return ResourceManager.GetString("NewDeveloperName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 20.
+        /// </summary>
+        internal static string NewDeveloperTemperature {
+            get {
+                return ResourceManager.GetString("NewDeveloperTemperature", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0.
+        /// </summary>
+        internal static string NewDeveloperTimeH {
+            get {
+                return ResourceManager.GetString("NewDeveloperTimeH", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 10.
+        /// </summary>
+        internal static string NewDeveloperTimeM {
+            get {
+                return ResourceManager.GetString("NewDeveloperTimeM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 0.
+        /// </summary>
+        internal static string NewDeveloperTimeS {
+            get {
+                return ResourceManager.GetString("NewDeveloperTimeS", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Film.
+        /// </summary>
+        internal static string NewFilmName {
+            get {
+                return ResourceManager.GetString("NewFilmName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 100.
+        /// </summary>
+        internal static string NewFilmSpeed {
+            get {
+                return ResourceManager.GetString("NewFilmSpeed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 5.6.
+        /// </summary>
+        internal static string NewLensMaxAperture {
+            get {
+                return ResourceManager.GetString("NewLensMaxAperture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 70.
+        /// </summary>
+        internal static string NewLensMaxFocalLength {
+            get {
+                return ResourceManager.GetString("NewLensMaxFocalLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 3.5.
+        /// </summary>
+        internal static string NewLensMinAperture {
+            get {
+                return ResourceManager.GetString("NewLensMinAperture", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 18.
+        /// </summary>
+        internal static string NewLensMinFocalLength {
+            get {
+                return ResourceManager.GetString("NewLensMinFocalLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New Lens.
+        /// </summary>
+        internal static string NewLensName {
+            get {
+                return ResourceManager.GetString("NewLensName", resourceCulture);
             }
         }
         

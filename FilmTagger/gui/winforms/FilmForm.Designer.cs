@@ -77,7 +77,7 @@
             this.textBoxFilmSpeedASA.Size = new System.Drawing.Size(59, 20);
             this.textBoxFilmSpeedASA.TabIndex = 4;
             this.textBoxFilmSpeedASA.Text = "100";
-            this.textBoxFilmSpeedASA.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.textBoxMinFocalLength_KeyPress);
+            this.textBoxFilmSpeedASA.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.TextBoxMinFocalLengthKeyPress);
             // 
             // buttonOK
             // 
@@ -88,7 +88,7 @@
             this.buttonOK.TabIndex = 15;
             this.buttonOK.Text = "&OK";
             this.buttonOK.UseVisualStyleBackColor = true;
-            this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
+            this.buttonOK.Click += new System.EventHandler(this.ButtonOkClick);
             // 
             // buttonCancel
             // 
@@ -100,7 +100,7 @@
             this.buttonCancel.TabIndex = 16;
             this.buttonCancel.Text = "&Cancel";
             this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            this.buttonCancel.Click += new System.EventHandler(this.ButtonCancelClick);
             // 
             // label2
             // 

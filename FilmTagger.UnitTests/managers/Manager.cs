@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using FilmTagger.elements;
+using FilmTagger.managers;
 using NUnit.Framework;
 
 namespace FilmTagger.UnitTests.managers

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using FilmTagger.elements.@base;
 
-namespace FilmTagger
+namespace FilmTagger.managers
 {
     /// <summary>
     /// Managemenent class

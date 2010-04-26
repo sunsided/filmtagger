@@ -2,6 +2,7 @@
 using System.Globalization;
 using System.Windows.Forms;
 using FilmTagger.elements;
+using FilmTagger.Properties;
 
 namespace FilmTagger.gui.winforms
 {
@@ -52,12 +53,12 @@ namespace FilmTagger.gui.winforms
             {
                 checkBoxNameAsTag.Checked = false;
                 checkBoxPrimeLens.Checked = false;
-                textBoxMinFocalLength.Text = "18";
-                textBoxMaxFocalLength.Text = "70";
-                textBoxMinMaxAperture.Text = "3.5";
-                textBoxMaxMaxAperture.Text = "5.6";
+                textBoxMinFocalLength.Text = Resources.NewLensMinFocalLength;
+                textBoxMaxFocalLength.Text = Resources.NewLensMaxFocalLength;
+                textBoxMinMaxAperture.Text = Resources.NewLensMinAperture;
+                textBoxMaxMaxAperture.Text = Resources.NewLensMaxAperture;
 
-                textBoxLensName.Text = "New Lens";
+                textBoxLensName.Text = Resources.NewLensName;
                 textBoxLensName.Focus();
                 textBoxLensName.SelectAll();
 
@@ -71,16 +72,13 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private Lens ComposeLensDefinitionFromGUI()
         {
-            int minFocalLength, maxFocalLength = 0;
-            float maxAperture, minAperture = 0;
-
             string lensName = textBoxLensName.Text.Trim();
             bool isPrime = checkBoxPrimeLens.Checked;
 
             // Check name
             if(String.IsNullOrEmpty(lensName))
             {
-                if (MessageBox.Show(this, "Name must not be empty.", "Lens name", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if (MessageBox.Show(this, Resources.ErrorNameMustNotBeEmpty, Resources.MessageBoxLensNameTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxLensName.Focus();
                     textBoxLensName.SelectAll();
@@ -89,10 +87,10 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse minimum focal length
-            minFocalLength = textBoxMinFocalLength.GetAsInt32();
+            int minFocalLength = textBoxMinFocalLength.GetAsInt32();
             if (minFocalLength == 0)
             {
-                if( MessageBox.Show(this, "Minimum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if( MessageBox.Show(this, Resources.ErrorMinFocalLengthInvalid, Resources.MessageBoxFocalLengthTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxMinFocalLength.Focus();
                     textBoxMinFocalLength.SelectAll();
@@ -101,10 +99,10 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse maximum focal length
-            maxFocalLength = textBoxMaxFocalLength.GetAsInt32();
+            int maxFocalLength = textBoxMaxFocalLength.GetAsInt32();
             if (!isPrime && maxFocalLength == 0)
             {
-                if (MessageBox.Show(this, "Maximum focal length has an invalid format.", "Focal length", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if (MessageBox.Show(this, Resources.ErrorMaxFocalLengthInvalid, Resources.MessageBoxFocalLengthTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxMaxFocalLength.Focus();
                     textBoxMaxFocalLength.SelectAll();
@@ -113,10 +111,10 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse smallest aperture value
-            maxAperture = textBoxMinMaxAperture.GetAsFloat();
+            float maxAperture = textBoxMinMaxAperture.GetAsFloat();
             if (maxAperture == 0.0F)
             {
-                if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if (MessageBox.Show(this, Resources.ErrorApertureFormatInvalid, Resources.MessageBoxApertureTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxMinMaxAperture.Focus();
                     textBoxMinMaxAperture.SelectAll();
@@ -125,10 +123,10 @@ namespace FilmTagger.gui.winforms
             }
 
             // Parse largest aperture value
-            minAperture = textBoxMaxMaxAperture.GetAsFloat();
+            float minAperture = textBoxMaxMaxAperture.GetAsFloat();
             if (!isPrime && minAperture == 0.0F)
             {
-                if (MessageBox.Show(this, "Aperture number is in an invalid format.", "Aperture", MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
+                if (MessageBox.Show(this, Resources.ErrorApertureFormatInvalid, Resources.MessageBoxApertureTitle, MessageBoxButtons.OKCancel, MessageBoxIcon.Error) == DialogResult.OK)
                 {
                     textBoxMaxMaxAperture.Focus();
                     textBoxMaxMaxAperture.SelectAll();
@@ -175,11 +173,11 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void checkBoxPrimeLens_CheckedChanged(object sender, EventArgs e)
+        private void CheckBoxPrimeLensCheckedChanged(object sender, EventArgs e)
         {
             if(checkBoxPrimeLens.Checked)
             {
-                labelFocalLengthDash.Text = "mm";
+                labelFocalLengthDash.Text = Resources.LensFormPrimeUnit;
                 textBoxMaxFocalLength.Visible = false;
                 labelFocalLengthUnit.Visible = false;
                 textBoxMaxMaxAperture.Visible = false;
@@ -187,7 +185,7 @@ namespace FilmTagger.gui.winforms
             }
             else
             {
-                labelFocalLengthDash.Text = "-";
+                labelFocalLengthDash.Text = Resources.LensFormPrimeDash;
                 textBoxMaxFocalLength.Visible = true;
                 labelFocalLengthUnit.Visible = true;
                 textBoxMaxMaxAperture.Visible = true;
@@ -200,7 +198,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonOK_Click(object sender, EventArgs e)
+        private void ButtonOkClick(object sender, EventArgs e)
         {
             Lens lens = ComposeLensDefinitionFromGUI();
             if (lens != null)
@@ -217,7 +215,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-        private void buttonCancel_Click(object sender, EventArgs e)
+        private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box
             Close();
@@ -228,7 +226,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
-        private void textBoxMinMaxAperture_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBoxMinMaxApertureKeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == ',') e.KeyChar = '.';
         }
@@ -238,7 +236,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
-        private void textBoxMaxMaxAperture_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBoxMaxMaxApertureKeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == ',') e.KeyChar = '.';
         }
@@ -248,7 +246,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
-        private void textBoxMinFocalLength_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBoxMinFocalLengthKeyPress(object sender, KeyPressEventArgs e)
         {
             if(e.KeyChar == '.' || e.KeyChar == ',') e.Handled = true;
         }
@@ -258,7 +256,7 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         /// <param name="sender">The source of the event.</param>
         /// <param name="e">The <see cref="System.Windows.Forms.KeyPressEventArgs"/> instance containing the event data.</param>
-        private void textBoxMaxFocalLength_KeyPress(object sender, KeyPressEventArgs e)
+        private void TextBoxMaxFocalLengthKeyPress(object sender, KeyPressEventArgs e)
         {
             if (e.KeyChar == '.' || e.KeyChar == ',') e.Handled = true;
         }
