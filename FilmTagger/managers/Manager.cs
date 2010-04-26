@@ -16,11 +16,24 @@ namespace FilmTagger.managers
         private readonly List<T> _list = new List<T>();
 
         /// <summary>
+        /// The lock object
+        /// </summary>
+        private readonly object _lockObject = new object();
+
+        /// <summary>
+        /// The lock item.
+        /// </summary>
+        public object SyncRoot
+        {
+            get { return _lockObject; }
+        }
+
+        /// <summary>
         /// Clears the list
         /// </summary>
         public void Clear()
         {
-            lock(_list)
+            lock (_lockObject)
             {
                 for (int i = 0; i < _list.Count; ++i )
                 {
@@ -45,7 +58,7 @@ namespace FilmTagger.managers
         /// <returns></returns>
         public bool Add(T element)
         {
-            lock (_list)
+            lock (_lockObject)
             {
                 if (_list.Contains(element)) return false;
                 _list.Add(element);
@@ -61,7 +74,7 @@ namespace FilmTagger.managers
         /// <returns></returns>
         public bool Remove(T element)
         {
-            lock (_list)
+            lock (_lockObject)
             {
                 if (!_list.Contains(element)) return false;
                 _list.Remove(element);
@@ -76,7 +89,7 @@ namespace FilmTagger.managers
         /// <returns></returns>
         public T[] GetElements()
         {
-            lock(_list)
+            lock (_lockObject)
             {
                 _list.Sort();
                 return _list.ToArray();
@@ -89,7 +102,7 @@ namespace FilmTagger.managers
         /// <returns></returns>
         public T GetElementByIndex(int index)
         {
-            lock (_list)
+            lock (_lockObject)
             {
                 if(index >= _list.Count) return null;
                 _list.Sort();
@@ -108,7 +121,7 @@ namespace FilmTagger.managers
             Type namedType = typeof(NamedElementWithId);
             if (!namedType.IsAssignableFrom(typeof(T))) throw new InvalidOperationException("This method is not allowed in the current manager.");
 #endif
-            lock (_list)
+            lock (_lockObject)
             {
                 for (int i = 0; i < _list.Count; ++i)
                 {

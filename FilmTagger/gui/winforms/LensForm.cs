@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.Windows.Forms;
 using FilmTagger.elements;
+using FilmTagger.elements.@base;
 using FilmTagger.Properties;
 
 namespace FilmTagger.gui.winforms
@@ -204,6 +206,11 @@ namespace FilmTagger.gui.winforms
             if (lens != null)
             {
                 // TODO: Check if there already is a lens with that name and prepend a number
+                if (Lens.Manager.NameExists(lens.Name))
+                {
+                    string newName = NamedElementWithId.SuggestNewName(Lens.Manager, lens.Name);
+                    Debugger.Break();
+                }
 
                 Lens = lens;
                 Close();
@@ -217,7 +224,7 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void ButtonCancelClick(object sender, EventArgs e)
         {
-            // TODO: Add message box
+            // TODO: Add message box (cancel after changing values)
             Close();
         }
 

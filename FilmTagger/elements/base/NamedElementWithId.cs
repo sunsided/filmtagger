@@ -1,6 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Text.RegularExpressions;
 using FilmTagger.elements.commandline;
+using FilmTagger.managers;
 using FilmTagger.Properties;
 
 namespace FilmTagger.elements.@base
@@ -124,6 +128,69 @@ namespace FilmTagger.elements.@base
         {
             if (name == null) throw new ArgumentNullException("name");
             return Name.CompareTo(name);
+        }
+
+        /// <summary>
+        /// Regex to test if a name has a running number in it
+        /// </summary>
+        private static readonly Regex NameIsNumberedRegex = new Regex(Resources.NameSuggestionRegex, RegexOptions.Singleline | RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture);
+
+        /// <summary>
+        /// Suggesest a new name for the case that a name already exists.
+        /// </summary>
+        /// <remarks>
+        /// This function performs no tests if the name really exists, it simply suggests a new one.
+        /// This means that you have to run the test/suggest procedure until you find a name that is not taken.
+        /// </remarks>
+        /// <param name="oldName">The old name</param>
+        /// <returns>The new name</returns>
+        internal static string SuggestNewName(string oldName)
+        {
+            // Case 1:  New Camera
+            //          New Camera (2)
+            //
+            // Case 2:  New Camera (2)
+            //          New Camera (3)
+
+            // Test if the name already has a number
+            Match match = NameIsNumberedRegex.Match(oldName);
+            if(match.Success)
+            {
+                // yes it has. (Case 2)
+                int number = Int32.Parse(match.Groups["number"].Value, CultureInfo.InvariantCulture);
+                return String.Format(Resources.NameSuggestionScheme, match.Groups["name"], (number + 1));
+            }
+            
+            // no it has not. (Case 1)
+            return String.Format(Resources.NameSuggestionScheme, oldName, 2);
+        }
+
+        /// <summary>
+        /// Suggests a new name
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="manager"></param>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public static string SuggestNewName<T>(Manager<T> manager, string name) where T: NamedElementWithId
+        {
+            lock (manager.SyncRoot)
+            {
+                Trace.WriteLine("Trying to generate a new name for element '" + name + "' ...");
+                try
+                {
+                    if (!manager.NameExists(name)) return name;
+                    do
+                    {
+                        string newName = SuggestNewName(name);
+                        if (!manager.NameExists(newName)) return newName;
+                    } while (true);
+                }
+                finally
+                {
+                    Trace.WriteLine("Leaving name suggestion loop.");
+                }
+            }
         }
     }
 }

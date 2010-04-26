@@ -4,13 +4,13 @@ using FilmTagger.elements;
 using FilmTagger.managers;
 using NUnit.Framework;
 
-namespace FilmTagger.UnitTests.managers
+namespace FilmTagger.UnitTests
 {
     /// <summary>
     /// Tests the methods of <see cref="Manager{T}"/> and <see cref="InternalIdManager"/>
     /// </summary>
     [TestFixture]
-    public class Manager
+    public class ManagerTests
     {
         /// <summary>
         /// Tests if the <see cref="Manager{T}.Add"/> and <see cref="Manager{T}.Remove"/> methods work

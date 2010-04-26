@@ -259,13 +259,20 @@
   <data name="MessageBoxFilmNameTitle" xml:space="preserve">
     <value>Film name</value>
   </data>
-	<data name="ExceptionNameMustNotBeEmpty">
-		<value xml:space="preserve">Name must not be empty</value>
-	</data>
-	<data name="ExceptionElementReferenceMustNotBeNull">
-		<value xml:space="preserve">Element reference must not be null</value>
-	</data>
-	<data name="ExceptionIdMustNotBeZero">
-		<value xml:space="preserve">ID must not be zero.</value>
-	</data>
+  <data name="ExceptionNameMustNotBeEmpty" xml:space="preserve">
+    <value>Name must not be empty</value>
+  </data>
+  <data name="ExceptionElementReferenceMustNotBeNull" xml:space="preserve">
+    <value>Element reference must not be null</value>
+  </data>
+  <data name="ExceptionIdMustNotBeZero" xml:space="preserve">
+    <value>ID must not be zero.</value>
+  </data>
+  <data name="NameSuggestionRegex" xml:space="preserve">
+    <value>(?&lt;name&gt;\\.+) \\((?&lt;number&gt;\\d+)\\)</value>
+  </data>
+  <data name="NameSuggestionScheme" xml:space="preserve">
+    <value>{0} ({1})</value>
+    <comment>{0} is the name, {1} is the number</comment>
+  </data>
 </root>

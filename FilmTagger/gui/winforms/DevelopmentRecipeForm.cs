@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Windows.Forms;
 using FilmTagger.elements;
+using FilmTagger.elements.@base;
 using FilmTagger.elements.enums;
 using FilmTagger.Properties;
 
@@ -270,8 +271,6 @@ namespace FilmTagger.gui.winforms
             DevelopmentRecipe instance = ComposeDefinitionFromGUI();
             if (instance != null)
             {
-                // TODO: Check if there already is a developer with that name and prepend a number
-
                 Recipe = instance;
                 Close();
             }
@@ -284,7 +283,7 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void ButtonCancelClick(object sender, EventArgs e)
         {
-            // TODO: Add message box
+            // TODO: Add message box (cancel after changing values)
             Close();
         }
 

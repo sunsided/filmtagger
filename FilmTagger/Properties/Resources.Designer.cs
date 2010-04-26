@@ -295,6 +295,24 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to (?&lt;name&gt;\\.+) \\((?&lt;number&gt;\\d+)\\).
+        /// </summary>
+        internal static string NameSuggestionRegex {
+            get {
+                return ResourceManager.GetString("NameSuggestionRegex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} ({1}).
+        /// </summary>
+        internal static string NameSuggestionScheme {
+            get {
+                return ResourceManager.GetString("NameSuggestionScheme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to New Camera.
         /// </summary>
         internal static string NewCameraName {
