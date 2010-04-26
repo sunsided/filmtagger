@@ -396,7 +396,7 @@ namespace FilmTagger.elements
             Dilution = other.Dilution;
             DilutionEx = other.DilutionEx;
             TargetSensitivityASA = other.TargetSensitivityASA;
-            other.Temperature = other.Temperature;
+            Temperature = other.Temperature;
             TemperatureUnit = other.TemperatureUnit;
         }
     }
