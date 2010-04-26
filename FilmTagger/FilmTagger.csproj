@@ -63,6 +63,18 @@
     <Compile Include="elements\base\IAssignValues.cs" />
     <Compile Include="elements\commandline\CommandLineParameter.cs" />
     <Compile Include="elements\Camera.cs" />
+    <Compile Include="gui\winforms\CameraManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\DeveloperManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\DevelopmentRecipeManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\LensManagementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="gui\winforms\FilmManagementForm.cs">
       <SubType>Form</SubType>
     </Compile>

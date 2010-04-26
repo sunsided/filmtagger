@@ -34,7 +34,6 @@
             this.buttonRemove = new System.Windows.Forms.Button();
             this.buttonAdd = new System.Windows.Forms.Button();
             this.buttonClose = new System.Windows.Forms.Button();
-            this.buttonCancel = new System.Windows.Forms.Button();
             this.buttonEdit = new System.Windows.Forms.Button();
             this.toolTipProvider = new System.Windows.Forms.ToolTip(this.components);
             this.SuspendLayout();
@@ -70,6 +69,7 @@
             this.buttonRemove.Size = new System.Drawing.Size(65, 23);
             this.buttonRemove.TabIndex = 2;
             this.buttonRemove.Text = "&remove";
+            this.toolTipProvider.SetToolTip(this.buttonRemove, "Remove an element");
             this.buttonRemove.UseVisualStyleBackColor = true;
             this.buttonRemove.Click += new System.EventHandler(this.ButtonRemoveClick);
             // 
@@ -81,6 +81,7 @@
             this.buttonAdd.Size = new System.Drawing.Size(65, 23);
             this.buttonAdd.TabIndex = 3;
             this.buttonAdd.Text = "&add";
+            this.toolTipProvider.SetToolTip(this.buttonAdd, "Add a new element");
             this.buttonAdd.UseVisualStyleBackColor = true;
             this.buttonAdd.Click += new System.EventHandler(this.ButtonAddClick);
             // 
@@ -93,22 +94,9 @@
             this.buttonClose.Size = new System.Drawing.Size(75, 23);
             this.buttonClose.TabIndex = 4;
             this.buttonClose.Text = "&OK";
-            this.toolTipProvider.SetToolTip(this.buttonClose, "Closes the window and applies changes");
+            this.toolTipProvider.SetToolTip(this.buttonClose, "Closes the window");
             this.buttonClose.UseVisualStyleBackColor = true;
             this.buttonClose.Click += new System.EventHandler(this.ButtonCloseClick);
-            // 
-            // buttonCancel
-            // 
-            this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonCancel.Location = new System.Drawing.Point(241, 235);
-            this.buttonCancel.Name = "buttonCancel";
-            this.buttonCancel.Size = new System.Drawing.Size(65, 23);
-            this.buttonCancel.TabIndex = 5;
-            this.buttonCancel.Text = "&cancel";
-            this.toolTipProvider.SetToolTip(this.buttonCancel, "Closes the window and discards changes");
-            this.buttonCancel.UseVisualStyleBackColor = true;
-            this.buttonCancel.Click += new System.EventHandler(this.ButtonCancelClick);
             // 
             // buttonEdit
             // 
@@ -119,17 +107,18 @@
             this.buttonEdit.Size = new System.Drawing.Size(65, 23);
             this.buttonEdit.TabIndex = 6;
             this.buttonEdit.Text = "&edit";
+            this.toolTipProvider.SetToolTip(this.buttonEdit, "Edit an element");
             this.buttonEdit.UseVisualStyleBackColor = true;
             this.buttonEdit.Click += new System.EventHandler(this.ButtonEditClick);
             // 
             // ManageElementForm
             // 
+            this.AcceptButton = this.buttonClose;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.buttonClose;
             this.ClientSize = new System.Drawing.Size(399, 286);
             this.Controls.Add(this.buttonEdit);
-            this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonClose);
             this.Controls.Add(this.buttonAdd);
             this.Controls.Add(this.buttonRemove);
@@ -149,7 +138,6 @@
         private System.Windows.Forms.Button buttonRemove;
         private System.Windows.Forms.Button buttonAdd;
         private System.Windows.Forms.Button buttonClose;
-        private System.Windows.Forms.Button buttonCancel;
         private System.Windows.Forms.Button buttonEdit;
         private System.Windows.Forms.ToolTip toolTipProvider;
     }

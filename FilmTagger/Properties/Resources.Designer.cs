@@ -151,6 +151,24 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Expected Celsius range: {0}..{1}.
+        /// </summary>
+        internal static string ExceptionExpectedCelsiusRange {
+            get {
+                return ResourceManager.GetString("ExceptionExpectedCelsiusRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expected Fahrenheit range: {0}..{1}.
+        /// </summary>
+        internal static string ExceptionExpectedFahrenheitRange {
+            get {
+                return ResourceManager.GetString("ExceptionExpectedFahrenheitRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Focal length value must be larger than zero..
         /// </summary>
         internal static string ExceptionFocalLengthTooSmall {
@@ -268,6 +286,42 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Here you can add, edit or remove cameras..
+        /// </summary>
+        internal static string ManageCamerasDescription {
+            get {
+                return ResourceManager.GetString("ManageCamerasDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage cameras.
+        /// </summary>
+        internal static string ManageCamerasTitle {
+            get {
+                return ResourceManager.GetString("ManageCamerasTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here you can add, edit or remove developers..
+        /// </summary>
+        internal static string ManageDevelopersDescription {
+            get {
+                return ResourceManager.GetString("ManageDevelopersDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage developers.
+        /// </summary>
+        internal static string ManageDevelopersTitle {
+            get {
+                return ResourceManager.GetString("ManageDevelopersTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Here you can add, edit or remove films..
         /// </summary>
         internal static string ManageFilmsDescription {
@@ -282,6 +336,42 @@ namespace FilmTagger.Properties {
         internal static string ManageFilmsTitle {
             get {
                 return ResourceManager.GetString("ManageFilmsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here you can add, edit or remove lenses..
+        /// </summary>
+        internal static string ManageLensesDescription {
+            get {
+                return ResourceManager.GetString("ManageLensesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage lenses.
+        /// </summary>
+        internal static string ManageLensesTitle {
+            get {
+                return ResourceManager.GetString("ManageLensesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Here you can add, edit or remove development recipes..
+        /// </summary>
+        internal static string ManageRecipesDescription {
+            get {
+                return ResourceManager.GetString("ManageRecipesDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage recipes.
+        /// </summary>
+        internal static string ManageRecipesTitle {
+            get {
+                return ResourceManager.GetString("ManageRecipesTitle", resourceCulture);
             }
         }
         

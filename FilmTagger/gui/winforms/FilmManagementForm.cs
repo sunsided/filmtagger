@@ -14,7 +14,6 @@ namespace FilmTagger.gui.winforms
         /// <summary>
         /// Adds the items to list box.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
         protected override Manager<Film> GetManager()
         {
             return Film.Manager;
@@ -25,7 +24,9 @@ namespace FilmTagger.gui.winforms
         /// </summary>
         protected override void SetTexts()
         {
-            SetTexts(Resources.ManageFilmsTitle, Resources.ManageFilmsDescription);
+            string title = Resources.ManageFilmsTitle;
+            string description = Resources.ManageFilmsDescription;
+            SetTexts(title, description);
         }
 
         /// <summary>

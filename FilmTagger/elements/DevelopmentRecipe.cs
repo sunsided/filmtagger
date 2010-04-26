@@ -6,6 +6,7 @@ using FilmTagger.elements.@base;
 using FilmTagger.elements.commandline;
 using FilmTagger.elements.enums;
 using FilmTagger.managers;
+using FilmTagger.Properties;
 
 namespace FilmTagger.elements
 {
@@ -202,8 +203,8 @@ namespace FilmTagger.elements
         /// <param name="unit">The unit</param>
         public void SetTemperature(float value, TemperatureUnit unit)
         {
-            if (unit == TemperatureUnit.Celsius && (value < 0 || value > 100)) throw new ArgumentOutOfRangeException("value", value, "Expected Celsius range: 0..100");
-            if (unit == TemperatureUnit.Fahrenheit && (value < 32 || value > 212)) throw new ArgumentOutOfRangeException("value", value, "Expected Fahrenheit range: 32..212");
+            if (unit == TemperatureUnit.Celsius && (value < 0 || value > 100)) throw new ArgumentOutOfRangeException("value", value, String.Format(Resources.ExceptionExpectedCelsiusRange, 0, 100));
+            if (unit == TemperatureUnit.Fahrenheit && (value < 32 || value > 212)) throw new ArgumentOutOfRangeException("value", value, String.Format(Resources.ExceptionExpectedFahrenheitRange, 32, 212));
             Temperature = value;
             TemperatureUnit = unit;
         }
