@@ -93,6 +93,18 @@ namespace FilmTagger.elements.@base
         /// <summary>
         /// Compares the name of this element with the name of another element
         /// </summary>
+        /// <param name="name">The element.</param>
+        /// <exception cref="ArgumentException">Thrown if the <paramref name="name"/> was null</exception>
+        /// <returns></returns>
+        public bool NameEquals(string name)
+        {
+            if (name == null) throw new ArgumentNullException("name");
+            return Name.Equals(name);
+        }
+
+        /// <summary>
+        /// Compares the name of this element with the name of another element
+        /// </summary>
         /// <param name="element">The element.</param>
         /// <exception cref="ArgumentException">Thrown if the <paramref name="element"/> was null</exception>
         /// <returns></returns>
@@ -100,6 +112,18 @@ namespace FilmTagger.elements.@base
         {
             if (element == null) throw new ArgumentNullException("element");
             return Name.CompareTo(element.Name);
+        }
+
+        /// <summary>
+        /// Compares the name of this element with the name of another element
+        /// </summary>
+        /// <param name="name">The name.</param>
+        /// <exception cref="ArgumentException">Thrown if the <paramref name="name"/> was null</exception>
+        /// <returns></returns>
+        public int CompareToName(string name)
+        {
+            if (name == null) throw new ArgumentNullException("name");
+            return Name.CompareTo(name);
         }
     }
 }

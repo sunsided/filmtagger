@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using FilmTagger.elements.@base;
 
 namespace FilmTagger.managers
@@ -94,6 +95,29 @@ namespace FilmTagger.managers
                 _list.Sort();
                 return _list[index];
             }
+        }
+
+        /// <summary>
+        /// Checks if the given name exists in the current manager
+        /// </summary>
+        /// <param name="name"></param>
+        /// <returns></returns>
+        public bool NameExists(string name)
+        {
+#if DEBUG
+            Type namedType = typeof(NamedElementWithId);
+            if (!namedType.IsAssignableFrom(typeof(T))) throw new InvalidOperationException("This method is not allowed in the current manager.");
+#endif
+            lock (_list)
+            {
+                for (int i = 0; i < _list.Count; ++i)
+                {
+                    NamedElementWithId element = _list[i] as NamedElementWithId;
+                    if (element == null) continue;
+                    if (element.NameEquals(name)) return true;
+                }
+            }
+            return false;
         }
     }
 }

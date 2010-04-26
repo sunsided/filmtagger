@@ -158,5 +158,24 @@ namespace FilmTagger.UnitTests.managers
             InternalIdManager.FreeId(camera);
             Assert.AreEqual(true, elementUnregistered);
         }
+
+        /// <summary>
+        /// Tests the name functions
+        /// </summary>
+        [Test]
+        public void TestNameEquals()
+        {
+            const string name = "Test Camera #1";
+            Camera camera = new Camera(name);
+
+            Manager<Camera> manager = new Manager<Camera>();
+            Assert.IsFalse(manager.NameExists(name), "Test if name exists before adding an element");
+
+            manager.Add(camera);
+            Assert.IsTrue(manager.NameExists(name), "Test if name exists after adding an element");
+
+            manager.Remove(camera);
+            Assert.IsFalse(manager.NameExists(name), "Test if name exists after removing an element");
+        }
     }
 }
