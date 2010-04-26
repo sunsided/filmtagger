@@ -136,11 +136,11 @@ namespace FilmTagger.io.xml
         public void WriteToXml(XmlWriter writer)
         {
             writer.WriteStartDocument();
-            writer.WriteDocType(XmlTag, "FilmTagger/1.0", Resources.XmlDoctypeUrl, null);
+            writer.WriteDocType(XmlTag, "urn:FilmTagger:1.0", Resources.XmlDoctypeUrl, null);
 
-            writer.WriteStartElement(XmlTag, "FilmTagger/1.0");
+            writer.WriteStartElement(XmlTag, "urn:FilmTagger:1.0");
             writer.WriteAttributeString("xmlns", "xsi", null, "http://www.w3.org/2001/XMLSchema-instance");
-            writer.WriteAttributeString("xsi", "schemaLocation", null, "FilmTagger/1.0 " + Resources.XmlSchemaUrl);
+            writer.WriteAttributeString("xsi", "schemaLocation", null, "urn:FilmTagger:1.0 " + Resources.XmlSchemaUrl);
             writer.WriteAttributeString("version", "1.0");
             writer.WriteAttributeString("lastSaveDate", DateTime.UtcNow.ToString("s"));
 

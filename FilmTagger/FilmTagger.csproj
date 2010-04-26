@@ -62,6 +62,12 @@
   <ItemGroup>
     <Compile Include="elements\commandline\CommandLineParameter.cs" />
     <Compile Include="elements\Camera.cs" />
+    <Compile Include="gui\winforms\ManageElementForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="gui\winforms\ManageElementForm.Designer.cs">
+      <DependentUpon>ManageElementForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="io\xml\XmlIo.cs" />
     <Compile Include="managers\FilmTypeManagement.cs" />
     <Compile Include="gui\winforms\CameraForm.cs">
@@ -154,6 +160,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="gui\winforms\MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="gui\winforms\ManageElementForm.resx">
+      <DependentUpon>ManageElementForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
