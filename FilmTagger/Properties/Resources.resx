@@ -293,4 +293,11 @@
   <data name="ExceptionFocalLengthTooSmall" xml:space="preserve">
     <value>Focal length value must be larger than zero.</value>
   </data>
+  <data name="MessageBoxReallyRemoveElement" xml:space="preserve">
+    <value>Do you really want to remove the element?
+{0}</value>
+  </data>
+  <data name="MessageBoxRemoveElementTitle" xml:space="preserve">
+    <value>Remove element</value>
+  </data>
 </root>

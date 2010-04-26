@@ -28,7 +28,14 @@ namespace FilmTagger.gui.winforms
             : this()
         {
             Camera = camera;
+            EditMode = true;
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the form is in edit mode
+        /// </summary>
+        /// <value><c>true</c> if the form is in edit mode; otherwise, <c>false</c>.</value>
+        public bool EditMode { get; private set; }
 
         /// <summary>
         /// Sets the camera definition.
@@ -112,13 +119,14 @@ namespace FilmTagger.gui.winforms
             if (camera != null)
             {
                 // TODO: Check if there already is a camera with that name and prepend a number
-                if (Camera.Manager.NameExists(camera.Name))
+                if (!EditMode && Camera.Manager.NameExists(camera.Name))
                 {
                     string newName = NamedElementWithId.SuggestNewName(Camera.Manager, camera.Name);
                     Debugger.Break();
                 }
 
                 Camera = camera;
+                DialogResult = DialogResult.OK;
                 Close();
             }
         }
@@ -131,6 +139,7 @@ namespace FilmTagger.gui.winforms
         private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box (cancel after changing values)
+            DialogResult = DialogResult.Cancel;
             Close();
         }
     }

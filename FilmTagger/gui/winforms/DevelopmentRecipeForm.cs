@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Windows.Forms;
 using FilmTagger.elements;
-using FilmTagger.elements.@base;
 using FilmTagger.elements.enums;
 using FilmTagger.Properties;
 
@@ -34,7 +33,14 @@ namespace FilmTagger.gui.winforms
             : this()
         {
             Recipe = recipe;
+            EditMode = true;
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the form is in edit mode
+        /// </summary>
+        /// <value><c>true</c> if the form is in edit mode; otherwise, <c>false</c>.</value>
+        public bool EditMode { get; private set; }
 
         /// <summary>
         /// Fills the combo boxes.
@@ -272,6 +278,8 @@ namespace FilmTagger.gui.winforms
             if (instance != null)
             {
                 Recipe = instance;
+
+                DialogResult = DialogResult.OK;
                 Close();
             }
         }
@@ -284,6 +292,7 @@ namespace FilmTagger.gui.winforms
         private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box (cancel after changing values)
+            DialogResult = DialogResult.Cancel;
             Close();
         }
 

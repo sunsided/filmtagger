@@ -349,6 +349,25 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Do you really want to remove the element?
+        ///{0}.
+        /// </summary>
+        internal static string MessageBoxReallyRemoveElement {
+            get {
+                return ResourceManager.GetString("MessageBoxReallyRemoveElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove element.
+        /// </summary>
+        internal static string MessageBoxRemoveElementTitle {
+            get {
+                return ResourceManager.GetString("MessageBoxRemoveElementTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to (?&lt;name&gt;.+) \((?&lt;number&gt;\d+)\).
         /// </summary>
         internal static string NameSuggestionRegex {

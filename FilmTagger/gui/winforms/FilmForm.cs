@@ -34,7 +34,14 @@ namespace FilmTagger.gui.winforms
             : this()
         {
             Film = film;
+            EditMode = true;
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the form is in edit mode
+        /// </summary>
+        /// <value><c>true</c> if the form is in edit mode; otherwise, <c>false</c>.</value>
+        public bool EditMode { get; private set; }
 
         /// <summary>
         /// Sets the film type drop down box items.
@@ -191,13 +198,15 @@ namespace FilmTagger.gui.winforms
             if (film != null)
             {
                 // TODO: Check if there already is a lens with that name and prepend a number
-                if(Film.Manager.NameExists(film.Name))
+                if (!EditMode && Film.Manager.NameExists(film.Name))
                 {
+                    // TODO: Show a message box!
                     string newName = NamedElementWithId.SuggestNewName(Film.Manager, film.Name);
                     Debugger.Break();
                 }
 
                 Film = film;
+                DialogResult = DialogResult.OK;
                 Close();
             }
         }
@@ -210,6 +219,7 @@ namespace FilmTagger.gui.winforms
         private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box (cancel after changing values)
+            DialogResult = DialogResult.Cancel;
             Close();
         }
 

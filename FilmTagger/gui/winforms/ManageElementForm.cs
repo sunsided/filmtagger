@@ -26,7 +26,7 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">An <see cref="T:System.EventArgs"/> that contains the event data.</param>
         protected override void OnLoad(EventArgs e)
         {
-            AddItemsToListBox(GetManager());
+            AddItemsToListBox();
             SetTexts();
             base.OnLoad(e);
         }
@@ -42,9 +42,11 @@ namespace FilmTagger.gui.winforms
         /// Adds the items to list box.
         /// </summary>
         /// <typeparam name="T"></typeparam>
-        protected void AddItemsToListBox(Manager<T> manager)
+        protected void AddItemsToListBox()
         {
-            if (manager == null) throw new ArgumentNullException("manager");
+            Manager<T> manager = GetManager();
+            if (manager == null) throw new InvalidOperationException("Manager instance must not be null");
+
             T[] elements = manager.GetElements();
 
             listBoxElement.Items.Clear();
@@ -83,9 +85,12 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void ButtonAddClick(object sender, EventArgs e)
         {
-            if(DialogResult.OK == OnAddRequested())
+            T element;
+            if(OnAddRequested(out element))
             {
-                throw new NotImplementedException();
+                Trace.Assert(element != null, "Element is null.");
+                AddItemsToListBox();
+                SelectItemInListBox(element);
             }
         }
 
@@ -96,12 +101,12 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void ButtonRemoveClick(object sender, EventArgs e)
         {
-            ListBoxItem<T> item = ((ListBox)sender).SelectedItem as ListBoxItem<T>;
+            ListBoxItem<T> item = listBoxElement.SelectedItem as ListBoxItem<T>;
             if(item == null) throw new InvalidOperationException("The item in the list box could not be cast to a ListBoxItem<T>");
 
-            if (DialogResult.OK == OnRemoveRequested(item.Element))
+            if (OnRemoveRequested(item.Element))
             {
-                throw new NotImplementedException();
+                listBoxElement.Items.Remove(listBoxElement.SelectedItem);
             }
         }
 
@@ -112,12 +117,28 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void ButtonEditClick(object sender, EventArgs e)
         {
-            ListBoxItem<T> item = ((ListBox)sender).SelectedItem as ListBoxItem<T>;
+            ListBoxItem<T> item = listBoxElement.SelectedItem as ListBoxItem<T>;
             if (item == null) throw new InvalidOperationException("The item in the list box could not be cast to a ListBoxItem<T>");
 
-            if (DialogResult.OK == OnEditRequested(item.Element))
+            if (OnEditRequested(item.Element))
             {
-                throw new NotImplementedException();
+                AddItemsToListBox();
+                SelectItemInListBox(item.Element);
+            }
+        }
+
+        /// <summary>
+        /// Selects the item in list box.
+        /// </summary>
+        /// <param name="element">The element.</param>
+        private void SelectItemInListBox(T element)
+        {
+            if (element == null) throw new ArgumentNullException("element");
+            foreach (object currentItem in listBoxElement.Items)
+            {
+                if (!currentItem.Equals(element)) continue;
+                listBoxElement.SelectedItem = currentItem;
+                break;
             }
         }
 
@@ -157,20 +178,21 @@ namespace FilmTagger.gui.winforms
         /// <summary>
         /// Called when a new element should be added.
         /// </summary>
-        /// <returns>The result of the operation</returns>
-        protected abstract DialogResult OnAddRequested();
+        /// <param name="createdItem">The created item</param>
+        /// <returns><c>true</c> if the collection was changed, <c>false</c> otherwise</returns>
+        protected abstract bool OnAddRequested(out T createdItem);
 
         /// <summary>
         /// Called when an existing element should be removed.
         /// </summary>
-        /// <returns>The result of the operation</returns>
-        protected abstract DialogResult OnRemoveRequested(T element);
+        /// <returns><c>true</c> if the collection was changed, <c>false</c> otherwise</returns>
+        protected abstract bool OnRemoveRequested(T element);
 
         /// <summary>
         /// Called when an existing element should be edited.
         /// </summary>
-        /// <returns>The result of the operation</returns>
-        protected abstract DialogResult OnEditRequested(T element);
+        /// <returns><c>true</c> if the collection was changed, <c>false</c> otherwise</returns>
+        protected abstract bool OnEditRequested(T element);
 
         /// <summary>
         /// Handles the SelectedIndexChanged event of the listBoxElement control.

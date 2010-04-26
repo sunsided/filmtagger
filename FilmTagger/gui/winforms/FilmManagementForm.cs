@@ -31,29 +31,50 @@ namespace FilmTagger.gui.winforms
         /// <summary>
         /// Called when a new element should be added.
         /// </summary>
-        /// <returns>The result of the operation</returns>
-        protected override DialogResult OnAddRequested()
+        /// <param name="createdItem">The created item</param>
+        /// <returns><c>true</c> if the collection was changed, <c>false</c> otherwise</returns>
+        protected override bool OnAddRequested(out Film createdItem)
         {
             FilmForm filmForm = new FilmForm();
-            return filmForm.ShowDialog(this);
+            if( DialogResult.OK == filmForm.ShowDialog(this))
+            {
+                createdItem = filmForm.Film;
+                Film.Manager.Add(createdItem);
+                return true;
+            }
+            createdItem = null;
+            return false;
         }
 
         /// <summary>
         /// Called when an existing element should be removed.
         /// </summary>
-        /// <returns>The result of the operation</returns>
-        protected override DialogResult OnRemoveRequested(Film element)
+        /// <returns><c>true</c> if the collection was changed, <c>false</c> otherwise</returns>
+        protected override bool OnRemoveRequested(Film element)
         {
-            throw new NotImplementedException();
+            if(DialogResult.Yes == MessageBox.Show(this, String.Format(Resources.MessageBoxReallyRemoveElement, element.Name), Resources.MessageBoxRemoveElementTitle,
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2))
+            {
+                Film.Manager.Remove(element);
+                return true;
+            }
+            return false;
         }
 
         /// <summary>
         /// Called when an existing element should be edited.
         /// </summary>
-        /// <returns>The result of the operation</returns>
-        protected override DialogResult OnEditRequested(Film element)
+        /// <returns><c>true</c> if the collection was changed, <c>false</c> otherwise</returns>
+        protected override bool OnEditRequested(Film element)
         {
-            throw new NotImplementedException();
+            FilmForm filmForm = new FilmForm(element);
+            if(DialogResult.OK == filmForm.ShowDialog(this))
+            {
+                Film changedFilm = filmForm.Film;
+                element.AssignValues(changedFilm);
+                return true;
+            }
+            return false;
         }
     }
 }

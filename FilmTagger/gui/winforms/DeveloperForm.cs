@@ -28,7 +28,14 @@ namespace FilmTagger.gui.winforms
             : this()
         {
             Developer = developer;
+            EditMode = true;
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the form is in edit mode
+        /// </summary>
+        /// <value><c>true</c> if the form is in edit mode; otherwise, <c>false</c>.</value>
+        public bool EditMode { get; private set; }
 
         /// <summary>
         /// Sets the developer definition.
@@ -112,13 +119,14 @@ namespace FilmTagger.gui.winforms
             if (developer != null)
             {
                 // TODO: Check if there already is a developer with that name and prepend a number
-                if (Developer.Manager.NameExists(developer.Name))
+                if (!EditMode && Developer.Manager.NameExists(developer.Name))
                 {
                     string newName = NamedElementWithId.SuggestNewName(Developer.Manager, developer.Name);
                     Debugger.Break();
                 }
 
                 Developer = developer;
+                DialogResult = DialogResult.OK;
                 Close();
             }
         }
@@ -131,6 +139,7 @@ namespace FilmTagger.gui.winforms
         private void ButtonCancelClick(object sender, EventArgs e)
         {
             // TODO: Add message box (cancel after changing values)
+            DialogResult = DialogResult.Cancel;
             Close();
         }
     }
