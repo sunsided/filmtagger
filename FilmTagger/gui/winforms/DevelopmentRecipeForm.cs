@@ -206,10 +206,12 @@ namespace FilmTagger.gui.winforms
         /// <returns></returns>
         private DevelopmentRecipe ComposeDefinitionFromGUI()
         {
-            // TODO: Dialog should not be able to be closed by "OKAY" if there is no film or developer
+            Film film = comboBoxFilm.SelectedValue as Film;
+            Debug.Assert(film != null, "Invalid film item in combo box");
 
-            Film film = comboBoxFilm.SelectedValue as Film; // TODO: Test for null
-            Developer developer = comboBoxDeveloper.SelectedValue as Developer; // TODO: Test for null
+            Developer developer = comboBoxDeveloper.SelectedValue as Developer;
+            Debug.Assert(developer != null, "Invalid developer item in combo box");
+
             TemperatureUnit tempUnit = (TemperatureUnit)comboBoxTemperatureUnit.SelectedValue;
 
             int targetASA = textBoxTargetSensitivityASA.GetAsInt32();
