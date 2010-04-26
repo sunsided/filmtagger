@@ -124,6 +124,33 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Element reference must not be null.
+        /// </summary>
+        internal static string ExceptionElementReferenceMustNotBeNull {
+            get {
+                return ResourceManager.GetString("ExceptionElementReferenceMustNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ID must not be zero..
+        /// </summary>
+        internal static string ExceptionIdMustNotBeZero {
+            get {
+                return ResourceManager.GetString("ExceptionIdMustNotBeZero", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Name must not be empty.
+        /// </summary>
+        internal static string ExceptionNameMustNotBeEmpty {
+            get {
+                return ResourceManager.GetString("ExceptionNameMustNotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to black/white.
         /// </summary>
         internal static string FilmColorType_BWFilm {

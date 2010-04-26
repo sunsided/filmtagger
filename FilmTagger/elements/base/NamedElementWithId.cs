@@ -1,21 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
 using FilmTagger.elements.commandline;
+using FilmTagger.Properties;
 
 namespace FilmTagger.elements.@base
 {
     /// <summary>
     /// An element that has a name
     /// </summary>
-    public abstract class NamedElementWithId : ElementWithId
+    public abstract class NamedElementWithId : ElementWithId, IComparable<string>
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="NamedElementWithId"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
+        /// <exception cref="ArgumentException">Thrown if the <paramref name="name"/> was null</exception>
         protected NamedElementWithId(string name)
         {
-            if (String.IsNullOrEmpty(name)) throw new ArgumentException("Name must not be empty", "name");
+            if (String.IsNullOrEmpty(name)) throw new ArgumentException(Resources.ExceptionNameMustNotBeEmpty, "name");
             Name = name.Trim();
         }
 
@@ -23,10 +25,11 @@ namespace FilmTagger.elements.@base
         /// Initializes a new instance of the <see cref="NamedElementWithId"/> class.
         /// </summary>
         /// <param name="name">The name.</param>
-        /// <param name="useAsTag">if set to <c>true</c> [use as tag].</param>
+        /// <exception cref="ArgumentException">Thrown if the <paramref name="name"/> was null</exception>
+        /// <param name="useAsTag">if set to <c>true</c>, the name will be used as a tag.</param>
         protected NamedElementWithId(string name, bool useAsTag)
         {
-            if (String.IsNullOrEmpty(name)) throw new ArgumentException("Name must not be empty", "name");
+            if (String.IsNullOrEmpty(name)) throw new ArgumentException(Resources.ExceptionNameMustNotBeEmpty, "name");
             Name = name.Trim();
             UseNameAsTag = useAsTag;
         }
@@ -63,6 +66,40 @@ namespace FilmTagger.elements.@base
         {
             if(!(obj is NamedElementWithId)) throw new ArgumentException();
             return Name.CompareTo(((NamedElementWithId) obj).Name);
+        }
+
+        /// <summary>
+        /// Compares the name of this element with the name of another element
+        /// </summary>
+        /// <param name="other">The name of another element.</param>
+        /// <returns></returns>
+        public int CompareTo(string other)
+        {
+            return Name.CompareTo(other);
+        }
+
+        /// <summary>
+        /// Compares the name of this element with the name of another element
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <exception cref="ArgumentException">Thrown if the <paramref name="element"/> was null</exception>
+        /// <returns></returns>
+        public bool NameEquals(NamedElementWithId element)
+        {
+            if (element == null) throw new ArgumentNullException("element");
+            return Name.Equals(element.Name);
+        }
+
+        /// <summary>
+        /// Compares the name of this element with the name of another element
+        /// </summary>
+        /// <param name="element">The element.</param>
+        /// <exception cref="ArgumentException">Thrown if the <paramref name="element"/> was null</exception>
+        /// <returns></returns>
+        public int CompareToName(NamedElementWithId element)
+        {
+            if (element == null) throw new ArgumentNullException("element");
+            return Name.CompareTo(element.Name);
         }
     }
 }

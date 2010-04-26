@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using FilmTagger.elements.@base;
+using FilmTagger.Properties;
 
 namespace FilmTagger.managers
 {
@@ -140,7 +141,7 @@ namespace FilmTagger.managers
         /// <returns>The ID or <c>0</c> (zero), if the element was unknown.</returns>
         public static uint GetId(ElementWithId element)
         {
-            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
+            if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
 
             lock(LockObject)
             {
@@ -157,7 +158,7 @@ namespace FilmTagger.managers
         /// <returns>The ID.</returns>
         public static uint GetOrCreateId(ElementWithId element)
         {
-            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
+            if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
             uint newId = 0;
 
             try
@@ -206,8 +207,8 @@ namespace FilmTagger.managers
         /// <returns><c>true</c> if the id was registered, <c>false</c> otherwise</returns>
         public static RegistrationResult RegisterKnownId(ElementWithId element, uint id)
         {
-            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
-            if (id == 0) throw new ArgumentOutOfRangeException("id", id, "ID must not be zero.");
+            if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
+            if (id == 0) throw new ArgumentOutOfRangeException("id", id, Resources.ExceptionIdMustNotBeZero);
 
             bool registered = false;
 
@@ -262,7 +263,7 @@ namespace FilmTagger.managers
         /// <returns>The element or <c>null</c> if the ID was unknown.</returns>
         public static ElementWithId GetElement(uint id)
         {
-            if (id == 0) throw new ArgumentOutOfRangeException("id", id, "ID must not be zero.");
+            if (id == 0) throw new ArgumentOutOfRangeException("id", id, Resources.ExceptionIdMustNotBeZero);
 
             lock(LockObject)
             {
@@ -279,7 +280,7 @@ namespace FilmTagger.managers
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(uint id)
         {
-            if (id == 0) throw new ArgumentOutOfRangeException("id", id, "ID must not be zero.");
+            if (id == 0) throw new ArgumentOutOfRangeException("id", id, Resources.ExceptionIdMustNotBeZero);
 
             ElementWithId removedElement = null;
 
@@ -326,7 +327,7 @@ namespace FilmTagger.managers
         /// <returns><c>true</c> if the element was removed successfully; <c>false</c> otherwise</returns>
         public static bool FreeId(ElementWithId element)
         {
-            if (element == null) throw new ArgumentNullException("element", "Element reference must not be null");
+            if (element == null) throw new ArgumentNullException("element", Resources.ExceptionElementReferenceMustNotBeNull);
             uint removedId = 0;
 
             try
