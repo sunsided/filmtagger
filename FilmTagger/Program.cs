@@ -7,6 +7,7 @@ using System.Xml;
 using System.Xml.Schema;
 using FilmTagger.elements;
 using FilmTagger.elements.enums;
+using FilmTagger.gui.winforms;
 using FilmTagger.io.xml;
 
 // TODO: Wizard for adding cameras and lenses, ...
@@ -119,35 +120,8 @@ namespace FilmTagger
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            /*
-            DevelopmentRecipe recipe = new DevelopmentRecipe(Film.Manager.GetElementByIndex(3), Developer.Manager.GetElementByIndex(2));
-            recipe.SetTemperature(168, TemperatureUnit.Fahrenheit);
-            recipe.SetDilution(50);
-            recipe.IsStandDevelopment = true;
-            recipe.DevelopmentTime = new TimeSpan(0, 0, 30, 0);
-            recipe.TargetSensitivityASA = 400;
-            recipe.IsStandDevelopment = true;
-            recipe.AddTag("awesome");
-            recipe.AddTag("foo");
-
-            DevelopmentRecipeForm form = new DevelopmentRecipeForm(recipe);
+            ManageElementForm<Film> form = new ManageElementForm<Film>(Film.Manager);
             Application.Run(form);
-
-            DevelopmentRecipe instance = form.Recipe;
-
-            RecipeXmlIo io = new RecipeXmlIo();
-
-            StringBuilder xml = new StringBuilder();
-            XmlWriter writer = XmlWriter.Create(xml);
-            io.WriteToXml(writer, instance);
-            writer.Flush();
-
-            TextReader textReader = new StringReader(xml.ToString());
-            XmlReader reader = XmlReader.Create(textReader);
-            DevelopmentRecipe instance2 = io.LoadFromXml(reader);
-             * 
-             * Debugger.Break();
-             * */
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace FilmTagger.gui.winforms
 {
-    partial class ManageElementForm
+    partial class ManageElementForm<T>
     {
         /// <summary>
         /// Required designer variable.
@@ -44,7 +44,7 @@
             this.listBoxElement.FormattingEnabled = true;
             this.listBoxElement.Location = new System.Drawing.Point(12, 49);
             this.listBoxElement.Name = "listBoxElement";
-            this.listBoxElement.Size = new System.Drawing.Size(375, 160);
+            this.listBoxElement.Size = new System.Drawing.Size(375, 173);
             this.listBoxElement.TabIndex = 0;
             // 
             // labelDescription
@@ -60,7 +60,7 @@
             // buttonRemove
             // 
             this.buttonRemove.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonRemove.Location = new System.Drawing.Point(15, 215);
+            this.buttonRemove.Location = new System.Drawing.Point(15, 235);
             this.buttonRemove.Name = "buttonRemove";
             this.buttonRemove.Size = new System.Drawing.Size(75, 23);
             this.buttonRemove.TabIndex = 2;
@@ -70,7 +70,7 @@
             // buttonAdd
             // 
             this.buttonAdd.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.buttonAdd.Location = new System.Drawing.Point(96, 215);
+            this.buttonAdd.Location = new System.Drawing.Point(96, 235);
             this.buttonAdd.Name = "buttonAdd";
             this.buttonAdd.Size = new System.Drawing.Size(75, 23);
             this.buttonAdd.TabIndex = 3;
@@ -81,7 +81,7 @@
             // 
             this.buttonClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonClose.Location = new System.Drawing.Point(312, 215);
+            this.buttonClose.Location = new System.Drawing.Point(312, 235);
             this.buttonClose.Name = "buttonClose";
             this.buttonClose.Size = new System.Drawing.Size(75, 23);
             this.buttonClose.TabIndex = 4;
@@ -93,7 +93,7 @@
             // 
             this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.DialogResult = System.Windows.Forms.DialogResult.Cancel;
-            this.buttonCancel.Location = new System.Drawing.Point(231, 215);
+            this.buttonCancel.Location = new System.Drawing.Point(231, 235);
             this.buttonCancel.Name = "buttonCancel";
             this.buttonCancel.Size = new System.Drawing.Size(75, 23);
             this.buttonCancel.TabIndex = 5;
@@ -106,13 +106,14 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.buttonClose;
-            this.ClientSize = new System.Drawing.Size(399, 266);
+            this.ClientSize = new System.Drawing.Size(399, 286);
             this.Controls.Add(this.buttonCancel);
             this.Controls.Add(this.buttonClose);
             this.Controls.Add(this.buttonAdd);
             this.Controls.Add(this.buttonRemove);
             this.Controls.Add(this.labelDescription);
             this.Controls.Add(this.listBoxElement);
+            this.MinimumSize = new System.Drawing.Size(370, 200);
             this.Name = "ManageElementForm";
             this.Text = "Manage Element";
             this.ResumeLayout(false);
