@@ -192,5 +192,20 @@ namespace FilmTagger.elements.@base
                 }
             }
         }
+
+        /// <summary>
+        /// Assigns the values from the given <paramref name="element"/> and assigns them to the current instance.
+        /// </summary>
+        /// <param name="element">The element to take values from</param>
+        protected override void AssignValues(ElementWithId element)
+        {
+            if (ReferenceEquals(null, element)) throw new ArgumentNullException("element");
+            if (!(element is NamedElementWithId)) throw new ArgumentException(Resources.ExceptionNamendElementWithIdExpected, "element");
+
+            base.AssignValues(element);
+            NamedElementWithId namedElement = (NamedElementWithId)element;
+            Name = namedElement.Name;
+            UseNameAsTag = namedElement.UseNameAsTag;
+        }
     }
 }

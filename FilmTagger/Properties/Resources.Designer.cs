@@ -124,11 +124,38 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aperture value must be larger than zero..
+        /// </summary>
+        internal static string ExceptionApertureValueTooSmall {
+            get {
+                return ResourceManager.GetString("ExceptionApertureValueTooSmall", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Element of type Camera expected.
+        /// </summary>
+        internal static string ExceptionCameraExpected {
+            get {
+                return ResourceManager.GetString("ExceptionCameraExpected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Element reference must not be null.
         /// </summary>
         internal static string ExceptionElementReferenceMustNotBeNull {
             get {
                 return ResourceManager.GetString("ExceptionElementReferenceMustNotBeNull", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Focal length value must be larger than zero..
+        /// </summary>
+        internal static string ExceptionFocalLengthTooSmall {
+            get {
+                return ResourceManager.GetString("ExceptionFocalLengthTooSmall", resourceCulture);
             }
         }
         
@@ -147,6 +174,15 @@ namespace FilmTagger.Properties {
         internal static string ExceptionNameMustNotBeEmpty {
             get {
                 return ResourceManager.GetString("ExceptionNameMustNotBeEmpty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parameter must be of type NamedElementWithId.
+        /// </summary>
+        internal static string ExceptionNamendElementWithIdExpected {
+            get {
+                return ResourceManager.GetString("ExceptionNamendElementWithIdExpected", resourceCulture);
             }
         }
         

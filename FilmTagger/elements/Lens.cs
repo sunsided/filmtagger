@@ -5,6 +5,7 @@ using System.Globalization;
 using FilmTagger.elements.@base;
 using FilmTagger.elements.commandline;
 using FilmTagger.managers;
+using FilmTagger.Properties;
 
 namespace FilmTagger.elements
 {
@@ -14,7 +15,7 @@ namespace FilmTagger.elements
     /// Class defining a lens setting
     /// </summary>
     [DebuggerDisplay("{MinFocalLength}-{MaxFocalLength}mm f/{MinApertureValue}-{MaxApertureValue}")]
-    public sealed class Lens : NamedElementWithId
+    public sealed class Lens : NamedElementWithId, IAssignValues<Lens>
     {
         /// <summary>
         /// Lens management
@@ -47,7 +48,7 @@ namespace FilmTagger.elements
         public Lens(string name, int focalLength, float maxAperture)
             :this(name, focalLength)
         {
-            if (maxAperture < 0) throw new ArgumentOutOfRangeException("maxAperture", "Aperture value must be larger than zero.");
+            if (maxAperture < 0) throw new ArgumentOutOfRangeException("maxAperture", Resources.ExceptionApertureValueTooSmall);
 
             MinApertureValue = maxAperture;
             MaxApertureValue = maxAperture;
@@ -62,8 +63,8 @@ namespace FilmTagger.elements
         private Lens(string name, int minFocalLength, int maxFocalLength)
             : base(name)
         {
-            if (maxFocalLength <= 0) throw new ArgumentOutOfRangeException("maxFocalLength", "Focal length value must be larger than zero.");
-            if (minFocalLength <= 0) throw new ArgumentOutOfRangeException("minFocalLength", "Focal length value must be larger than zero.");
+            if (maxFocalLength <= 0) throw new ArgumentOutOfRangeException("maxFocalLength", Resources.ExceptionFocalLengthTooSmall);
+            if (minFocalLength <= 0) throw new ArgumentOutOfRangeException("minFocalLength", Resources.ExceptionFocalLengthTooSmall);
 
             // Swap min and max focal length if necessary
             if (MaxFocalLength < MinFocalLength)
@@ -88,8 +89,8 @@ namespace FilmTagger.elements
         public Lens(string name, int minFocalLength, int maxFocalLength, float maxAperture, float minMaxAperture)
             : this(name, minFocalLength, maxFocalLength)
         {
-            if (maxAperture <= 0) throw new ArgumentOutOfRangeException("maxAperture", "Aperture value must be larger than zero.");
-            if (minMaxAperture <= 0) throw new ArgumentOutOfRangeException("minMaxAperture", "Aperture value must be larger than zero.");
+            if (maxAperture <= 0) throw new ArgumentOutOfRangeException("maxAperture", Resources.ExceptionApertureValueTooSmall);
+            if (minMaxAperture <= 0) throw new ArgumentOutOfRangeException("minMaxAperture", Resources.ExceptionApertureValueTooSmall);
 
             // Swap min and max aperture if necessary
             if (minMaxAperture < maxAperture)
@@ -173,5 +174,21 @@ namespace FilmTagger.elements
         }
 
         #endregion
+
+        /// <summary>
+        /// Assigns the values from another instance
+        /// </summary>
+        /// <param name="other">The other instance</param>
+        public void AssignValues(Lens other)
+        {
+            if (ReferenceEquals(other, null)) throw new ArgumentNullException("other");
+            base.AssignValues(other);
+
+            // Copy values
+            MinApertureValue = other.MinApertureValue;
+            MaxApertureValue = other.MaxApertureValue;
+            MinFocalLength = other.MinFocalLength;
+            MaxFocalLength = other.MaxFocalLength;
+        }
     }
 }

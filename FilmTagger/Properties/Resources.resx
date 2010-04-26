@@ -281,4 +281,16 @@
   <data name="ManageFilmsDescription" xml:space="preserve">
     <value>Here you can add, edit or remove films.</value>
   </data>
+	<data name="ExceptionNamendElementWithIdExpected">
+		<value xml:space="preserve">Parameter must be of type NamedElementWithId</value>
+	</data>
+	<data name="ExceptionCameraExpected">
+		<value xml:space="preserve">Element of type Camera expected</value>
+	</data>
+	<data name="ExceptionApertureValueTooSmall">
+		<value xml:space="preserve">Aperture value must be larger than zero.</value>
+	</data>
+	<data name="ExceptionFocalLengthTooSmall">
+		<value xml:space="preserve">Focal length value must be larger than zero.</value>
+	</data>
 </root>

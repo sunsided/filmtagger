@@ -60,6 +60,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="elements\base\IAssignValues.cs" />
     <Compile Include="elements\commandline\CommandLineParameter.cs" />
     <Compile Include="elements\Camera.cs" />
     <Compile Include="gui\winforms\FilmManagementForm.cs">

@@ -13,7 +13,7 @@ namespace FilmTagger.elements
     /// Class defining a film
     /// </summary>
     [DebuggerDisplay("{Name} ({SensitivityISO})")]
-    public sealed class Film : NamedElementWithId
+    public sealed class Film : NamedElementWithId, IAssignValues<Film>
     {
         /// <summary>
         /// Film management
@@ -231,5 +231,20 @@ namespace FilmTagger.elements
         }
 
         #endregion
+
+        /// <summary>
+        /// Assigns the values from another instance
+        /// </summary>
+        /// <param name="other">The other instance</param>
+        public void AssignValues(Film other)
+        {
+            if (ReferenceEquals(other, null)) throw new ArgumentNullException("other");
+            base.AssignValues(other);
+
+            // Copy values
+            Type = other.Type;
+            ColorType = other.ColorType;
+            SensitivityASA = other.SensitivityASA;
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using FilmTagger.elements.@base;
 using FilmTagger.elements.commandline;
@@ -10,7 +11,7 @@ namespace FilmTagger.elements
     /// Class defining a developer
     /// </summary>
     [DebuggerDisplay("{Name}")]
-    public sealed class Developer : NamedElementWithId
+    public sealed class Developer : NamedElementWithId, IAssignValues<Developer>
     {
         /// <summary>
         /// Developer management
@@ -38,5 +39,15 @@ namespace FilmTagger.elements
         }
 
         #endregion
+
+        /// <summary>
+        /// Assigns the values from another instance
+        /// </summary>
+        /// <param name="other">The other instance</param>
+        public void AssignValues(Developer other)
+        {
+            if (ReferenceEquals(other, null)) throw new ArgumentNullException("other");
+            base.AssignValues(other);
+        }
     }
 }

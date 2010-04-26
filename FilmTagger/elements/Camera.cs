@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using FilmTagger.elements.@base;
 using FilmTagger.elements.commandline;
 using FilmTagger.managers;
+using FilmTagger.Properties;
 
 namespace FilmTagger.elements
 {
@@ -10,8 +12,10 @@ namespace FilmTagger.elements
     /// Class defining a film
     /// </summary>
     [DebuggerDisplay("{Name}")]
-    public sealed class Camera : NamedElementWithId
+    public sealed class Camera : NamedElementWithId, IAssignValues<Camera>
     {
+        // TODO: Support serial numbers
+
         /// <summary>
         /// Film management
         /// </summary>
@@ -39,5 +43,15 @@ namespace FilmTagger.elements
         }
 
         #endregion
+
+        /// <summary>
+        /// Assigns the values from another instance
+        /// </summary>
+        /// <param name="other">The other instance</param>
+        public void AssignValues(Camera other)
+        {
+            if (ReferenceEquals(other, null)) throw new ArgumentNullException("other");
+            base.AssignValues(other);
+        }
     }
 }

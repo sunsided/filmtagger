@@ -162,5 +162,20 @@ namespace FilmTagger.elements.@base
                 return builder.ToString();
             }
         }
+
+        /// <summary>
+        /// Assigns the values from the given <paramref name="element"/> and assigns them to the current instance.
+        /// </summary>
+        /// <param name="element">The element to take values from</param>
+        protected virtual void AssignValues(ElementWithId element)
+        {
+            if (ReferenceEquals(null, element)) throw new ArgumentNullException("element");
+
+            lock (_tags)
+            {
+                ClearTags();
+                AddTags(element.GetTags());
+            }
+        }
     }
 }

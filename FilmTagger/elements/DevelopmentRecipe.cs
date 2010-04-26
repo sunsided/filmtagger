@@ -12,7 +12,7 @@ namespace FilmTagger.elements
     /// <summary>
     /// Class defining a development recipe
     /// </summary>
-    public sealed class DevelopmentRecipe : ElementWithId
+    public sealed class DevelopmentRecipe : ElementWithId, IAssignValues<DevelopmentRecipe>
     {
         /// <summary>
         /// Development recipe management
@@ -377,5 +377,27 @@ namespace FilmTagger.elements
         }
 
         #endregion
+
+        /// <summary>
+        /// Assigns the values from another instance
+        /// </summary>
+        /// <param name="other">The other instance</param>
+        public void AssignValues(DevelopmentRecipe other)
+        {
+            if (ReferenceEquals(other, null)) throw new ArgumentNullException("other");
+            base.AssignValues(other);
+
+            // Copy values
+            Developer = other.Developer;
+            Film = other.Film;
+            FilmDevRecipe = other.FilmDevRecipe;
+            DevelopmentTime = other.DevelopmentTime;
+            IsStandDevelopment = other.IsStandDevelopment;
+            Dilution = other.Dilution;
+            DilutionEx = other.DilutionEx;
+            TargetSensitivityASA = other.TargetSensitivityASA;
+            other.Temperature = other.Temperature;
+            TemperatureUnit = other.TemperatureUnit;
+        }
     }
 }
