@@ -232,6 +232,24 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Here you can add, edit or remove films..
+        /// </summary>
+        internal static string ManageFilmsDescription {
+            get {
+                return ResourceManager.GetString("ManageFilmsDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage Films.
+        /// </summary>
+        internal static string ManageFilmsTitle {
+            get {
+                return ResourceManager.GetString("ManageFilmsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Aperture.
         /// </summary>
         internal static string MessageBoxApertureTitle {

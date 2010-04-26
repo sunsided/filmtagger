@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 using System.Xml;
 using System.Xml.Schema;
@@ -124,8 +125,8 @@ namespace FilmTagger.io.xml
             catch(XmlSchemaValidationException e)
             {
                 // TODO: React on schema validation exception
+                Trace.WriteLine("Uncaught XML Schema Validation exception: " + e.Message);
                 throw;
-                return false;
             }
         }
 

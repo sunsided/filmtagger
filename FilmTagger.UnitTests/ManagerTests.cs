@@ -22,23 +22,28 @@ namespace FilmTagger.UnitTests
             Camera camera = new Camera("Test Camera");
 
             // test initial state
+            Assert.AreNotEqual(null, cameraManager.GetElements(), "Test that element list is not null");
             Assert.AreEqual(0, cameraManager.Count, "Count is not equal to zero after initialization");
 
             // test insert
             bool returnValue = cameraManager.Add(camera);
+            Assert.AreNotEqual(null, cameraManager.GetElements(), "Test that element list is not null");
             Assert.AreEqual(1, cameraManager.Count, "Count is not equal to one after add");
             Assert.AreEqual(true, returnValue, "Return value is false, should be true.");
 
             returnValue = cameraManager.Add(camera);
+            Assert.AreNotEqual(null, cameraManager.GetElements(), "Test that element list is not null");
             Assert.AreEqual(1, cameraManager.Count, "Count is not equal to one after add of same element");
             Assert.AreEqual(false, returnValue, "Return value is true, should be false.");
 
             // test remove
             returnValue = cameraManager.Remove(camera);
+            Assert.AreNotEqual(null, cameraManager.GetElements(), "Test that element list is not null");
             Assert.AreEqual(0, cameraManager.Count, "Count is not equal to zero after remove");
             Assert.AreEqual(true, returnValue, "Return value is false, should be true.");
 
             returnValue = cameraManager.Remove(camera);
+            Assert.AreNotEqual(null, cameraManager.GetElements(), "Test that element list is not null");
             Assert.AreEqual(0, cameraManager.Count, "Count is not equal to zero after remove of same element");
             Assert.AreEqual(false, returnValue, "Return value is true, should be false.");
         }

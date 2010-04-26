@@ -275,4 +275,10 @@
     <value>{0} ({1})</value>
     <comment>{0} is the name, {1} is the number</comment>
   </data>
+  <data name="ManageFilmsTitle" xml:space="preserve">
+    <value>Manage Films</value>
+  </data>
+  <data name="ManageFilmsDescription" xml:space="preserve">
+    <value>Here you can add, edit or remove films.</value>
+  </data>
 </root>

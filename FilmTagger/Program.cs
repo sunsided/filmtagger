@@ -120,7 +120,7 @@ namespace FilmTagger
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            ManageElementForm<Film> form = new ManageElementForm<Film>(Film.Manager);
+            FilmManagementForm form = new FilmManagementForm();
             Application.Run(form);
         }
     }
