@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.Windows.Forms.ToolStripSeparator menuElementsSeparator1;
             this.toolStripContainer1 = new System.Windows.Forms.ToolStripContainer();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.menuFile = new System.Windows.Forms.ToolStripMenuItem();
@@ -36,9 +37,9 @@
             this.menuElementsFilms = new System.Windows.Forms.ToolStripMenuItem();
             this.menuElementsDevelopers = new System.Windows.Forms.ToolStripMenuItem();
             this.menuElementsRecipes = new System.Windows.Forms.ToolStripMenuItem();
-            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.menuElementsLenses = new System.Windows.Forms.ToolStripMenuItem();
             this.menuElementsCameras = new System.Windows.Forms.ToolStripMenuItem();
+            menuElementsSeparator1 = new System.Windows.Forms.ToolStripSeparator();
             this.toolStripContainer1.TopToolStripPanel.SuspendLayout();
             this.toolStripContainer1.SuspendLayout();
             this.menuStrip1.SuspendLayout();
@@ -85,7 +86,7 @@
             // 
             this.menuFileExit.Name = "menuFileExit";
             this.menuFileExit.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F4)));
-            this.menuFileExit.Size = new System.Drawing.Size(152, 22);
+            this.menuFileExit.Size = new System.Drawing.Size(134, 22);
             this.menuFileExit.Text = "E&xit";
             this.menuFileExit.Click += new System.EventHandler(this.ExitToolStripMenuItemClick);
             // 
@@ -95,7 +96,7 @@
             this.menuElementsFilms,
             this.menuElementsDevelopers,
             this.menuElementsRecipes,
-            this.toolStripSeparator1,
+            menuElementsSeparator1,
             this.menuElementsLenses,
             this.menuElementsCameras});
             this.menuElements.Name = "menuElements";
@@ -105,40 +106,50 @@
             // menuElementsFilms
             // 
             this.menuElementsFilms.Name = "menuElementsFilms";
-            this.menuElementsFilms.Size = new System.Drawing.Size(190, 22);
+            this.menuElementsFilms.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt)
+                        | System.Windows.Forms.Keys.F)));
+            this.menuElementsFilms.Size = new System.Drawing.Size(255, 22);
             this.menuElementsFilms.Text = "Manage &Films ...";
             this.menuElementsFilms.Click += new System.EventHandler(this.MenuElementsFilmsClick);
             // 
             // menuElementsDevelopers
             // 
             this.menuElementsDevelopers.Name = "menuElementsDevelopers";
-            this.menuElementsDevelopers.Size = new System.Drawing.Size(190, 22);
+            this.menuElementsDevelopers.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt)
+                        | System.Windows.Forms.Keys.D)));
+            this.menuElementsDevelopers.Size = new System.Drawing.Size(255, 22);
             this.menuElementsDevelopers.Text = "Manage &Developers ...";
             this.menuElementsDevelopers.Click += new System.EventHandler(this.MenuElementsDevelopersClick);
             // 
             // menuElementsRecipes
             // 
             this.menuElementsRecipes.Name = "menuElementsRecipes";
-            this.menuElementsRecipes.Size = new System.Drawing.Size(190, 22);
+            this.menuElementsRecipes.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt)
+                        | System.Windows.Forms.Keys.R)));
+            this.menuElementsRecipes.Size = new System.Drawing.Size(255, 22);
             this.menuElementsRecipes.Text = "Manage &Recipes ...";
             this.menuElementsRecipes.Click += new System.EventHandler(this.MenuElementsRecipesClick);
             // 
-            // toolStripSeparator1
+            // menuElementsSeparator1
             // 
-            this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(187, 6);
+            menuElementsSeparator1.Name = "menuElementsSeparator1";
+            menuElementsSeparator1.Size = new System.Drawing.Size(252, 6);
             // 
             // menuElementsLenses
             // 
             this.menuElementsLenses.Name = "menuElementsLenses";
-            this.menuElementsLenses.Size = new System.Drawing.Size(190, 22);
+            this.menuElementsLenses.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt)
+                        | System.Windows.Forms.Keys.L)));
+            this.menuElementsLenses.Size = new System.Drawing.Size(255, 22);
             this.menuElementsLenses.Text = "Manage &Lenses ...";
             this.menuElementsLenses.Click += new System.EventHandler(this.MenuElementsLensesClick);
             // 
             // menuElementsCameras
             // 
             this.menuElementsCameras.Name = "menuElementsCameras";
-            this.menuElementsCameras.Size = new System.Drawing.Size(190, 22);
+            this.menuElementsCameras.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Alt)
+                        | System.Windows.Forms.Keys.C)));
+            this.menuElementsCameras.Size = new System.Drawing.Size(255, 22);
             this.menuElementsCameras.Text = "Manage &Cameras ...";
             this.menuElementsCameras.Click += new System.EventHandler(this.MenuElementsCamerasClick);
             // 
@@ -171,7 +182,6 @@
         private System.Windows.Forms.ToolStripMenuItem menuElementsFilms;
         private System.Windows.Forms.ToolStripMenuItem menuElementsDevelopers;
         private System.Windows.Forms.ToolStripMenuItem menuElementsRecipes;
-        private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
         private System.Windows.Forms.ToolStripMenuItem menuElementsLenses;
         private System.Windows.Forms.ToolStripMenuItem menuElementsCameras;
     }
