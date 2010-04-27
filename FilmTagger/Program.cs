@@ -1,15 +1,9 @@
 ﻿using System;
 using System.Diagnostics;
-using System.IO;
-using System.Text;
 using System.Windows.Forms;
-using System.Xml;
-using System.Xml.Schema;
 using FilmTagger.elements;
 using FilmTagger.elements.enums;
 using FilmTagger.gui.winforms;
-using FilmTagger.io;
-using FilmTagger.io.xml;
 
 // TODO: Wizard for adding cameras and lenses, ...
 
@@ -52,6 +46,7 @@ namespace FilmTagger
             Camera cpsix = new Camera("Pentacon Six");
             Camera.Manager.Add(cpsix);
 
+            /*
             IFileIo fileIo = new XmlIo();
             fileIo.SaveToFile(new FileInfo(@"c:\dev\foo.xml"));
 
@@ -62,25 +57,9 @@ namespace FilmTagger
             Camera.Manager.Clear();
 
             fileIo.LoadFromFile(new FileInfo(@"c:\dev\foo.xml"));
+            */
         }
-
-        /// <summary>
-        /// Handles the ValidationEventHandler event of the readerSettings control.
-        /// </summary>
-        /// <param name="sender">The source of the event.</param>
-        /// <param name="e">The <see cref="System.Xml.Schema.ValidationEventArgs"/> instance containing the event data.</param>
-        static void ReaderSettingsValidationEventHandler(object sender, ValidationEventArgs e)
-        {
-            if(XmlSeverityType.Warning == e.Severity)
-            {
-                Trace.WriteLine("XML validation warning: " + e.Message);
-            }
-            else
-            {
-                Trace.WriteLine("XML validation error: " + e.Message);
-            }
-        }
-
+        
         /// <summary>
         /// The main entry point for the application.
         /// </summary>
@@ -92,7 +71,7 @@ namespace FilmTagger
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            FilmManagementForm form = new FilmManagementForm();
+            MainForm form = new MainForm();
             Application.Run(form);
         }
     }
