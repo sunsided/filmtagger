@@ -34,7 +34,8 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void MenuElementsFilmsClick(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            FilmManagementForm form = new FilmManagementForm();
+            form.ShowDialog(this);
         }
 
         /// <summary>
@@ -44,7 +45,8 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void MenuElementsDevelopersClick(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            DeveloperManagementForm form = new DeveloperManagementForm();
+            form.ShowDialog(this);
         }
 
         /// <summary>
@@ -54,7 +56,8 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void MenuElementsRecipesClick(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            DevelopmentRecipeManagementForm form = new DevelopmentRecipeManagementForm();
+            form.ShowDialog(this);
         }
 
         /// <summary>
@@ -64,7 +67,8 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void MenuElementsLensesClick(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            LensManagementForm form = new LensManagementForm();
+            form.ShowDialog(this);
         }
 
         /// <summary>
@@ -74,7 +78,8 @@ namespace FilmTagger.gui.winforms
         /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
         private void MenuElementsCamerasClick(object sender, EventArgs e)
         {
-            throw new NotImplementedException();
+            CameraManagementForm form = new CameraManagementForm();
+            form.ShowDialog(this);
         }
     }
 }
