@@ -126,6 +126,7 @@
             this.Controls.Add(this.listBoxElement);
             this.MinimumSize = new System.Drawing.Size(415, 200);
             this.Name = "ManageElementForm";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Manage Element";
             this.ResumeLayout(false);
 
