@@ -64,7 +64,9 @@ namespace FilmTagger.io.xml
             }
             else
             {
+                // TODO: Show message in case of an error (not warning)
                 Trace.WriteLine("XML validation error: " + e.Message);
+                Debugger.Break();
             }
         }
 
@@ -95,7 +97,7 @@ namespace FilmTagger.io.xml
                 readerSettings.IgnoreWhitespace = true;
                 readerSettings.ValidationType = ValidationType.Schema;
                 readerSettings.ValidationFlags = XmlSchemaValidationFlags.ProcessInlineSchema |
-                                                 // XmlSchemaValidationFlags.ProcessSchemaLocation |
+                                                 // XmlSchemaValidationFlags.ProcessSchemaLocation | // TODO: Command line option to force loading the XSD from the web?
                                                  XmlSchemaValidationFlags.ProcessIdentityConstraints |
                                                  XmlSchemaValidationFlags.ReportValidationWarnings;
                 readerSettings.ValidationEventHandler += OnValidationEvent;
@@ -134,7 +136,7 @@ namespace FilmTagger.io.xml
                 }
             }
         }
-        
+
         /// <summary>
         /// Loads a new instance from an XML reader
         /// </summary>
@@ -149,6 +151,8 @@ namespace FilmTagger.io.xml
                 // Skip file start
                 if (reader.NodeType == XmlNodeType.None) reader.Read();
                 if (reader.NodeType == XmlNodeType.XmlDeclaration) reader.Read();
+
+                // TODO: Read namespace, file version etc. and act accordingly.
 
                 // Prepare readers
                 FilmXmlIo filmXmlIo = new FilmXmlIo(idManager);
