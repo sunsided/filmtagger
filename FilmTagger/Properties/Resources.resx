@@ -304,25 +304,25 @@
     <value>Here you can add, edit or remove cameras.</value>
   </data>
   <data name="ManageCamerasTitle" xml:space="preserve">
-    <value>Manage cameras</value>
+    <value>Manage Cameras</value>
   </data>
   <data name="ManageDevelopersDescription" xml:space="preserve">
     <value>Here you can add, edit or remove developers.</value>
   </data>
   <data name="ManageDevelopersTitle" xml:space="preserve">
-    <value>Manage developers</value>
+    <value>Manage Developers</value>
   </data>
   <data name="ManageLensesDescription" xml:space="preserve">
     <value>Here you can add, edit or remove lenses.</value>
   </data>
   <data name="ManageLensesTitle" xml:space="preserve">
-    <value>Manage lenses</value>
+    <value>Manage Lenses</value>
   </data>
   <data name="ManageRecipesDescription" xml:space="preserve">
     <value>Here you can add, edit or remove development recipes.</value>
   </data>
   <data name="ManageRecipesTitle" xml:space="preserve">
-    <value>Manage recipes</value>
+    <value>Manage Recipes</value>
   </data>
   <data name="ExceptionExpectedCelsiusRange" xml:space="preserve">
     <value>Expected Celsius range: {0}..{1}</value>

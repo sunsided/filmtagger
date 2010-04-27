@@ -313,7 +313,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manage cameras.
+        ///   Looks up a localized string similar to Manage Cameras.
         /// </summary>
         internal static string ManageCamerasTitle {
             get {
@@ -331,7 +331,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manage developers.
+        ///   Looks up a localized string similar to Manage Developers.
         /// </summary>
         internal static string ManageDevelopersTitle {
             get {
@@ -367,7 +367,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manage lenses.
+        ///   Looks up a localized string similar to Manage Lenses.
         /// </summary>
         internal static string ManageLensesTitle {
             get {
@@ -385,7 +385,7 @@ namespace FilmTagger.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manage recipes.
+        ///   Looks up a localized string similar to Manage Recipes.
         /// </summary>
         internal static string ManageRecipesTitle {
             get {
