@@ -31,7 +31,7 @@
             this.labelLensName = new System.Windows.Forms.Label();
             this.textBoxName = new System.Windows.Forms.TextBox();
             this.labelSensitivityASA = new System.Windows.Forms.Label();
-            this.textBoxFilmSpeedASA = new NumberOnlyTextBox();
+            this.textBoxFilmSpeedASA = new FilmTagger.gui.winforms.NumberOnlyTextBox();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
             this.label2 = new System.Windows.Forms.Label();
@@ -72,6 +72,7 @@
             // 
             // textBoxFilmSpeedASA
             // 
+            this.textBoxFilmSpeedASA.AllowFloatingPoint = false;
             this.textBoxFilmSpeedASA.Location = new System.Drawing.Point(97, 38);
             this.textBoxFilmSpeedASA.Name = "textBoxFilmSpeedASA";
             this.textBoxFilmSpeedASA.Size = new System.Drawing.Size(59, 20);
@@ -144,7 +145,7 @@
             // 
             this.comboBoxFilmType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxFilmType.FormattingEnabled = true;
-            this.comboBoxFilmType.Location = new System.Drawing.Point(97, 64);
+            this.comboBoxFilmType.Location = new System.Drawing.Point(254, 64);
             this.comboBoxFilmType.Name = "comboBoxFilmType";
             this.comboBoxFilmType.Size = new System.Drawing.Size(143, 21);
             this.comboBoxFilmType.TabIndex = 19;
@@ -153,7 +154,7 @@
             // 
             this.comboBoxFilmColorType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.comboBoxFilmColorType.FormattingEnabled = true;
-            this.comboBoxFilmColorType.Location = new System.Drawing.Point(254, 64);
+            this.comboBoxFilmColorType.Location = new System.Drawing.Point(97, 64);
             this.comboBoxFilmColorType.Name = "comboBoxFilmColorType";
             this.comboBoxFilmColorType.Size = new System.Drawing.Size(143, 21);
             this.comboBoxFilmColorType.TabIndex = 20;
